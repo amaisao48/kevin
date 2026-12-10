@@ -4,7 +4,6 @@
   --line:#dedbd3;--line2:#b9b6ad;--paper:#f3f2ee;--secondary:#3a3a3a;
 }
 ::selection{background:#ffc8b6;color:#181310}
-#sky{filter:brightness(0) saturate(100%) invert(24%) sepia(91%) saturate(2470%) hue-rotate(355deg) brightness(88%)}
 .nav{align-items:center;min-height:52px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
 .nav-mark{font-size:19px;color:var(--ink);letter-spacing:-.045em}
 .nav-book,.btn-gold,.built,.tagq{mix-blend-mode:normal}
@@ -42,7 +41,6 @@
 .sign img{width:64px;height:64px;object-fit:cover}.sign-name{font-weight:730}.sign-line{font-size:15px;color:var(--secondary)}
 @media(max-width:899px){.nav-mark{margin-right:auto}.nav-price{margin-left:0}.js .b-q{max-width:15ch}.js .opening-offer{top:62%;max-width:34ch}}
 @media(max-height:480px){.js .b-q{font-size:clamp(34px,8.8vh,52px);top:43%}.js .opening-offer{top:66%;font-size:14px}.js .scroll-cue{bottom:2%}}
-#kvFly canvas:first-child{filter:brightness(0) saturate(100%) invert(24%) sepia(91%) saturate(2470%) hue-rotate(355deg) brightness(88%)}
 @media(min-height:650px){.js .opening-offer{top:58%}}
 main section[id]{scroll-margin-top:72px}
 @media(max-width:899px){.nav{padding-top:6px;padding-bottom:6px}main section[id]{scroll-margin-top:56px}}

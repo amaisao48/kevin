@@ -72,7 +72,10 @@
   setupBar();
   var nav = $('#nav');
   var navTick = function () {};   // set by buildStage: the nav's world (light or night) and its step-aside
-  window.addEventListener('scroll', function () { navTick(); }, { passive: true });
+  window.addEventListener('scroll', function () {
+    // The timeline owns the header while pinned. Below it only the moving paper edge matters.
+    if (stageST && stageST.progress === 1) navTick();
+  }, { passive: true });
   var stageST = null, stageTL = null, UNIT = 1, lastW = 0, lastH = 0;
   var others = [];
 
@@ -230,7 +233,6 @@
       ring(rim, r, ry, grow * leave);
       ring(shade, r, ry, grow * leave);
       if (shade) shade.style.visibility = r > 10 && r < rEdge ? 'inherit' : 'hidden';
-      navTick();
     }
     if (nSky) paintNightSky(nSky, W, H, phone);
     paintNight();
@@ -634,7 +636,7 @@
     var prodEl = document.getElementById('product');
     stageTL = tl;
     tl.scrollTrigger = ScrollTrigger.create({
-      trigger: '#stage', start: 'top top', end: '+=' + Math.round(total * UNIT), pin: '.stage-in', scrub: true,
+      trigger: '#stage', start: 'top top', end: '+=' + Math.round(total * UNIT), pin: '.stage-in', scrub: matchMedia('(pointer:fine)').matches ? 0.16 : true,
       animation: tl, anticipatePin: 1,
       onLeave: function () { navPriceOn(true); nav.classList.remove('hide'); nav.inert = false; navTick(); if (brain) brain.stop(); if (mini) mini.stop(); },
       onEnterBack: function () { if (brain) brain.start(); navTick(); }
@@ -643,13 +645,18 @@
     // the nav follows the world: dark once the night has passed its buttons, white again once the paper is under it
     navTick = function () {
       if (!stageST) return;
-      var t = tl.time(), pTop = prodEl ? prodEl.getBoundingClientRect().top : 1e9;
+      // The paper cannot intersect the pin during the early scenes. Only measure near
+      // the handoff, and collect both rectangles before changing any styles.
+      var nearPaper = stageST.end - window.scrollY < H * 2;
+      var pTop = nearPaper && prodEl ? prodEl.getBoundingClientRect().top : Infinity;
+      var sr2 = pTop < H + 2 ? sin.getBoundingClientRect() : null;
+      var t = tl.time();
       // far down the page with everything already put back: nothing to do
       if (pTop < -400 && sin.style.visibility === 'hidden' && !html.classList.contains('kv-stage') && !html.classList.contains('kv-night') && !nav.classList.contains('hide')) return;
       // on the pinned stage nothing scrolls under the nav, so it drops its white bar until the paper comes back under it
       var onStage = pTop > navH - 1 && stageST.progress < 1;
       if (picker) {
-        picker.parentNode.hidden = !onStage;
+        if (picker.parentNode.hidden === onStage) picker.parentNode.hidden = !onStage;
         picker.parentNode.style.setProperty('--scene-progress', stageST.progress.toFixed(4));
       }
       var dark = onStage && nP.r >= rNav;
@@ -658,10 +665,10 @@
       var hideNav = stageST.isActive && t > hideA && t < hideB && !nav.contains(document.activeElement);
       if (nav.classList.contains('hide') !== hideNav) { nav.classList.toggle('hide', hideNav); nav.inert = hideNav; }
       // the stage only exists above the paper's leading edge (the sections after the sheet are see-through)
-      var sr2 = sin.getBoundingClientRect(), cut = Math.max(0, Math.round(sr2.bottom - Math.max(sr2.top, pTop)));
+      var cut = sr2 ? Math.max(0, Math.round(sr2.bottom - Math.max(sr2.top, pTop))) : 0;
       var clip = cut <= 0 ? '' : cut >= sr2.height - 1 ? 'inset(0 0 100% 0)' : 'inset(0 0 ' + cut + 'px 0)';
       if (sin.style.clipPath !== clip) { sin.style.clipPath = clip; sin.style.webkitClipPath = clip; }
-      var gone = cut >= sr2.height - 1;
+      var gone = !!sr2 && cut >= sr2.height - 1;
       if ((sin.style.visibility === 'hidden') !== gone) sin.style.visibility = gone ? 'hidden' : '';
     };
     tl.eventCallback('onUpdate', function () {
@@ -706,6 +713,9 @@
     var y = stageST.start + (u / stageTL.duration()) * (stageST.end - stageST.start);
     window.scrollTo(0, y);
     ScrollTrigger.update();
+    // Scene links seek immediately, even when wheel steps are being interpolated.
+    var scrub = stageST.getTween();
+    if (scrub) scrub.progress(1);
   }
   function jumpSection(id, p) {
     var o = others.filter(function (x) { return x.vars && x.vars.id === id; })[0];
@@ -966,9 +976,13 @@
     var on = null, raf = 0;
     function check() {
       raf = 0;
-      var vh = window.innerHeight, p = pr.getBoundingClientRect();
-      var show = window.innerWidth < 900 && prod.getBoundingClientRect().top < vh * 0.75 &&
-        !(p.top < vh - 60 && p.bottom > 60) && fin.getBoundingClientRect().top > vh - 40;
+      var vh = window.innerHeight;
+      var nearSections = !stageST || stageST.end - window.scrollY < vh * 2;
+      var show = false;
+      if (window.innerWidth < 900 && nearSections && prod.getBoundingClientRect().top < vh * 0.75) {
+        var p = pr.getBoundingClientRect();
+        show = !(p.top < vh - 60 && p.bottom > 60) && fin.getBoundingClientRect().top > vh - 40;
+      }
       if (show === on) return; on = show;
       bar.classList.toggle('on', show); html.classList.toggle('abar-on', show);
     }

@@ -9,8 +9,17 @@
   var DPR = Math.min(2, window.devicePixelRatio || 1);
   var W = 0, H = 0, phone = false;
   var P = [];           // particles
+  var starPoints = [];
+  var hasPaint = false;
+  var framePending = false;
+  var inkColor = '#e02e0d';  // The original filtered color, painted directly into the canvas.
   var sprite;           // one round point, drawn once
-  var st = { shatter: 0, gather: 0, release: 0, stars: 0, word: 1, hush: 0, chat: null, kv: null };
+  var shatter = 0;
+  var st = {
+    // The timeline starts and reverses the particle pass through this property.
+    get shatter() { return shatter; },
+    set shatter(value) { shatter = value; wake(); },
+    gather: 0, release: 0, stars: 0, word: 1, hush: 0, chat: null, kv: null };
   var word = null;      // the solid KEVIN, drawn from the SAME glyph picture the points are sampled from
   var t0 = performance.now();
   var scrollY = 0;
@@ -21,7 +30,7 @@
     sprite = document.createElement('canvas');
     sprite.width = sprite.height = 32;
     var g = sprite.getContext('2d');
-    g.fillStyle = '#fff';
+    g.fillStyle = inkColor;
     g.beginPath(); g.arc(16, 16, 15, 0, Math.PI * 2); g.fill();
   }
 
@@ -70,8 +79,7 @@
       ox: 0, oy: 0, row: 0, col: Math.random() < .5 ? '#2A2E37' : '#4A4F5B', vx: rnd(-1, 1), vy: rnd(-1.4, .2), tx: 0, ty: 0, hasT: false, d: 0, arc: 0, cell: 4, ex: true });
     // mix the extras into the chat grid so the shatter is even
     for (var i2 = P.length - 1; i2 > 0; i2--) { var j2 = (Math.random() * (i2 + 1)) | 0; var t2 = P[i2]; P[i2] = P[j2]; P[j2] = t2; }
-    // the chat window is light (the original page's chat, 2026-10-16): its tiles break off in its own colours
-    for (var c3 = 0; c3 < P.length; c3++) { var u = Math.random(); P[c3].cc = u < .72 ? '#F4F4F6' : u < .9 ? '#E4E5E9' : '#B9BCC4'; }
+    starPoints = P.filter(function (point) { return point.sa > 0; });
     if (st.chat) setChat(st.chat);
     if (st.kv) setLetters(st.kv);
   }
@@ -99,7 +107,7 @@
     off.width = Math.ceil(w * R); off.height = Math.ceil(h * R);
     var g = off.getContext('2d');
     g.scale(R, R);
-    g.fillStyle = '#EDEEF2';
+    g.fillStyle = inkColor;
     g.font = '900 expanded ' + kv.fs + 'px Archivo';
     if (g.font.indexOf('expanded') < 0) g.font = '900 ' + kv.fs + 'px Archivo';
     try { g.fontStretch = 'expanded'; } catch (e) {}
@@ -151,19 +159,35 @@
     for (var q2 = 0; q2 < P.length; q2++) if (!P[q2].hasT) P[q2].d = rnd(0, .32);
   }
 
-  function frame(now) {
+  function wake() {
+    if (framePending || document.hidden || (!hasPaint && st.shatter <= 0 && st.stars <= 0)) return;
+    framePending = true;
     requestAnimationFrame(frame);
+  }
+
+  function frame(now) {
+    framePending = false;
     if (document.hidden) return;
+    var s = st.shatter, g = st.gather, re = st.release, sk = st.stars;
+    if (s <= 0 && sk <= 0) {
+      if (hasPaint) ctx.clearRect(0, 0, W, H);
+      hasPaint = false;
+      return;
+    }
+    hasPaint = true;
     var t = (now - t0) / 1000;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    var s = st.shatter, g = st.gather, re = st.release, sk = st.stars;
-    if (s <= 0 && sk <= 0) return;
+    ctx.fillStyle = inkColor;
     var par = scrollY * .025;
     var active = s > 0 && re < 1;
-    for (var i = 0, n = P.length; i < n; i++) {
-      var p = P[i];
-      if (!active && p.sa <= 0) continue;   // the letter-only points are gone once the shatter is over
+    // Before assembly every visible shard has the same tint and opacity. Paint the
+    // cloud as one path; keep individual alpha and glyph textures during assembly.
+    var scatter = active && g === 0 && re === 0;
+    if (scatter) ctx.beginPath();
+    var points = active && !(g >= 1 && re > 0 && !BURST) ? P : starPoints;
+    for (var i = 0, n = points.length; i < n; i++) {
+      var p = points[i];
       var assembled = p.hasT && g >= 1 && (!BURST || re === 0);
       if (assembled && (p.sa <= 0 || re === 0)) continue;
       // star position with a slow drift and a little scroll parallax
@@ -201,6 +225,15 @@
       }
       if (active && st.hush > 0) a *= 1 - st.hush * .72;
       if (a <= .01) continue;
+      if (scatter) {
+        if (sq > .5) ctx.rect(x - r, y - r, r * 2, r * 2);
+        else {
+          var radius = r * 15 / 16;  // Same round footprint as the 32px sprite.
+          ctx.moveTo(x + radius, y);
+          ctx.arc(x, y, radius, 0, Math.PI * 2);
+        }
+        continue;
+      }
       if (ink > 0) {
         var tile = p.piece, scale = (.23 + .77 * ink) / word.resolution;
         var width = tile.w * scale, height = tile.h * scale;
@@ -209,11 +242,16 @@
       }
       if (ink >= 1) continue;
       ctx.globalAlpha = a * (1 - ink);
-      if (sq > .5) { ctx.fillStyle = p.cc; ctx.fillRect(x - r, y - r, r * 2, r * 2); }
+      if (sq > .5) { ctx.fillRect(x - r, y - r, r * 2, r * 2); }
       else ctx.drawImage(sprite, x - r, y - r, r * 2, r * 2);
+    }
+    if (scatter) {
+      ctx.globalAlpha = .9 * (1 - st.hush * .72);
+      ctx.fill();
     }
     if (word && g >= 1 && st.word > 0 && (!BURST || re === 0)) { ctx.globalAlpha = st.word; ctx.drawImage(word.img, word.x, word.y, word.w, word.h); }
     ctx.globalAlpha = 1;
+    wake();
   }
 
   // the same letters as a mask picture (the window HOME shows through, and the camera flies through its I)
@@ -229,6 +267,6 @@
   // width change: rebuild everything; height only (phone toolbars): re-centre the cloud on the new screen
   window.addEventListener('resize', function () { var wOld = W; if (size()) { if (Math.abs(W - wOld) > 1) build(); else if (st.chat) setChat(st.chat); } });
   makeSprite(); size(); build();
-  requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange', wake);
   window.KVSky = { st: st, setChat: setChat, setLetters: setLetters, rebuild: build, mask: letterMask, wordPic: function () { return word; }, size: function () { return { w: W, h: H }; } };
 })();
