@@ -41,12 +41,31 @@
 
 <header class="nav" id="nav">
   <a class="nav-mark" href="#top" aria-label="KEVIN, back to top">KEVIN</a>
+  <label class="scene-picker" hidden>
+    <span aria-hidden="true">Scenes</span>
+    <select id="scenePicker" aria-label="Jump to a scene">
+      <option value="">Choose a scene</option>
+      <option value="opening">The opening</option>
+      <option value="chat">When chat loses the thread</option>
+      <option value="name">Meet KEVIN</option>
+      <option value="home">Your home screen</option>
+      <option value="work">A job in progress</option>
+      <optgroup label="Inside a build">
+        <option value="layer0">01. Brain</option>
+        <option value="layer1">02. Interface</option>
+        <option value="layer2">03. Models</option>
+        <option value="layer3">04. Skills and robots</option>
+        <option value="layer4">05. Hooks</option>
+      </optgroup>
+      <option value="product">After the walkthrough</option>
+    </select>
+  </label>
   <nav aria-label="Sections">
     <a href="#payoff">What you get</a>
     <a href="#screens">Interfaces</a>
     <a href="#departments">Departments</a>
   </nav>
-  <a class="btn btn-line nav-price" id="navPrice" href="#pricing">See pricing</a>
+  <a class="btn btn-line nav-price" id="navPrice" href="#pricing">Pricing</a>
   <a class="btn btn-line nav-book" href="mailto:amaisao48@gmail.com?subject=KEVIN%20build">Book a build</a>
 </header>
 <!-- phones: the two actions in thumb reach once the story is over; it steps aside inside pricing and at the final call -->
@@ -73,16 +92,17 @@
 
     <!-- 1. The opening story -->
     <div class="story" id="story">
-      <h1 class="beat b-q">Are you still working out of <span class="opening-accent">chat windows?</span></h1>
-      <p class="opening-offer">A custom AI system built around your business.<br><b>Builds start at $1500.</b> You own every file.</p>
-      <p class="beat b-behind">You give it the job.</p>
-      <p class="beat b-boomer">Then you have to give it the context again.</p>
+      <div class="opening-copy">
+        <h1 class="beat b-q">Are you still working out of <span class="opening-accent">chat windows?</span></h1>
+        <p class="opening-offer">A custom AI system built around your business.<br><b>Builds start at $1500.</b> You own every file.</p>
+      </div>
+      <p class="beat b-boomer">Every new chat needs the same backstory.</p>
       <p class="beat b-bloat">Chat windows get bloated.</p>
       <p class="beat b-halluc">Then they start making things up.</p>
       <p class="beat b-forget">And none of your work carries over.</p>
       <p class="beat b-demo">Chat windows are a demo.<br><span class="gold">Not the real product.</span></p>
       <p class="beat b-pc">No native way to control your PC.<br>No way to do the work for you.</p>
-      <p class="scroll-cue" aria-hidden="true">Scroll to see how it works <span>↓</span></p>
+      <p class="scroll-cue" aria-hidden="true">Scroll or pick a scene <span>↓</span></p>
     </div>
 
     <!-- the original page's chat window (Anthony 2026-10-16: "the original one with the gray boxes, much more flowy,
@@ -285,9 +305,9 @@
 
 <!-- ============ What it is ============ -->
 <section class="sec statement" id="product">
-  <h2 class="st-h">A custom-coded terminal and .md file system, set up around <span class="y">your</span> business.</h2>
+  <h2 class="st-h">Your files are the <span class="y">operating manual.</span></h2>
   <div class="st-row">
-    <p class="lede">The step from everyday chat window user to running a team of agents on your company's operations. It knows your business, and it's connected where it needs to be.</p>
+    <p class="lede">I build you a custom terminal where AI agents work from your price book, job notes and rules. You can open the files yourself and change how the work gets done.</p>
     <div class="st-act">
       <div class="row-cta"><a class="btn btn-gold" href="mailto:amaisao48@gmail.com?subject=KEVIN%20build">Book a build</a><a class="btn btn-line" href="#pricing">See pricing</a></div>
       <p class="teaser">Builds start at $1500.</p>
@@ -298,28 +318,21 @@
 <!-- ============ The payoff (2026-11-25): what you have when it's running ============ -->
 <section class="sec payoff" id="payoff" aria-labelledby="payoff-h">
   <div class="pay-head">
-    <h2 class="t-xl" id="payoff-h">What you have when it's running.</h2>
-    <p class="lede">These are results from my own businesses, built from the same parts yours gets.</p>
+    <h2 class="t-xl" id="payoff-h">What KEVIN does in my businesses.</h2>
   </div>
   <div class="pay-pin" id="payPin">
     <ol class="pay-leads">
-      <li class="pay pay-lead" data-n="1"><h3>I replaced a whole marketing department.</h3><p>Ad reports, ad creative, the website, social posts, short video and review replies for my family's flooring company come out of KEVIN now. I approve what goes out. Yours gets the same team.</p></li>
-      <li class="pay pay-lead" data-n="2"><h3>You get a full-time seasoned coder.</h3><p>KEVIN writes software for your business all day: tools, websites, automations and its own repairs. You describe the job in plain English, and you own every file it writes.</p></li>
-      <li class="pay pay-lead" data-n="3"><h3>The Jarvis the course sellers demo, built and working.</h3><p>You talk to your PC and it answers. It files your documents where they belong, sorts your inbox and drafts the replies, and its agents work overnight. People sell courses showing you this setup. You get it running on your own machine.</p></li>
+      <li class="pay pay-lead" data-n="1"><h3>I replaced a whole marketing department.</h3><p>At my family's flooring company, KEVIN handles our ads, website, social posts and review replies. I check the work before it goes out.</p></li>
+      <li class="pay pay-lead" data-n="2"><h3>I build tools by describing the job.</h3><p>I tell KEVIN what I need in plain English. It writes the code, and I can ask it to fix what doesn't work.</p></li>
+      <li class="pay pay-lead" data-n="3"><h3>I wake up to replies I can review.</h3><p>KEVIN sorts my inbox, files documents and drafts replies overnight. At my desk I use the voice add-on to ask for work out loud.</p></li>
     </ol>
     <div class="pay-prog" aria-hidden="true"><span class="pp-n" id="payNum">01</span><span class="pp-bars"><i></i><i></i><i></i></span><span class="pp-of">03</span></div>
   </div>
   <ul class="pay-more">
-    <li class="pay"><h3>Your own CRM, and you can change every byte.</h3><p>Think Salesforce or Follow Up Boss, coded around how your business sells. Tags update as leads move. Drip campaigns run from those tags automatically. You own the code, so no vendor decides what it does or what a seat costs.</p></li>
-    <li class="pay"><h3>You never buy another course.</h3><p>Saw a tactic in a reel or behind a paywall? Send KEVIN the link. It watches the whole video, traces the idea back to its source and builds the working version into your setup.</p></li>
-    <li class="pay"><h3>You can reverse engineer anything.</h3><p>Point it at a competitor's website, a tool you overpay for or software that's missing one feature. It takes the thing apart, shows you how it works and builds your version.</p></li>
+    <li class="pay"><h3>Your CRM can follow your rules.</h3><p>When a lead moves, its tags update and the right follow-up starts. You can change the rules yourself.</p></li>
+    <li class="pay"><h3>Put an idea from a reel to work.</h3><p>Send a reel. KEVIN checks the original source and builds the feature into your setup.</p></li>
+    <li class="pay"><h3>Build the feature your software is missing.</h3><p>Show KEVIN a tool you like. It can explain how it works and help you build a version that fits your business.</p></li>
   </ul>
-  <ul class="pay-strip">
-    <li>Your morning starts with the work done: leads answered, quotes drafted, invoices chased, each one waiting for your yes.</li>
-    <li>You correct it once. It saves the lesson and follows it in every session, on every model.</li>
-    <li>You stop researching AI. On Partner I test each new model and tool and wire the good ones into your setup.</li>
-  </ul>
-  <div class="row-cta pay-cta"><a class="btn btn-gold" href="mailto:amaisao48@gmail.com?subject=KEVIN%20build">Book a build</a><a class="btn btn-line" href="#pricing">See pricing</a></div>
 </section>
 
 <!-- ============ Real interfaces ============ -->
@@ -366,6 +379,70 @@
   </div>
 </section>
 
+<!-- ============ Pricing ============ -->
+<section class="sec pricing" id="pricing">
+  <h2 class="t-xl">Pricing.</h2>
+  <p class="lede">How much would you like to build yourself? Every plan gives you the whole system. The difference is how much I set up with you and whether I stay on after handover.</p>
+  <!-- PRICES: every price on the page lives ONLY in the four .amt spans in this section (Starter, Full, Partner, Care) and the teaser line in #product. -->
+  <!-- One grid for every screen: the three plans side by side, then only the lines that differ. On phones the row name sits above its three values. -->
+  <table class="ptable" role="table">
+    <caption class="sr">Starter, Full and Partner compared</caption>
+    <thead role="rowgroup"><tr role="row">
+      <th scope="col" role="columnheader" class="ph-lab"><span class="sr">Plan</span></th>
+      <th scope="col" role="columnheader" class="ph"><span class="pn">Starter</span><span class="amt" data-plan="starter">$1500</span><span class="when">Once. About 2 weeks.</span><span class="tag">I set up one department. You can build out the rest.</span><a class="btn btn-line" href="mailto:amaisao48@gmail.com?subject=KEVIN%20Starter">Book Starter</a></th>
+      <th scope="col" role="columnheader" class="ph"><span class="pn">Full</span><span class="amt" data-plan="full">$3500</span><span class="when">Once. About 4 weeks.</span><span class="tag">We build up to 4 departments, with training calls.</span><a class="btn btn-gold" href="mailto:amaisao48@gmail.com?subject=KEVIN%20Full">Book Full</a></th>
+      <th scope="col" role="columnheader" class="ph"><span class="pn">Partner</span><span class="amt" data-plan="partner">$2500</span><span class="when">Monthly. 3-month minimum. Build included.</span><span class="tag">I build the departments you name and keep them current.</span><a class="btn btn-line" href="mailto:amaisao48@gmail.com?subject=KEVIN%20Partner">Book Partner</a></th>
+    </tr></thead>
+    <tbody role="rowgroup">
+      <tr class="grp" role="row"><th scope="colgroup" colspan="4" role="rowheader">What I build with you</th></tr>
+      <tr role="row"><th scope="row" role="rowheader">Departments I set up with you</th><td role="cell">1 of your choice</td><td role="cell">Up to 4</td><td role="cell">Every one you name</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Skills I build</th><td role="cell">5</td><td role="cell">Up to 12</td><td role="cell">No cap</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Robots I build</th><td role="cell">2: brief and backup</td><td role="cell">Up to 6</td><td role="cell">No cap</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Dry run</th><td role="cell">3 days</td><td role="cell">7 days</td><td role="cell">Until it runs your way</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Live calls with me</th><td role="cell">Handover call</td><td role="cell">Handover and 2 training calls</td><td role="cell">Weekly</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Help after handover</th><td role="cell">Fixes for 30 days</td><td role="cell">Fixes for 60 days</td><td role="cell">Unlimited requests, one at a time</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">New models, tools and research</th><td role="cell" class="no">Yours to follow, or add care</td><td role="cell" class="no">Yours to follow, or add care</td><td role="cell">I follow them and update yours while you stay</td></tr>
+    </tbody>
+  </table>
+  <div class="every">
+    <h3>In every plan</h3>
+    <ul>
+      <li>Interview and blueprint</li>
+      <li>The KEVIN app, brain and memory</li>
+      <li>A team of agents, set up with you</li>
+      <li>Connected to your software, where it allows it</li>
+      <li>Hooks and locks: customer messages wait for your yes</li>
+      <li>Ask KEVIN how anything works, or to fix itself</li>
+      <li>Change anything, or build more skills, robots and agents yourself</li>
+      <li>Walkthrough video, and you own every file</li>
+    </ul>
+  </div>
+  <div class="after">
+  <div class="care">
+    <h3>Care plan</h3>
+    <p>Add care to Starter or Full, or keep it when you leave Partner. I check your system monthly, add one new skill a month, connect new models and handle fixes. Cancel any month.</p>
+    <p class="care-amt"><span class="amt" data-plan="care">$200</span> a month</p>
+  </div>
+  <div class="terms">
+    <h3>Other costs</h3>
+    <p>You pay Claude, ChatGPT and any other paid software directly. You can build extra departments with KEVIN yourself or move up a plan.</p>
+    <p>Voice and a private local model are optional. We scope them in your interview.</p>
+    <a class="build-details" href="#steps">See how the build works</a>
+  </div>
+  </div>
+</section>
+
+<!-- ============ Add-on: the model that won't say no (2026-11-25) ============ -->
+<section class="sec openm" id="open-models" aria-labelledby="openm-h">
+  <div class="openm-in">
+    <div class="openm-head">
+      <h3 id="openm-h">Want to run a model on your own computer?</h3>
+      <p class="openm-n">Optional local model</p>
+    </div>
+    <p class="openm-tx">If your hardware supports it, I can set up a private open model with the refusal filters removed. We check the fit during your interview.</p>
+  </div>
+</section>
+
 <!-- ============ Themes: a compact strip under the real interfaces (A2) ============ -->
 <section class="sec themes" id="themes" aria-labelledby="themes-h">
   <div class="th-strip">
@@ -382,27 +459,22 @@
 <section class="built" id="built">
   <div class="built-in">
     <h2 class="t-xl">This page was built in KEVIN.</h2>
-    <p>I designed and coded this page inside the same setup you get. Yours can build pages like it.</p>
-    <p>And yes, AI built it. The AI runs your interview, maps how your tools fit together and shapes the brain, skills and hooks around you. That's what makes it tailored to you. I check every piece on your real files before it's yours.</p>
+    <p>I used KEVIN to design and code the page you're reading.</p>
   </div>
 </section>
 
 <!-- ============ A full marketing team ============ -->
 <section class="sec mkt" id="marketing">
-  <h2 class="t-xl">A full marketing team.</h2>
-  <p class="lede">This is the department I replaced first. It plans, writes, edits and reports every day, in your voice, from what it knows about your business. You approve what goes out.</p>
+  <div class="paper-intro">
+    <h2 class="t-xl">Marketing at my flooring company.</h2>
+    <p class="lede">Marketing was the first department I handed over. I still approve what goes out.</p>
+  </div>
   <dl class="mkt-list">
-    <div><dt>Ad report</dt><dd>Spend, leads and cost per lead from your ad accounts, every Monday.</dd></div>
-    <div><dt>Ad creative</dt><dd>New ad images and copy to test against your best performer.</dd></div>
-    <div><dt>Social posts</dt><dd>A week of posts written from your real jobs and photos.</dd></div>
-    <div><dt>Auto posting</dt><dd>Approved posts go out across your accounts on the schedule you set.</dd></div>
-    <div><dt>Short video</dt><dd>Clips cut from your long videos and captioned for Reels, TikTok and Shorts.</dd></div>
-    <div><dt>Review replies</dt><dd>A reply drafted for every new review.</dd></div>
-    <div><dt>Lead follow-up</dt><dd>Replies to new leads, then follow-ups until they answer.</dd></div>
-    <div><dt>Email campaigns</dt><dd>Seasonal offers to past customers, written and segmented.</dd></div>
-    <div><dt>Landing pages</dt><dd>A page for each offer that matches the ad it came from.</dd></div>
-    <div><dt>AI scrub</dt><dd>Every email, proposal and PDF passes a filter that strips the tells people use to spot AI writing, in the words and in the file itself.</dd></div>
-    <div><dt>The numbers</dt><dd>What worked last month in plain English, and what to try next.</dd></div>
+    <div><dt>Ads and landing pages</dt><dd>New images and copy to test against our best ad, with a matching page for each offer.</dd></div>
+    <div><dt>Posts and short video</dt><dd>A week of posts from real jobs, plus captioned clips for Reels, TikTok and Shorts. I approve the schedule.</dd></div>
+    <div><dt>Replies and follow-ups</dt><dd>Drafts for new reviews and leads, follow-ups as leads move, and seasonal emails to past customers.</dd></div>
+    <div><dt>Copy review</dt><dd>KEVIN checks emails, proposals and PDFs for wording and file details that give away an AI draft.</dd></div>
+    <div><dt>Reporting</dt><dd>Spend, leads and cost per lead on Monday. At month end I see what worked and what to test next.</dd></div>
   </dl>
 </section>
 
@@ -442,20 +514,20 @@
 <!-- ============ The reel feature ============ -->
 <section class="sec reel" id="reel">
   <h2 class="t-xl">Saw a cool feature behind a sales course?</h2>
-  <p class="lede">Send KEVIN the reel. It watches the whole video, finds the real information at its source and builds the feature into your setup, without you buying the course.</p>
+  <p class="lede">Send it to KEVIN. Here's how an idea in a video becomes a feature you can use.</p>
   <div class="film" id="film" role="img" aria-label="Frames from real KEVIN screens, read one by one"><span><img src="media/frames/f0.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:01</i></span><span><img src="media/frames/f1.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:02</i></span><span><img src="media/frames/f2.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:04</i></span><span><img src="media/frames/f3.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:06</i></span><span><img src="media/frames/f4.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:08</i></span><span><img src="media/frames/f5.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:09</i></span><span><img src="media/frames/f6.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:11</i></span><span><img src="media/frames/f7.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:13</i></span><span><img src="media/frames/f8.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:15</i></span><span><img src="media/frames/f9.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:16</i></span><span><img src="media/frames/f10.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:18</i></span><span><img src="media/frames/f11.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:20</i></span></div>
   <ol class="steps3">
     <li><p class="s-n">1</p><h3>Send the reel</h3><p>Drop the link in a chat: Instagram, TikTok, YouTube or your own screen recording.</p></li>
-    <li><p class="s-n">2</p><h3>It watches all of it</h3><p>It pulls the frames and the transcript, then reads both.</p></li>
-    <li><p class="s-n">3</p><h3>It builds it for you</h3><p>It traces the idea to the original source and builds a version that works in your setup. You approve it before it goes live.</p></li>
+    <li><p class="s-n">2</p><h3>Read the footage</h3><p>It pulls the frames and the transcript, then reads both.</p></li>
+    <li><p class="s-n">3</p><h3>Build the feature</h3><p>It traces the idea to the original source and builds a version that works in your setup. You approve it before it goes live.</p></li>
   </ol>
 </section>
 
 <!-- ============ Built on studied practice (2026-11-25) ============ -->
 <section class="sec studied" id="studied" aria-labelledby="studied-h">
   <div class="std-head">
-    <h2 class="t-xl" id="studied-h">Built on studied practice.</h2>
-    <p class="lede">Every part of KEVIN traces back to something the people building and shipping with AI put in writing and proved. I read it, test it on my own companies and keep what holds up.</p>
+    <h2 class="t-xl" id="studied-h">How I check the work.</h2>
+    <p class="lede">I test other builders' methods in my own businesses before I put them in a client build.</p>
   </div>
   <dl class="std-nums">
     <div><dt>workflows</dt><dd data-to="13">13</dd></div>
@@ -464,11 +536,11 @@
     <div><dt>systems graded</dt><dd data-to="19">19</dd></div>
   </dl>
   <div class="std-grid">
-    <article class="std"><h3>13 studied ways to run a job.</h3><p>A quick fix runs lean. A risky change gets a second model that tries to break it before it runs. Each of the 13 workflows sets the model and the effort level for every helper, and each comes from published practice, including Anthropic's engineering team, Andrej Karpathy's LLM Council and Geoffrey Huntley's loop.</p></article>
-    <article class="std"><h3>Every system scored 0 to 100.</h3><p>I grade every system I build against 26 practices taken from the strongest published setups: Anthropic, OpenAI's Codex team, Stripe, Vercel, Shopify's CEO and the creator of Claude Code. A new practice joins the list only when two independent sources back it, one of them first-hand. Stars and hype threads don't count. I have built 19 systems that get this grade, and I mark none of them finished, because the bar keeps moving.</p></article>
-    <article class="std"><h3>Re-checked every week.</h3><p>A research agent reads what's new every Sunday and proposes changes. The skill library gets its own check every night. When something better is proven, my setup changes first. Yours follows on Partner or the care plan.</p></article>
+    <article class="std"><h3>A second opinion on risky work.</h3><p>A quick fix gets a short workflow. For a risky change, a second model tries to break the plan first. The 13 workflows draw on published work from Anthropic's engineers, Andrej Karpathy and Geoffrey Huntley.</p></article>
+    <article class="std"><h3>Every system scored 0 to 100.</h3><p>I score each build against 26 practices from teams including OpenAI, Stripe and Vercel. Before a practice makes the list, I need two independent sources, one of them first-hand.</p></article>
+    <article class="std"><h3>Re-checked every week.</h3><p>My research agent checks for new methods on Sundays and checks the skill library nightly. I try changes on my own setup first. Partner and care plan clients get the ones I keep.</p></article>
   </div>
-  <p class="std-fine">None of these people or companies endorse KEVIN. I study what they publish and build on it.</p>
+  <p class="std-fine">These are research sources. None of these people or companies endorse KEVIN.</p>
 </section>
 
 <!-- ============ Open the folder ============ -->
@@ -595,7 +667,7 @@ if tool.startswith("send_") and not approved(call):
   </details>
   <div class="skills" id="skills">
   <h2 class="t-xl">A researched skill library.</h2>
-  <p class="lede">Your brain comes stocked with the newest open-source skills, plus the ones I built to run a real company. That includes REA for reverse engineering anything, the latest design stack, and a human-voice filter on every word a customer reads. Your interview decides which ones you get and how each one is tuned.</p>
+  <p class="lede">I use open-source skills alongside ones I wrote for my own companies. In the interview, we pick the jobs you want yours to handle.</p>
   <div class="shelves">
     <div class="shelf"><h3>Sales</h3><ul><li>quote-from-notes</li><li>lead-reply</li><li>follow-up</li><li>prospect-research</li><li>deal-summary</li></ul></div>
     <div class="shelf"><h3>Marketing</h3><ul><li>ad-report</li><li>social-posts</li><li>review-reply</li><li>email-campaign</li><li>human-voice</li></ul></div>
@@ -610,8 +682,10 @@ if tool.startswith("send_") and not approved(call):
 
 <!-- ============ Interview to handover ============ -->
 <section class="sec timeline" id="steps">
-  <h2 class="t-xl">Interview to handover.</h2>
-  <p class="lede">Full build shown. Starter runs the same steps in about 2 weeks. On Partner, I stay on after handover and keep it current.</p>
+  <div class="paper-intro">
+    <h2 class="t-xl">Interview to handover.</h2>
+    <p class="lede">This is the Full build. Starter follows the same steps in about 2 weeks. With Partner, I stay on after handover.</p>
+  </div>
   <ol class="tl">
     <li><p class="tl-w">Week 1</p><h3>Interview</h3><p>You talk through how the business runs. The AI listens for the work that eats your week.</p></li>
     <li><p class="tl-w">Week 1</p><h3>Blueprint</h3><p>Your shape, rules and first skills. You approve them before anything gets built.</p></li>
@@ -651,69 +725,6 @@ if tool.startswith("send_") and not approved(call):
   </article>
 </section>
 
-<!-- ============ Pricing ============ -->
-<section class="sec pricing" id="pricing">
-  <h2 class="t-xl">Pricing.</h2>
-  <p class="lede">Every plan gets the whole system: the KEVIN app, the brain, a team of agents and connections to the software you use, where it allows it. Any plan can take on any job on this page, and you can change it and build on it yourself. The plan sets how much of me you get: how much I build with you, and whether I stay on to keep it current.</p>
-  <!-- PRICES: every price on the page lives ONLY in the four .amt spans in this section (Starter, Full, Partner, Care) and the teaser line in #product. -->
-  <!-- One grid for every screen: the three plans side by side, then only the lines that differ. On phones the row name sits above its three values. -->
-  <table class="ptable" role="table">
-    <caption class="sr">Starter, Full and Partner compared</caption>
-    <thead role="rowgroup"><tr role="row">
-      <th scope="col" role="columnheader" class="ph-lab"><span class="sr">Plan</span></th>
-      <th scope="col" role="columnheader" class="ph"><span class="pn">Starter</span><span class="amt" data-plan="starter">$1500</span><span class="when">One time, about 2 weeks</span><span class="tag">The whole system, set up small. You grow it with KEVIN.</span><a class="btn btn-line" href="mailto:amaisao48@gmail.com?subject=KEVIN%20Starter">Book Starter</a></th>
-      <th scope="col" role="columnheader" class="ph"><span class="pn">Full</span><span class="amt" data-plan="full">$3500</span><span class="when">One time, about 4 weeks</span><span class="tag">Up to 4 departments built with you, plus training calls.</span><a class="btn btn-gold" href="mailto:amaisao48@gmail.com?subject=KEVIN%20Full">Book Full</a></th>
-      <th scope="col" role="columnheader" class="ph"><span class="pn">Partner</span><span class="amt" data-plan="partner">$2500</span><span class="when">A month, 3 month minimum, build included</span><span class="tag">The jump start. I build all of it and keep it current.</span><a class="btn btn-line" href="mailto:amaisao48@gmail.com?subject=KEVIN%20Partner">Book Partner</a></th>
-    </tr></thead>
-    <tbody role="rowgroup">
-      <tr class="grp" role="row"><th scope="colgroup" colspan="4" role="rowheader">How much of me you get</th></tr>
-      <tr role="row"><th scope="row" role="rowheader">Departments I set up with you</th><td role="cell">1 of your choice</td><td role="cell">Up to 4</td><td role="cell">Every one you name</td></tr>
-      <tr role="row"><th scope="row" role="rowheader">Skills I build</th><td role="cell">5</td><td role="cell">Up to 12</td><td role="cell">No cap</td></tr>
-      <tr role="row"><th scope="row" role="rowheader">Robots I build</th><td role="cell">2: brief and backup</td><td role="cell">Up to 6</td><td role="cell">No cap</td></tr>
-      <tr role="row"><th scope="row" role="rowheader">Dry run</th><td role="cell">3 days</td><td role="cell">7 days</td><td role="cell">Until it runs your way</td></tr>
-      <tr role="row"><th scope="row" role="rowheader">Live calls with me</th><td role="cell">Handover call</td><td role="cell">Handover and 2 training calls</td><td role="cell">Weekly</td></tr>
-      <tr role="row"><th scope="row" role="rowheader">Help after handover</th><td role="cell">Fixes for 30 days</td><td role="cell">Fixes for 60 days</td><td role="cell">Unlimited requests, one at a time</td></tr>
-      <tr role="row"><th scope="row" role="rowheader">New models, tools and research</th><td role="cell" class="no">Yours to follow, or add care</td><td role="cell" class="no">Yours to follow, or add care</td><td role="cell">I follow them and update yours while you stay</td></tr>
-    </tbody>
-  </table>
-  <div class="every">
-    <h3>In every plan</h3>
-    <ul>
-      <li>Interview and blueprint</li>
-      <li>The KEVIN app, brain and memory</li>
-      <li>A team of agents, set up with you</li>
-      <li>Connected to your software, where it allows it</li>
-      <li>Hooks and locks: customer messages wait for your yes</li>
-      <li>Ask KEVIN how anything works, or to fix itself</li>
-      <li>Change anything, or build more skills, robots and agents yourself</li>
-      <li>Walkthrough video, and you own every file</li>
-    </ul>
-  </div>
-  <div class="after">
-  <div class="care">
-    <h3>Care plan</h3>
-    <p>For Starter and Full: a monthly health check, one new skill a month, new models plugged in for you, and fixes. Cancel any month. Leaving Partner? You can keep care.</p>
-    <p class="care-amt"><span class="amt" data-plan="care">$200</span> a month</p>
-  </div>
-  <div class="terms">
-    <p>If you like to build, Starter gets you the full value: KEVIN builds the rest with you. Partner is the jump start. I build more of it for you, and while you stay on I keep it current, so you never have to research the next model or tool for your setup.</p>
-    <p>A department outside your plan is yours to build with KEVIN, or move up a plan. AI plans like Claude or ChatGPT, and any paid software, are billed to you by their makers.</p>
-    <p>Add-ons, scoped in your interview: voice, and a private model that won't say no.</p>
-  </div>
-  </div>
-</section>
-
-<!-- ============ Add-on: the model that won't say no (2026-11-25) ============ -->
-<section class="sec openm" id="open-models" aria-labelledby="openm-h">
-  <div class="openm-in">
-    <div class="openm-head">
-      <h3 id="openm-h">Need a model that won't say no?</h3>
-      <p class="openm-n">Add-on. Depends on your hardware.</p>
-    </div>
-    <p class="openm-tx">Mainstream models refuse some legitimate work, like blunt sales copy or security tests on your own systems. If your computer can run one, I'll set you up with an abliterated model: an open model with the refusals removed, running privately on your own machine. Use it to sharpen a prompt your main model turned down, or to get a second look with no filter. It depends on the software you have and the setup you want, so we settle it in the interview.</p>
-  </div>
-</section>
-
 <!-- ============ FAQ ============ -->
 <section class="sec faq" id="faq">
   <h2 class="t-xl">Questions.</h2>
@@ -750,7 +761,6 @@ if tool.startswith("send_") and not approved(call):
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/ScrambleTextPlugin.min.js" defer></script>
-<script src="vendor/lenis.min.js" defer></script>
 <script src="js/brain-data.js" defer></script>
 <script src="js/brain.js" defer></script>
 <script src="js/sky.js" defer></script>

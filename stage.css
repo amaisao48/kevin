@@ -101,3 +101,8 @@ html:not(.js) .kv-word{color:#d5360a}
 }
 
 @media (prefers-reduced-motion:reduce){.js .nav,.js .nav-price,.js .nav-mark{transition:none}}
+
+/* One silhouette from the assembled atoms to the resting HOME signature. */
+.kv-fly canvas{position:absolute;inset:0;width:100%;height:100%}
+.js .home-kv.has-wordmark{width:clamp(58px,6vw,78px);font-size:0;line-height:0;letter-spacing:0}
+.home-kv.has-wordmark canvas{display:block;width:100%;height:auto}

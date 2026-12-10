@@ -53,13 +53,21 @@
   gsap.registerPlugin(ScrollTrigger);
   if (window.ScrambleTextPlugin) gsap.registerPlugin(ScrambleTextPlugin);
   ScrollTrigger.config({ ignoreMobileResize: true });
-  var lenis = null;
-  if (window.Lenis && matchMedia('(pointer:fine)').matches) {
-    lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1 });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
-    gsap.ticker.lagSmoothing(0);
-  }
+  // Native scrolling keeps a wheel, touch gesture and keyboard at the same story position.
+  var picker = $('#scenePicker');
+  var sceneTimes = {};
+  picker.addEventListener('change', function () {
+    var scene = picker.value;
+    if (scene === 'product') {
+      var product = $('#product');
+      product.setAttribute('tabindex', '-1');
+      product.focus({ preventScroll: true });
+      product.scrollIntoView({ block: 'start' });
+    } else if (Object.prototype.hasOwnProperty.call(sceneTimes, scene)) {
+      jumpUnit(sceneTimes[scene]);
+    }
+    picker.value = '';
+  });
   var themes = setupThemes();
   setupBar();
   var nav = $('#nav');
@@ -68,8 +76,26 @@
   var stageST = null, stageTL = null, UNIT = 1, lastW = 0, lastH = 0;
   var others = [];
 
+  var landingHash = location.hash;
+  function cancelLandingJump() { landingHash = ''; }
+  function landingKey(e) {
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) cancelLandingJump();
+  }
+  if (landingHash) {
+    window.addEventListener('wheel', cancelLandingJump, { passive: true });
+    window.addEventListener('touchmove', cancelLandingJump, { passive: true });
+    window.addEventListener('keydown', landingKey);
+  }
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
     buildAll();
+    window.removeEventListener('wheel', cancelLandingJump);
+    window.removeEventListener('touchmove', cancelLandingJump);
+    window.removeEventListener('keydown', landingKey);
+    // Pin spacing changes the document height. Resolve incoming section links against the finished layout.
+    if (landingHash && landingHash === location.hash) {
+      var section = document.getElementById(landingHash.slice(1));
+      if (section) section.scrollIntoView();
+    }
     var m = /[?&]at=([\d.]+)/.exec(location.search);
     if (m) jumpUnit(parseFloat(m[1]));
     var s = /[?&]sec=([a-z]+):([\d.]+)/.exec(location.search);
@@ -117,19 +143,11 @@
   if (goEl) goEl.addEventListener('click', function (e) {
     if (!window.KV || !KV.st) return; e.preventDefault();
     var y = KV.st.start + ((KV.click + 0.5) / KV.tl.duration()) * (KV.st.end - KV.st.start);
-    if (lenis) lenis.scrollTo(y, { duration: 1.2 }); else window.scrollTo({ top: y, behavior: 'smooth' });
+    window.scrollTo({ top: y, behavior: 'smooth' });
   });
   /* "See pricing" in the nav: shown from the KEVIN line on; a straight jump (no long scroll through the animations) */
   var navPriceEl = document.getElementById('navPrice');
   function navPriceOn(on) { if (navPriceEl) navPriceEl.classList.toggle('on', !!on); }
-  if (navPriceEl) navPriceEl.addEventListener('click', function (e) {
-    var tgt = document.getElementById('pricing'); if (!tgt) return;
-    e.preventDefault();
-    var y = tgt.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 4;
-    if (lenis) lenis.scrollTo(y, { immediate: true }); else window.scrollTo(0, y);
-    ScrollTrigger.update(); navPriceOn(true);
-  });
-
   // second rendition of the KEVIN moment: ?kv=burst (the word blows out into the stars instead of the fly-through)
   var BURST = /[?&]kv=burst/.test(location.search);
 
@@ -229,7 +247,7 @@
     if (sky) {
       sky.setChat({ x: gr.left - sr.left, y: gr.top - sr.top, w: gr.width, h: gr.height });
       sky.setLetters({ x: x0, y: base, fs: fs, len: len });
-      gsap.set(sky.st, { shatter: 0, gather: 0, solid: 0, release: 0, stars: 0, word: 0, hush: 0 });
+      gsap.set(sky.st, { shatter: 0, gather: 0, release: 0, stars: 0, word: 1, hush: 0 });
     }
 
     /* ---- HOME ---- */
@@ -336,23 +354,32 @@
     brief.style.minHeight = ''; brief.textContent = briefTxt; brief.style.minHeight = brief.offsetHeight + 'px';
     var fly = $('#kvFly'), kvLab = $('.home-kv'), flyGold = null, wd = sky && sky.wordPic ? sky.wordPic() : null;
     if (!fly) { fly = document.createElement('div'); fly.id = 'kvFly'; fly.className = 'kv-fly'; fly.setAttribute('aria-hidden', 'true'); sin.appendChild(fly); }
-    fly.innerHTML = '';
+    fly.replaceChildren();
+    var oldDock = kvLab.querySelector('canvas');
+    if (oldDock) oldDock.remove();
+    kvLab.classList.remove('has-wordmark');
     gsap.set(fly, { clearProps: 'transform' });
     var flyTo = null;
     if (wd && !BURST) {
-      var mk = function (gold) {
+      function markCanvas(warm) {
         var c = document.createElement('canvas'); c.width = wd.img.width; c.height = wd.img.height;
         var g = c.getContext('2d'); g.drawImage(wd.img, 0, 0);
-        if (gold) { g.globalCompositeOperation = 'source-in'; g.fillStyle = '#FF6B3D'; g.fillRect(0, 0, c.width, c.height); }
-        c.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%' + (gold ? ';opacity:0' : '');
-        fly.appendChild(c); return c;
-      };
-      mk(false); flyGold = mk(true);
-      // the label's letters, not its full-width line
-      var rg = document.createRange(); rg.selectNodeContents(kvLab);
-      var kr = rg.getBoundingClientRect(), icx = x0 + len / 2, icy = base - capH / 2;
-      gsap.set(fly, { left: wd.x, top: wd.y, width: wd.w, height: wd.h, autoAlpha: 0, transformOrigin: (icx - wd.x) + 'px ' + (icy - wd.y) + 'px' });
-      flyTo = { x: (kr.left - sr.left + kr.width / 2) - icx, y: (kr.top - sr.top + kr.height / 2) - icy, scale: kr.width / len };
+        if (warm) { g.globalCompositeOperation = 'source-in'; g.fillStyle = '#FF6B3D'; g.fillRect(0, 0, c.width, c.height); }
+        c.setAttribute('aria-hidden', 'true');
+        return c;
+      }
+      flyGold = markCanvas(true);
+      fly.append(markCanvas(false), flyGold);
+      // HOME keeps the actual glyph image and the flight lands on its canvas bounds.
+      // Its plain text underneath remains the still-page fallback and accessible name.
+      var dock = markCanvas(true);
+      kvLab.classList.add('has-wordmark');
+      kvLab.appendChild(dock);
+      var kr = dock.getBoundingClientRect();
+      var cx = wd.x + wd.w / 2, cy = wd.y + wd.h / 2;
+      flyTo = { x: kr.left - sr.left + kr.width / 2 - cx, y: kr.top - sr.top + kr.height / 2 - cy, scale: kr.width / wd.w };
+      gsap.set(fly, { left: wd.x, top: wd.y, width: wd.w, height: wd.h, autoAlpha: 0, transformOrigin: '50% 50%' });
+      gsap.set(flyGold, { opacity: 0 });
     }
     gsap.set(kvLab, { autoAlpha: flyTo ? 0 : 1 });
     gsap.set(stack, { autoAlpha: 0 });
@@ -384,12 +411,12 @@
     gsap.set($$('.beat .w'), { opacity: 1 });
     // the three captions sit just above the chat box
     $$('.b-bloat,.b-halluc,.b-forget').forEach(function (c) { c.style.top = Math.max(phone ? 60 : 70, gTop - c.offsetHeight - (phone ? 14 : 22)) + 'px'; });
-    gsap.set('.b-q,.b-behind,.b-boomer', { yPercent: -50 });
+    gsap.set('.b-boomer', { yPercent: -50 });
     var tl = gsap.timeline({ defaults: { ease: 'none' } });
     // a slower opening (Anthony 2026-10-16: "a tiny bit slower, like how it highlights all the words"): every story step
     // before unit CUT plays S times slower, everything after moves later by SH. Baked in as each step is added (re-timing
     // finished tweens afterwards broke scrolling back up).
-    var S = /[?&]nostretch/.test(location.search) ? 1 : 1.2, CUT = 10.0, SH = CUT * (S - 1);
+    var S = /[?&]nostretch/.test(location.search) ? 1 : 1.08, CUT = 10.0, SH = CUT * (S - 1);
     function warpAt(pos) { return pos < CUT ? pos * S : pos + SH; }
     function warpVars(v, pos) {
       if (!(pos < CUT) || S === 1) return v;
@@ -421,11 +448,9 @@
 
     // 1. the story
     tl.fromTo('.scroll-cue', { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.3 }, 0.05);
-    beatOut('b-q', 0.12, 0.38);
-    tl.fromTo('.opening-offer', {autoAlpha: 1}, {autoAlpha: 0, duration: .24}, .08);
-    beatIn('b-behind', 0.55, 0.3);
-    beatOut('b-behind', 1.0, 0.25);
-    beatIn('b-boomer', 1.3, 0.6);
+    beatOut('b-q', 0.8, 0.36);
+    tl.fromTo('.opening-offer', {autoAlpha: 1}, {autoAlpha: 0, duration: .28}, .78);
+    beatIn('b-boomer', 1.12, 0.32);
     beatOut('b-boomer', 2.05, 0.3);
     // the chat: the log scrolls up as the context fills, it makes things up, then a fresh empty chat slides in
     tl.fromTo(gchat, { autoAlpha: 0, x: 0, y: 60, scale: 0.96, xPercent: -50 }, { autoAlpha: 1, x: 0, y: 0, scale: 1, xPercent: -50, duration: 0.5, ease: 'power3.out' }, 2.4);
@@ -459,10 +484,6 @@
       tl.fromTo(sky.st, { gather: 0 }, { gather: 1, duration: 2.0 }, 10.15);
       tl.fromTo(sky.st, { stars: 0 }, { stars: 1, duration: 1.3 }, 10.3);
     }
-    if (sky) {
-      tl.fromTo(sky.st, { word: 0 }, { word: 1, duration: 0.6, ease: 'power1.inOut' }, 11.45);
-      tl.fromTo(sky.st, { solid: 0 }, { solid: 1, duration: 0.6, ease: 'power1.inOut' }, 11.45);
-    }
     tl.fromTo(line, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 11.9);
     if (sky && !BURST) tl.fromTo(sky.st, { release: 0 }, { release: 1, duration: 1.2 }, 12.3);
     // THE CROSSING (2026-11-26): the night opens out of the middle of the word. The word itself hands over from the
@@ -470,8 +491,9 @@
     var C0 = 12.35, ND = 2.1, XS = 1.55;
     if (night) {
       if (flyTo) {
-        if (sky) tl.fromTo(sky.st, { word: 1 }, { word: 0, duration: 0.01, immediateRender: false }, C0 - 0.03);
-        tl.fromTo(fly, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, C0 - 0.03);
+        // Cover the assembled bitmap with the identical flight bitmap before retiring the lower layer.
+        flip(fly, { autoAlpha: 0 }, { autoAlpha: 1 }, C0 - 0.05);
+        flip(sky.st, { word: 1 }, { word: 0 }, C0 - 0.03);
       }
       // slow while the disc grows out of the I and swallows the word, then it sweeps out to the corners
       // the I splits open quickly (the slit is only a beat), then it widens slowly round the word and sweeps out
@@ -486,8 +508,6 @@
       // 3b. ?kv=burst (Anthony 2026-10-15): the solid word turns back into its points, then blows outward into the
       // star field. Every star behind the rest of the page comes out of the letters. HOME settles in as they land.
       if (sky) {
-        tl.fromTo(sky.st, { word: 1 }, { word: 0, duration: 0.5, ease: 'power1.inOut' }, 12.9);
-        tl.fromTo(sky.st, { solid: 1 }, { solid: 0, duration: 0.5, ease: 'power1.inOut' }, 12.9);
         tl.fromTo(sky.st, { release: 0 }, { release: 1, duration: 1.7 }, 13.3);
       }
       tl.fromTo(home, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8, ease: 'power1.inOut' }, 14.2);
@@ -496,15 +516,21 @@
     // 3. the solid word glides up into HOME's KEVIN label and turns gold while HOME settles in around it
     if (flyTo) {
       if (!night) {
-        if (sky) tl.fromTo(sky.st, { word: 1 }, { word: 0, duration: 0.01, immediateRender: false }, 13.5);
-        tl.fromTo(fly, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, 13.5);
+        flip(fly, { autoAlpha: 0 }, { autoAlpha: 1 }, 13.48);
+        flip(sky.st, { word: 1 }, { word: 0 }, 13.5);
       }
-      // it shrinks a little ahead of the glide, so the big letters are small before HOME's words appear
-      tl.fromTo(fly, { scale: 1 }, { scale: flyTo.scale, duration: 1.0, ease: 'power2.inOut' }, 13.55);
-      tl.fromTo(fly, { x: 0, y: 0 }, { x: flyTo.x, y: flyTo.y, duration: 1.25, ease: 'power3.inOut' }, 13.55);
-      tl.fromTo(flyGold, { opacity: 0 }, { opacity: 1, duration: 0.5 }, 14.15);
-      tl.fromTo(kvLab, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, 14.75);
-      tl.fromTo(fly, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.2, immediateRender: false }, 14.82);
+      // One eased progress value carries both position and apparent size. Logarithmic scale
+      // keeps the last few pixels of movement legible instead of shrinking abruptly at the end.
+      var flight = { progress: 0 };
+      tl.fromTo(flight, { progress: 0 }, { progress: 1, duration: 1.45, ease: 'power2.inOut',
+        onUpdate: function () {
+          var p = flight.progress;
+          gsap.set(fly, { x: flyTo.x * p, y: flyTo.y * p, scale: Math.pow(flyTo.scale, p) });
+        } }, 13.55);
+      tl.fromTo(flyGold, { opacity: 0 }, { opacity: 1, duration: 0.7 }, 14.08);
+      // HOME is fully opaque and the bitmap already rests in place at this handoff.
+      flip(kvLab, { autoAlpha: 0 }, { autoAlpha: 1 }, 15.1);
+      flip(fly, { autoAlpha: 1 }, { autoAlpha: 0 }, 15.12);
     } else if (sky) tl.fromTo(sky.st, { word: 1 }, { word: 0, duration: 0.5 }, 13.7);
     // HOME comes in as the word lands, so the big letters never sit on top of HOME's words
     // HOME holds still so the word docks on the exact spot
@@ -543,7 +569,7 @@
     tl.fromTo('.c6', { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.3 }, 20.85);
     var stEl = $('#libStatus');
     var stAt = { v: 0 };   // the status line follows the playhead both ways
-    tl.fromTo(stAt, { v: 0 }, { v: 1, duration: 0.001, immediateRender: false, onUpdate: function () { stEl.textContent = stAt.v >= 1 ? '✓ draft ready · waiting for Mike' : 'step 3 · writing the quote'; } }, 20.9);
+    tl.fromTo(stAt, { v: 0 }, { v: 1, duration: 0.001, immediateRender: false, onUpdate: function () { stEl.textContent = stAt.v >= 1 ? 'âœ“ draft ready Â· waiting for Mike' : 'step 3 Â· writing the quote'; } }, 20.9);
     // 4. the stack: the chat tilts back and the layers come out from behind it
     var T = 21.4;
     order.forEach(function (el, i) {
@@ -573,7 +599,7 @@
       flip(el, { zIndex: 10 }, { zIndex: 5 - i }, at + step + 0.5);
     });
     var E = F + 5 * step;
-    UNIT = Math.round(H * (phone ? 0.36 : 0.45));
+    UNIT = Math.round(H * 0.34);
     // THE CROSSING BACK: the stage holds for one more screen while the next section, a sheet of paper, is laid over it.
     // That section is pulled up by exactly one screen (--paperLap), so its top edge meets the top of the screen the
     // moment the pin lets go. The dark scene settles back underneath as the sheet comes over.
@@ -598,12 +624,17 @@
     T += ADD; F += ADD; E += ADD; total += ADD;
 
     var clickAt = 18.75 + ADD;
+    sceneTimes = {
+      opening: 0, chat: warpAt(5.4) - OS, name: 12.35 + SH + D - OS,
+      home: 16.2 + ADD, work: 21.15 + ADD
+    };
+    order.forEach(function (_, i) { sceneTimes['layer' + i] = F + step * i + 0.85; });
     // the menu steps aside while HOME's click and the full-screen chat play (the chat has its own top bar)
     var hideA = 17.4 + ADD, hideB = T + 0.9;
     var prodEl = document.getElementById('product');
     stageTL = tl;
     tl.scrollTrigger = ScrollTrigger.create({
-      trigger: '#stage', start: 'top top', end: '+=' + Math.round(total * UNIT), pin: '.stage-in', scrub: lenis ? true : 0.4,
+      trigger: '#stage', start: 'top top', end: '+=' + Math.round(total * UNIT), pin: '.stage-in', scrub: true,
       animation: tl, anticipatePin: 1,
       onLeave: function () { navPriceOn(true); nav.classList.remove('hide'); nav.inert = false; navTick(); if (brain) brain.stop(); if (mini) mini.stop(); },
       onEnterBack: function () { if (brain) brain.start(); navTick(); }
@@ -617,10 +648,12 @@
       if (pTop < -400 && sin.style.visibility === 'hidden' && !html.classList.contains('kv-stage') && !html.classList.contains('kv-night') && !nav.classList.contains('hide')) return;
       // on the pinned stage nothing scrolls under the nav, so it drops its white bar until the paper comes back under it
       var onStage = pTop > navH - 1 && stageST.progress < 1;
+      picker.parentNode.hidden = !onStage;
+      picker.parentNode.style.setProperty('--scene-progress', stageST.progress.toFixed(4));
       var dark = onStage && nP.r >= rNav;
       if (html.classList.contains('kv-stage') !== onStage) html.classList.toggle('kv-stage', onStage);
       if (html.classList.contains('kv-night') !== dark) html.classList.toggle('kv-night', dark);
-      var hideNav = stageST.isActive && t > hideA && t < hideB;
+      var hideNav = stageST.isActive && t > hideA && t < hideB && !nav.contains(document.activeElement);
       if (nav.classList.contains('hide') !== hideNav) { nav.classList.toggle('hide', hideNav); nav.inert = hideNav; }
       // the stage only exists above the paper's leading edge (the sections after the sheet are see-through)
       var sr2 = sin.getBoundingClientRect(), cut = Math.max(0, Math.round(sr2.bottom - Math.max(sr2.top, pTop)));
@@ -669,13 +702,13 @@
   function jumpUnit(u) {
     if (!stageST) return;
     var y = stageST.start + (u / stageTL.duration()) * (stageST.end - stageST.start);
-    if (lenis) lenis.scrollTo(y, { immediate: true }); else window.scrollTo(0, y);
+    window.scrollTo(0, y);
     ScrollTrigger.update();
   }
   function jumpSection(id, p) {
     var o = others.filter(function (x) { return x.vars && x.vars.id === id; })[0];
     var y = o ? o.start + p * (o.end - o.start) : ($('#' + id).getBoundingClientRect().top + window.scrollY);
-    if (lenis) lenis.scrollTo(y, { immediate: true }); else window.scrollTo(0, y);
+    window.scrollTo(0, y);
     ScrollTrigger.update();
   }
 
@@ -749,7 +782,7 @@
     });
     tl.to({}, { duration: 0.01 }, t);
     var st = ScrollTrigger.create({
-      id: 'screens', trigger: '.scr-pin', start: 'top top', end: '+=' + Math.round(t * window.innerHeight * 0.26), pin: '.scr-pin', scrub: lenis ? true : 0.4, animation: tl,
+      id: 'screens', trigger: '.scr-pin', start: 'top top', end: '+=' + Math.round(t * window.innerHeight * 0.26), pin: '.scr-pin', scrub: true, animation: tl,
       onToggle: function (self) { if (!liftMini) return; if (self.isActive) liftMini.start(); else liftMini.stop(); }
     });
     tl.eventCallback('onUpdate', function () {
@@ -785,7 +818,7 @@
     });
     tl.to({}, { duration: 0.25 }, t);
     var st = ScrollTrigger.create({
-      id: 'payoff', trigger: pin, start: 'top top', end: '+=' + Math.round(tl.duration() * window.innerHeight * 0.42), pin: pin, scrub: lenis ? true : 0.4, animation: tl
+      id: 'payoff', trigger: pin, start: 'top top', end: '+=' + Math.round(tl.duration() * window.innerHeight * 0.42), pin: pin, scrub: true, animation: tl
     });
     tl.eventCallback('onUpdate', function () { var i = Math.min(leads.length - 1, Math.floor((tl.time() + 0.01) / SEG)); num.textContent = '0' + (i + 1); });
     others.push(st);
@@ -860,7 +893,7 @@
     });
     tl.to({}, { duration: 0.3 }, t);
     var st = ScrollTrigger.create({
-      id: 'departments', trigger: '.dp-pin', start: 'top top', end: '+=' + Math.round((t + 0.3) * window.innerHeight * 0.2), pin: '.dp-pin', scrub: lenis ? true : 0.4, animation: tl
+      id: 'departments', trigger: '.dp-pin', start: 'top top', end: '+=' + Math.round(dps.length * window.innerHeight * 0.56), pin: '.dp-pin', scrub: true, animation: tl
     });
     function mark() { var i = Math.min(dps.length - 1, Math.floor((tl.time() + 0.2) / 1.1)); idx.forEach(function (li, j) { li.classList.toggle('on', j === i); }); }
     tl.eventCallback('onUpdate', mark); mark();
@@ -965,7 +998,7 @@
   function showNode(n, i) {
     var f = $('#bvFile'), t = $('#bvText');
     if (!f) return;
-    f.textContent = (n.k === 'robot' ? 'robot · ' : n.k === 'gate' ? 'hook · ' : '') + (n.k === 'lane' ? n.id : n.k === 'file' ? n.id : n.l);
+    f.textContent = (n.k === 'robot' ? 'robot Â· ' : n.k === 'gate' ? 'hook Â· ' : '') + (n.k === 'lane' ? n.id : n.k === 'file' ? n.id : n.l);
     t.textContent = n.c;
     var li = $$('#bvSignals li'); li.forEach(function (x, j) { x.classList.toggle('on', j === i % li.length); });
   }

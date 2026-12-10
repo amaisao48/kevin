@@ -46,3 +46,23 @@
 @media(min-height:650px){.js .opening-offer{top:58%}}
 main section[id]{scroll-margin-top:72px}
 @media(max-width:899px){.nav{padding-top:6px;padding-bottom:6px}main section[id]{scroll-margin-top:56px}}
+
+/* The scene selector shares the masthead with the existing shortcuts. */
+.scene-picker[hidden]{display:none}
+.scene-picker{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:42px;color:var(--secondary);font:600 13px/1 var(--sans)}
+.scene-picker::before{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:currentColor;opacity:.55;transform:scaleX(var(--scene-progress,0));transform-origin:left}
+.scene-picker::after{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.scene-picker select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font:inherit}
+.scene-picker:focus-within{outline:2px solid #377bc0;outline-offset:3px}
+html.kv-night .scene-picker{color:#e4e4e7}
+#product,#pricing,#payoff,#screens,#departments{scroll-margin-top:66px}
+@media(max-width:899px){.scene-picker{margin-right:auto}.kv-stage .nav-mark{margin-right:0}}
+@media(max-width:420px){.kv-stage .nav{gap:9px;padding-inline:12px}.kv-stage .nav-mark{font-size:17px}.scene-picker{font-size:12px}}
+
+@media(max-width:380px){.kv-stage .nav{gap:6px;padding-inline:8px}.kv-stage .nav-price,.kv-stage .nav-book{padding-inline:7px}}
+
+/* Let the supporting line follow the headline's actual height at every aspect ratio. */
+.js .opening-copy{position:absolute;inset-inline:0;top:48%;transform:translateY(-50%);display:grid;gap:clamp(20px,3.5vh,38px);justify-items:center}
+.js .opening-copy .b-q,.js .opening-copy .opening-offer{position:static;margin:0 auto}
+.js:not(.kv-ready) .opening-copy .b-q{transform:none}
+@media(max-height:480px){.js .opening-copy{gap:12px;top:51%}}
