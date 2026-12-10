@@ -1,0 +1,48 @@
+/* The A2 timelines own layout and transforms. B2 supplies the reading and purchase surfaces. */
+:root{
+  --bg:#fff;--ink:#141414;--gold:#d5360a;--mute:#595853;--dim:#63615c;
+  --line:#dedbd3;--line2:#b9b6ad;--paper:#f3f2ee;--secondary:#3a3a3a;
+}
+::selection{background:#ffc8b6;color:#181310}
+#sky{filter:brightness(0) saturate(100%) invert(24%) sepia(91%) saturate(2470%) hue-rotate(355deg) brightness(88%)}
+.nav{align-items:center;min-height:52px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.nav-mark{font-size:19px;color:var(--ink);letter-spacing:-.045em}
+.nav-book,.btn-gold,.built,.tagq{mix-blend-mode:normal}
+.nav-book,.btn-gold{background:var(--gold);border:1px solid var(--gold);border-radius:3px;color:white}
+.btn-gold:hover,.nav-book:hover{background:#a82b0b;border-color:#a82b0b;color:white}
+.nav-price,.js .nav-price{visibility:visible;opacity:1;background:transparent;color:var(--ink);border:1px solid var(--line2);border-radius:3px}
+.nav-price:focus-visible,.btn:focus-visible,.skip:focus-visible{outline:3px solid #165bb0;outline-offset:2px}
+.abar{background:#fff;border-color:var(--line)}
+.js .b-q{top:42%;max-width:17ch;font-size:clamp(40px,8.3vw,112px);font-weight:830;letter-spacing:-.055em}
+.opening-accent{color:var(--gold)}
+.opening-offer{max-width:44ch;margin:.65em auto 1.4em;padding:0 12px;text-align:center;color:var(--secondary);font-size:clamp(15px,2vw,23px);line-height:1.45}
+.js .opening-offer{position:absolute;left:0;right:0;top:64%;margin:0 auto}
+.opening-offer b{color:var(--ink)}
+.js .scroll-cue{width:max-content;max-width:95%;text-align:center;letter-spacing:.015em;font-family:var(--sans);bottom:5%;color:var(--secondary)}
+.scroll-cue span{display:inline-block;margin-left:6px;color:var(--gold)}
+.kv-line,.cap p:last-child,.lede,.scr-sub,.scr-note,.use p,.mkt-list dd,.dp-head p,.dp-card>p,.shelf li,.steps3 p:last-child,.tl li>p:last-child,.qa details p,.pay>p:last-child,.pay-lead>p:last-child,.pay-strip li,.std>p:last-child,.openm-tx,.teaser,.th-copy .lead,.sw b,.wall-grid li,.ptable td,.ptable tbody th,.when,.ptable thead .tag,.every li,.pick,.care p{color:var(--secondary)}
+.std-nums dt,.dp-index,.dp-note,.tag{color:var(--mute)}
+.home-clock,.home-brief,.home-figs dt,.home-foot,.ring-ready,.ring-wait,.home-tabs li{color:var(--secondary)}
+.home-ring{background:var(--paper);border-color:var(--line2)}.home-tabs{border-color:var(--line2)}
+/* Retain the colors within a real cockpit screen, editor or product layer. */
+.layer,.ide,.pc{--ink:#edeef2;--mute:#b0b1b4;--dim:#a7a7a7;--gold:#ffcc66;--line:rgba(255,255,255,.15);--line2:rgba(255,255,255,.27);color:var(--ink)}
+.ide .fwhy,.ide .fpane,.ide .fpane pre{color:#dddfe5}
+.fwhy{color:var(--secondary)}.ide .fwhy{color:#c9ccd6}
+.js .dp-card{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold);box-shadow:none}
+.tagq{background:#f9e4dc;color:#8a270e}
+.sw.on button{background:var(--paper)}
+.built{background:var(--gold);color:white}.built .t-xl,.built p{color:white}
+.film span{background:var(--paper)}.film span::after{background:rgba(213,54,10,.14)}.film span i{color:var(--ink)}
+.foot-word{color:var(--ink)}
+.letter{position:relative;background:#e7e4dc;padding:clamp(45px,8vw,96px) var(--pad)}
+.sheet{max-width:720px;margin:auto;padding:clamp(24px,6vw,66px);background:#fdfbf5;border:1px solid #d7d2c5;box-shadow:0 12px 30px #46351e16}
+.sheet-h{font:780 clamp(35px,6vw,60px)/1 var(--sans);letter-spacing:-.05em}
+.sheet-body{margin:24px 0}.sheet-body p{margin:0 0 1em;font-size:clamp(17px,1.65vw,21px);line-height:1.55}
+.sign{display:flex;align-items:center;gap:16px;padding-top:20px;border-top:1px solid var(--line)}
+.sign img{width:64px;height:64px;object-fit:cover}.sign-name{font-weight:730}.sign-line{font-size:15px;color:var(--secondary)}
+@media(max-width:899px){.nav-mark{margin-right:auto}.nav-price{margin-left:0}.js .b-q{max-width:15ch}.js .opening-offer{top:62%;max-width:34ch}}
+@media(max-height:480px){.js .b-q{font-size:clamp(34px,8.8vh,52px);top:43%}.js .opening-offer{top:66%;font-size:14px}.js .scroll-cue{bottom:2%}}
+#kvFly canvas:first-child{filter:brightness(0) saturate(100%) invert(24%) sepia(91%) saturate(2470%) hue-rotate(355deg) brightness(88%)}
+@media(min-height:650px){.js .opening-offer{top:58%}}
+main section[id]{scroll-margin-top:72px}
+@media(max-width:899px){.nav{padding-top:6px;padding-bottom:6px}main section[id]{scroll-margin-top:56px}}

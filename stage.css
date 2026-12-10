@@ -1,0 +1,103 @@
+/* Stage (opening story through the five layers). Owned by the stage builder. Loads after css/site.css and scheme.css.
+   Two worlds: the chat world is white paper; KEVIN's world is the product's own night. The night opens out of the KEVIN
+   word as one scrubbed move, and the paper is laid back over it where the stage ends. */
+
+/* the pinned camera is its own layer group, so the paper that follows can be laid over all of it */
+.js .stage-in{isolation:isolate}
+
+/* ================= THE WHITE CHAT WORLD ================= */
+.js .opening-offer{color:#3a3a3a}
+
+/* the chat window: a plain, light chat app sitting on the page, with a real edge and a soft layered shadow */
+.gwin{background:#fff;border:1px solid #e3e1db;
+  box-shadow:0 1px 1px rgba(20,20,20,.04),0 4px 10px -4px rgba(20,20,20,.08),0 24px 48px -18px rgba(20,20,20,.20),0 60px 110px -40px rgba(20,20,20,.22)}
+.gwin-top{background:#fbfbfa;border-bottom-color:#eeede8;color:#141414}
+.gm{color:#1d1d1f}
+.gm.u{background:#efeff1;color:#141414}
+.js .gwin.one::after{background:#fff}
+.gwin-in{border-color:#e3e1db;box-shadow:0 1px 2px rgba(20,20,20,.05);color:#8f8e89}
+.gempty{color:#141414}
+
+/* the context meter reads at a glance: a short bar that fills and turns orange when the chat is full */
+.gctx{display:inline-flex;align-items:center;gap:7px;color:#6b6a65}
+.gmeter{display:inline-block;width:44px;height:5px;background:#ebeae5;overflow:hidden}
+.gmeter i{display:block;height:100%;background:#9a988f;transform-origin:0 50%;transform:scaleX(.12)}
+.gctx.hot .gmeter i{background:#d5360a}
+.gctx.hot b{color:#d5360a}
+
+/* the made-up answers get marked once the flag lands */
+.gm.hal{position:relative;margin-left:-8px;padding:3px 8px;
+  background:rgba(213,54,10,calc(var(--hal,0) * .075));box-shadow:inset 3px 0 0 rgba(213,54,10,var(--hal,0))}
+
+/* HALLUCINATING: a stamp on the chat's own header, always fully inside the window on every screen */
+.js .gflag{right:auto;left:50%;top:38px;z-index:4;background:#d5360a;color:#fff;font-size:12px;letter-spacing:.14em;
+  padding:9px 14px;white-space:nowrap;transform:translateX(-50%) rotate(-3deg);
+  box-shadow:0 1px 0 rgba(110,22,0,.3),0 12px 26px -10px rgba(213,54,10,.65)}
+@media (min-width:760px){.js .gflag{font-size:13px;padding:10px 16px;top:40px}}
+
+/* ================= THE CROSSING ================= */
+/* (named kvnight: the robots timeline in layer 04 already owns the class "night") */
+.kvnight,.kvnight-shade{display:none}
+.js .kvnight{display:block;position:absolute;inset:0;z-index:1;background:#08090c;visibility:hidden;overflow:hidden;pointer-events:none;
+  clip-path:circle(0px at 50% 50%);-webkit-clip-path:circle(0px at 50% 50%)}
+.js .kvnight-sky{position:absolute;left:0;top:0;display:block;will-change:transform}
+.js .kvnight .kv-built{color:#f1f1f3}
+.js .kvnight .kv-line{color:#c9ccd6}
+/* the edge of the night: a thin ember line just inside it, and a soft shade it casts on the paper just outside it */
+.js .kvnight-rim,.js .kvnight-shade{position:absolute;left:0;top:0;width:0;height:0;border-radius:50%;pointer-events:none;opacity:0}
+.js .kvnight-rim{box-shadow:inset 0 0 0 1.5px rgba(255,107,61,.9),inset 0 0 26px 0 rgba(213,54,10,.38)}
+.js .kvnight-shade{display:block;z-index:1;visibility:hidden;box-shadow:0 0 0 1px rgba(8,9,12,.18),0 0 46px 8px rgba(8,9,12,.16)}
+.js:not(.kv-ready) .kvnight,.js:not(.kv-ready) .kvnight-shade{visibility:hidden}
+
+/* everything after the crossing sits above the night */
+.js .home,.js .stack{z-index:2}
+.js .dusk{position:absolute;inset:0;z-index:4;background:#040406;opacity:0;pointer-events:none}
+.dusk{display:none}.js .dusk{display:block}
+
+/* ================= KEVIN'S WORLD: the product's own dark look, scoped to the night ================= */
+.js .home,.js .stack,.js .stage-sample{
+  --ink:#edeef2;--mute:#8a90a3;--dim:#7a8091;--gold:#ff6b3d;--secondary:#c4c7d0;--paper:rgba(7,8,11,.55);
+  --line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.22);color:var(--ink)}
+.js .home-clock{color:#d6d8df}
+.js .home-brief{color:#c4c7d0}
+.js .home-figs dt,.js .home-foot{color:#aeb2bd}
+.js .ring-ready,.js .ring-wait{color:#b8bbc6}
+.js .home-ring{background:rgba(7,8,11,.55);border-color:rgba(255,255,255,.16)}
+.js .home-tabs{border-color:rgba(255,255,255,.16)}
+.js .home-tabs li{color:#8a90a3}
+.js .home-tabs li.on{color:var(--gold)}
+.js .home .btn-gold{background:#d5360a;border-color:#d5360a;color:#fff}
+.js .home .btn-gold:hover{background:#e8481a;border-color:#e8481a}
+.js .sample-tag,.js .stage-sample{color:#8a90a3}
+.js .cap p:last-child{color:#c4c7d0}
+.js .stack-title{color:#8a90a3}
+
+/* the nav follows the world: no white bar on a black screen */
+.js .nav{transition:opacity .4s,background-color .35s,border-color .35s}
+.js .nav-mark,.js .nav nav a{transition:color .35s}
+.js .nav-price{transition:opacity .4s,visibility .4s,color .35s,border-color .35s,background-color .35s}
+html.kv-stage .nav{background-color:rgba(255,255,255,0);border-bottom-color:rgba(222,219,211,0)}
+html.kv-stage .nav-price{background-color:#fff}
+html.kv-night .nav{background-color:rgba(8,9,12,0);border-bottom-color:rgba(255,255,255,0)}
+html.kv-night .nav-mark{color:#f1f1f3}
+html.kv-night .nav nav a{color:#b4b8c2}
+html.kv-night .nav nav a:hover{color:#fff}
+html.kv-night .nav-price{color:#f1f1f3;border-color:rgba(255,255,255,.34);background-color:rgba(8,9,12,.4)}
+html.kv-night .nav-price:hover{border-color:#fff}
+
+/* ================= THE CROSSING BACK: the paper is laid over the night ================= */
+/* the stage holds still for its last screen while the next section rises over it (the motion code sets --paperLap) */
+html.js.kv-ready main #product{position:relative;z-index:3;margin-top:calc(-1 * var(--paperLap,0px));background:#fff;
+  box-shadow:0 -26px 32px -20px rgba(0,0,0,.7)}
+
+/* the still page: the KEVIN word is the same orange as on the animated page */
+html:not(.js) .kv-word{color:#d5360a}
+
+/* short phones (320 x 568): the layer captions get a compact size so they end above the sample label */
+@media (max-width:899px) and (max-height:700px){
+  .js .cap-n{font-size:12px;margin-bottom:6px}
+  .js .cap h3{font-size:22px}
+  .js .cap p:last-child{font-size:13.5px;line-height:1.42;margin-top:6px}
+}
+
+@media (prefers-reduced-motion:reduce){.js .nav,.js .nav-price,.js .nav-mark{transition:none}}

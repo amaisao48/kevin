@@ -1,0 +1,138 @@
+/* Paper sections (everything after the stage). Owned by the paper builder. Loads last.
+   Polish pass 2026-11-26. Anthony: "Remove clear AI website signs like using too many lines to create multiple or too
+   many sections" and "way too much sectioning going on in the bottom of the page". So: no hairline between items, no
+   mono kickers, no boxes. Grouping comes from space, size and weight. The rules he praised stay (the marketing list,
+   the wall of jobs, the skill shelves, the questions). */
+
+/* ---------- what it is (#product): a solid white sheet for the stage's paper edge to land on ---------- */
+#product{border-image:linear-gradient(#fff 0 0) fill 0//0 100vmax;padding-top:clamp(72px,11vh,132px)}
+
+/* ---------- the payoff ---------- */
+.payoff .pay-lead{border-top:0}
+html:not(.js) .payoff .pay-lead{padding:34px 0 30px}
+.payoff .pay-more{margin-top:clamp(64px,9vw,120px);border-top:0;gap:clamp(44px,6vw,64px)}
+.payoff .pay-more .pay{border-top:0;padding:0}
+.payoff .pay-more .pay h3{font:820 clamp(29px,7.8vw,44px)/1 var(--sans);font-variation-settings:'wdth' 120;letter-spacing:-.024em;max-width:15ch;text-wrap:balance}
+.payoff .pay-more .pay>p:last-child{margin-top:14px;font-size:17px;line-height:1.55;max-width:46ch}
+.payoff .pay-strip{border-top:0;margin-top:clamp(64px,9vw,112px);gap:14px;max-width:40em}
+.payoff .pay-strip li{border:0;padding:0;font-size:16px;line-height:1.55;color:var(--mute)}
+.payoff .pay-strip li::before{display:none}
+.payoff .pay-cta{margin-top:clamp(40px,6vw,64px)}
+/* animated page: the pin already leaves air under the last claim, so the next three follow it closely */
+.js .payoff .pay-more{margin-top:clamp(0px,3vw,40px)}
+@media (min-width:900px){
+  .payoff .pay-lead{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .payoff .pay-lead h3{grid-column:1/-1}
+  .payoff .pay-lead>p:last-child{grid-column:2}
+  .payoff .pay-more{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:56px}
+  @supports (grid-template-rows:subgrid){.payoff .pay-more .pay{display:grid;grid-row:span 2;grid-template-rows:subgrid}}
+  .payoff .pay-more .pay h3{font-size:clamp(30px,2.7vw,40px)}
+  .payoff .pay-strip{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:56px;max-width:none}
+  .payoff .pay-strip li{padding:0}
+}
+
+/* ---------- marketing: his praised list, without the status column ---------- */
+.mkt-list dd{grid-column:1/-1}
+@media (min-width:900px){.mkt-list>div{grid-template-columns:220px minmax(0,1fr)}.mkt-list dd{grid-column:2}}
+
+/* ---------- the reel: twelve sharp frames cut from the real 4K captures ---------- */
+.film{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+@media (min-width:900px){.film{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}}
+.film span{background:#0b0b0d;border:0}
+.film span img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film span::after{z-index:1;background:rgba(213,54,10,.05);border-top:2px solid var(--gold)}
+.film span i{z-index:2;color:#fff;background:rgba(0,0,0,.62)}
+
+/* ---------- studied practice: one piece of editorial, no strips, no boxes ---------- */
+.studied .std-nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 18px;margin-top:clamp(48px,7vw,88px)}
+.studied .std-nums>div{border-top:0;padding:0}
+.studied .std-nums dd{font:850 clamp(72px,21vw,150px)/.86 var(--sans);font-variation-settings:var(--wide);letter-spacing:-.045em;color:var(--ink)}
+.studied .std-nums dt{margin-top:10px;font-size:15px;line-height:1.3;color:var(--secondary)}
+.studied .std-grid{margin-top:clamp(64px,9vw,120px);gap:40px}
+.studied .std-grid .std,.studied .std{border-top:0;padding:0}
+.studied .std h3{font-size:clamp(26px,6.8vw,38px);line-height:1.02;max-width:18ch}
+.studied .std>p:last-child{margin-top:12px;font-size:17px;line-height:1.55}
+.studied .std-fine{margin-top:clamp(44px,6vw,72px);font-size:14.5px}
+@media (min-width:900px){
+  .studied .std-nums{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px}
+  .studied .std-grid{grid-template-columns:1fr;gap:56px;max-width:1040px}
+  .studied .std{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:64px;align-items:baseline}
+  .studied .std>p:last-child{margin-top:0;max-width:60ch}
+  .studied .std-fine{max-width:1040px}
+}
+
+/* ---------- interview to handover: five steps held by alignment ---------- */
+.timeline .tl{margin-top:clamp(40px,6vw,64px);gap:22px}
+.timeline .tl li{border-top:0;padding:0}
+.timeline .tl-w{font:600 14.5px/1.5 var(--sans);font-variation-settings:'wdth' 104;color:var(--gold)}
+.timeline .tl h3{font-size:22px}
+@media (max-width:899px){.timeline .tl li{grid-template-columns:112px minmax(0,1fr);column-gap:12px}}
+@media (min-width:900px){
+  .timeline .tl{gap:0 36px}
+  .timeline .tl li{border-top:0;padding:0}
+  .timeline .tl-w{margin-bottom:10px}
+}
+
+/* ---------- the letter: a real sheet, the two texts set inside it ---------- */
+.sheet .sign{border-top:0;padding-top:8px}
+.sheet .txt{margin:-2px 0 1.5em;padding:2px 0 2px 16px;border-left:2px solid var(--gold);max-width:34em}
+.sheet .txt blockquote{margin:0;font-size:16px;line-height:1.5;font-weight:450;color:#2b2a26}
+.sheet-body .txt blockquote p{margin:0;font-size:inherit;line-height:inherit}
+.sheet-body .txt blockquote p+p{margin-top:.2em}
+.sheet .txt figcaption{margin-top:8px;font-size:13.5px;line-height:1.3;color:var(--mute)}
+@media (min-width:760px){.sheet .txt{margin-left:4px;padding-left:20px}.sheet .txt blockquote{font-size:17.5px}}
+/* arrival: once, like a sheet laid down (paper.js adds the classes on the animated page only) */
+.js .sheet.pl-wait{opacity:0;transform:translate3d(0,64px,0) rotate(-1.4deg);transform-origin:30% 0}
+.js .sheet.pl-wait.pl-in{opacity:1;transform:none;transition:opacity .9s cubic-bezier(.33,.6,.3,1),transform 1.5s cubic-bezier(.22,.75,.2,1)}
+.js .sheet.pl-wait.pl-now{opacity:1;transform:none}
+
+/* ---------- pricing: three plans, then the lines that differ, held by alignment ---------- */
+.pricing .ptable{border-top:0}
+.pricing .ptable th,.pricing .ptable td{border-bottom:0}
+.pricing .ptable thead th{padding-bottom:30px}
+.pricing .ptable tbody th,.pricing .ptable tbody td{padding-top:11px;padding-bottom:11px}
+.pricing .ptable tr.grp th{border-bottom:0;padding-top:34px;padding-bottom:10px}
+.pricing .ptable tbody th[scope=row]{color:var(--ink);font-weight:600}
+.pricing .ptable td.no{color:var(--mute)}
+@media (max-width:759px){
+  .pricing .ptable tr,.pricing .ptable thead tr{border-bottom:0}
+  .pricing .ptable thead th.ph{padding:18px 0 8px}
+  .pricing .pn{font-size:15px}
+  .pricing .ptable .amt{font-size:clamp(21px,6.8vw,28px);margin-top:6px}
+  .pricing .ptable tbody th[scope=row]{padding:16px 0 4px;font:600 13.5px/1.3 var(--sans);font-variation-settings:'wdth' 104;color:var(--ink)}
+  .pricing .ptable tbody td{padding:0;font-size:14px;line-height:1.38}
+  .pricing .ptable tr.grp th{padding:30px 0 0;font-size:18px}
+}
+.pricing .every{margin-top:clamp(52px,7vw,88px)}
+.pricing .every h3{border-bottom:0;padding-bottom:0;margin-bottom:14px;font-size:clamp(19px,4.8vw,22px)}
+.pricing .every li{border-bottom:0;padding:5px 0 5px 26px;font-size:15.5px}
+.pricing .every li::before{top:11px}
+@media (min-width:600px){.pricing .every ul{column-gap:40px}}
+.pricing .care{border:0;padding:0;margin-top:clamp(52px,7vw,88px);max-width:760px;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:baseline}
+.pricing .care h3{font-size:clamp(22px,6.2vw,32px);white-space:nowrap;font-variation-settings:'wdth' 118;letter-spacing:-.015em}
+.pricing .care-amt{grid-column:2;grid-row:1;white-space:nowrap}
+.pricing .care-amt .amt{font-size:clamp(26px,6.6vw,34px)}
+.pricing .care p:not(.care-amt){grid-column:1/-1;grid-row:2;font-size:16px;line-height:1.55}
+.pricing .terms{margin-top:clamp(36px,5vw,56px);max-width:62ch}
+.pricing .terms p{font-size:15px;line-height:1.6;color:var(--mute)}
+.pricing .terms p+p{margin-top:.55em}
+@media (min-width:760px){
+  .pricing .ptable tbody th,.pricing .ptable tr.grp th{padding-left:0}
+}
+@media (min-width:900px){
+  .pricing .after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:72px;align-items:start;margin-top:clamp(64px,7vw,104px)}
+  .pricing .after .care{margin-top:0;max-width:none;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:24px;row-gap:8px}
+  .pricing .after .care p:not(.care-amt){flex-basis:100%;order:3}
+  .pricing .after .terms{margin-top:6px;max-width:58ch}
+}
+
+/* ---------- the model add-on: the last line of the pricing story, set like the care plan ---------- */
+.openm{padding-top:clamp(20px,4vw,40px)}
+.openm .openm-in{display:block;border:0;padding:0;max-width:760px}
+.openm h3{font-size:clamp(24px,6.2vw,32px);max-width:none;letter-spacing:-.015em}
+.openm .openm-n{margin:6px 0 0;font:600 14.5px/1.4 var(--sans);font-variation-settings:'wdth' 104;color:var(--gold)}
+.openm .openm-tx{margin-top:12px;font-size:16px;line-height:1.55;max-width:62ch}
+@media (min-width:900px){
+  .openm .openm-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:72px;max-width:none;align-items:start}
+  .openm .openm-tx{margin-top:6px}
+}

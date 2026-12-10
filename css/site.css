@@ -483,19 +483,6 @@ html:not(.js):not(.still) .fpane[hidden]{display:block}   /* reduced motion keep
 .tl li>p:last-child{color:#C4C7D0}
 @media (min-width:900px){.tl{grid-template-columns:repeat(5,1fr);gap:0 22px}.tl li{grid-template-columns:1fr;border-top:1px solid var(--line2)}.tl-w{grid-row:auto}}
 
-/* pricing */
-.plans{display:grid;gap:0;margin-top:46px;border-top:1px solid var(--line2)}
-.plan{padding:28px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column}
-.plan h3{font:800 26px/1 var(--sans);font-variation-settings:'wdth' 118}
-.price{margin-top:12px;font:850 clamp(44px,5.4vw,72px)/1 var(--sans);font-variation-settings:var(--wide);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.price .per{font-size:.38em;font-weight:700;letter-spacing:0;color:var(--mute)}
-.when{margin-top:8px;color:#C4C7D0}
-.plan ul{margin:18px 0 24px}
-.plan li{padding:7px 0;border-top:1px solid var(--line);color:#D6D8DF;font-size:15px}
-.plan .btn{margin-top:auto;align-self:flex-start}
-.fine{margin-top:26px;color:var(--mute);max-width:70ch;font-size:15px}
-@media (min-width:900px){.plans{grid-template-columns:repeat(3,1fr);border-top:0}.plan{padding:0 32px;border-bottom:0;border-left:1px solid var(--line)}.plan:first-child{padding-left:0;border-left:0}}
-
 /* founder */
 .fq{display:grid;gap:22px;max-width:980px}
 .fq img{width:120px;height:120px;object-fit:cover;filter:grayscale(1) contrast(1.05)}
@@ -536,51 +523,10 @@ html:not(.js):not(.still) .fpane[hidden]{display:block}   /* reduced motion keep
 }
 .js .dp-card{background:#0A0B0E}
 
-@media (min-width:900px){
-  .js .th-word{position:absolute;left:0;right:0;top:54%;transform:translateY(-62%);margin:0;font-size:clamp(120px,21vw,420px);z-index:0}
-  .js .th-screen{z-index:1;margin-top:28px}
-  .js .th-pick{position:relative;z-index:1}
-}
-
 .beat .gold{color:var(--gold)}
 
 @media (max-width:759px){.pane-models{padding:8px}.pane{padding:12px 14px;font-size:11.5px}.runs li{padding:5px 0}.runs span{font-size:11.5px}.runs i{font-size:10px}.night-axis{font-size:10px;padding-bottom:4px}.night-row{padding:5px 0 17px}.night-row::before{bottom:7px}.night-row::after{bottom:4px}.pane-h{margin:4px 0 8px}.code{font-size:10.5px;white-space:pre-wrap;padding:8px}.hlog li{padding:5px 0}}
 
-/* pricing (ruling 27) */
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.ptable-wrap{margin-top:46px;overflow-x:auto;border-top:1px solid var(--line2);-webkit-overflow-scrolling:touch}
-.ptable{width:100%;min-width:760px;border-collapse:collapse;font-size:15px}
-.ptable th,.ptable td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.ptable tbody th{font-weight:600;color:#D6D8DF;width:26%;position:sticky;left:0;background:var(--bg);z-index:1}
-.ptable td{color:#C4C7D0}
-.ptable td.no{color:var(--mute)}
-.ptable thead th{padding:22px 16px 20px;vertical-align:bottom}
-.ptable thead th:first-child{position:sticky;left:0;background:var(--bg);z-index:1}
-.pn{display:block;font:800 22px/1 var(--sans);font-variation-settings:'wdth' 118}
-.ptable .amt{display:block;margin-top:10px;font:850 clamp(36px,4vw,56px)/1 var(--sans);font-variation-settings:var(--wide);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.when{display:block;margin-top:8px;color:#C4C7D0;font-weight:400;font-size:14px;line-height:1.35;min-height:2.7em}
-.ptable thead .btn{margin-top:16px;min-height:44px;padding:0 16px;font-size:14px}
-.care{display:grid;gap:8px 30px;margin-top:34px;padding:22px 0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
-.care h3{font:800 22px/1 var(--sans);font-variation-settings:'wdth' 118}
-.care p{color:#C4C7D0;max-width:60ch}
-.care-amt{font-weight:600;color:var(--ink)!important}
-.care-amt .amt{font:850 36px/1 var(--sans);font-variation-settings:var(--wide)}
-@media (min-width:900px){.care{grid-template-columns:200px 1fr auto;align-items:center}.ptable{font-size:15.5px}}
-@media (max-width:899px){.ptable tbody th{width:118px;min-width:118px;font-size:13.5px}.ptable td{font-size:14px}.ptable{min-width:640px}}
-/* pricing groups (2026-10-16): what every plan gets, then how much of Anthony each plan gets */
-.ptable thead .tag{display:block;margin-top:2px;max-width:26ch;color:var(--ink);font-size:14px;line-height:1.35;font-weight:400}
-.ptable tr.grp th{position:static;width:auto;padding:34px 16px 12px;font:800 19px/1.1 var(--sans);font-variation-settings:'wdth' 112;color:var(--ink);border-bottom:1px solid var(--line2)}
-.pick{margin:28px auto 0;max-width:68ch;text-align:center;color:#D6D8DF;font-size:17px;line-height:1.5}
-.pm-tag{margin-top:2px;color:#C9CCD6;font-size:12.5px;line-height:1.3}
-.care-s{display:none}
-@media (max-width:899px){.js .pricing .pick{display:none}.js .pricing .care .care-s{display:block;grid-column:1/-1;grid-row:2;font-size:12.5px;line-height:1.3;color:#C9CCD6}}
-/* still and no-script: show everything, clip nothing */
-html:not(.js) .th-pick{display:none}
-html:not(.js) .th-screen{aspect-ratio:auto;border:0;background:none;display:grid;gap:14px}
-/* no scripts: the five looks show as a column of stills; the buttons that need scripts are hidden */
-html:not(.js):not(.still) .th-frame{aspect-ratio:auto;max-height:none;overflow:visible;display:grid;gap:14px;box-shadow:none;background:none}
-html:not(.js):not(.still) .th-frame .th-shot{position:relative;inset:auto;height:auto;clip-path:none;border:1px solid #2a2c32}
-html:not(.js):not(.still) .swatches,html:not(.js):not(.still) .th-name{display:none}
 /* the sample brain, readable in every mode */
 .bv-all{margin-top:40px;border-top:1px solid var(--line2)}
 .bv-all summary{cursor:pointer;padding:18px 0;font:700 18px/1.3 var(--sans);font-variation-settings:'wdth' 106;list-style:none}
@@ -611,18 +557,6 @@ html:not(.js):not(.still) .swatches,html:not(.js):not(.still) .th-name{display:n
 .pc-pan img{display:block;width:auto;max-width:none;height:min(300px,40dvh)}
 .pc .who{font:400 9px/1 var(--mono);letter-spacing:.24em;color:rgba(255,255,255,.54);margin-bottom:6px}
 
-.swipe-hint{display:none}
-@media (max-width:899px){.swipe-hint{display:block;margin-top:30px;font:500 12px/1 var(--mono);color:var(--mute)}.swipe-hint+.ptable-wrap{margin-top:12px}}
-
-/* theme swatches (idea taken from the live page) */
-.th-pick button b{display:flex;align-items:center;gap:8px}
-.th-pick button b::before{content:"";width:22px;height:14px;flex:none;border:1px solid rgba(255,255,255,.25);background:var(--sw)}
-.th-pick button[data-t=baseline]{--sw:linear-gradient(90deg,#1B1B1B 0 50%,#FFCC66 50%)}
-.th-pick button[data-t=jarvis]{--sw:linear-gradient(90deg,#071C24 0 50%,#5FE3F5 50%)}
-.th-pick button[data-t=phosphor]{--sw:linear-gradient(90deg,#04140A 0 50%,#5CFF7A 50%)}
-.th-pick button[data-t=cod4]{--sw:linear-gradient(90deg,#2B2A1C 0 50%,#C9B98A 50%)}
-.th-pick button[data-t=concrete]{--sw:linear-gradient(90deg,#E6E7EA 0 50%,#7D8188 50%)}
-
 .js .screens{padding:0}
 @media (max-width:899px){
   .pc-pan img{height:min(210px,31dvh)}
@@ -647,77 +581,6 @@ html:not(.js):not(.still) .swatches,html:not(.js):not(.still) .th-name{display:n
 .js .scr-set .lift-pick .lift-img{display:block;width:100%;border:1px solid var(--gold);box-shadow:0 30px 60px rgba(0,0,0,.6)}
 .js .scr-set .lift-pick .pc,.js .scr-set .lift-pick .lift-lab{display:none}
 
-/* ===== THEMES: the original page's section, ported (2026-10-15). One cockpit, five looks; scroll re-skins it ===== */
-#themes{position:relative;background:var(--bg);transition:background-color .6s cubic-bezier(.16,1,.3,1)}
-#themes h2,#themes .lead,#themes b{transition:color .4s cubic-bezier(.16,1,.3,1)}
-#themes.light .th-copy h2,#themes.light .sw.on b{color:#16181D}
-#themes.light .th-copy .lead,#themes.light .sw b{color:#4A4F5C}
-#themes.light .sw small{color:#5E6372}
-#themes.light .sw.on button{background:rgba(0,0,0,.05)}
-#themes.light .sw .chips{box-shadow:0 0 0 1px rgba(0,0,0,.18)}
-.th-stage{position:relative;height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(300px,.36fr) 1fr;gap:clamp(28px,3vw,56px);align-items:center;padding:80px var(--pad) 40px}
-.th-h{font:640 clamp(38px,4.4vw,68px)/.98 var(--sans);font-variation-settings:'wdth' 112;letter-spacing:-.032em}
-.th-copy .lead{margin-top:16px;font-size:17px;line-height:1.5;color:#C9CCD6;max-width:34em}
-.swatches{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:6px}
-.sw button{all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:16px;align-items:center;width:100%;padding:9px 12px;box-sizing:border-box;box-shadow:inset 2px 0 0 transparent;transition:background-color .3s,box-shadow .3s}
-.sw button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.sw .chips{grid-row:span 2;display:flex;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
-.sw .chips i{width:20px;height:34px;display:block}
-.sw b{font-weight:640;font-variation-settings:'wdth' 108;font-size:17px;color:#C9CCD6;transition:color .3s}
-.sw small{font-size:13px;color:var(--mute)}
-.sw.on button{background:rgba(255,255,255,.05);box-shadow:inset 3px 0 0 var(--ac)}
-.sw.on b{color:var(--ink)}
-.th-frame{position:relative;aspect-ratio:16/9;width:100%;max-height:78vh;justify-self:center;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 60px 120px -40px rgba(0,0,0,.95);overflow:hidden;background:#000}
-.th-frame .th-shot{position:absolute;margin:0;inset:0;width:100%;height:100%;object-fit:cover;clip-path:circle(0% at 0% 50%)}
-.th-frame .th-shot:first-child{clip-path:circle(150% at 0% 50%)}
-.th-name{position:absolute;right:18px;bottom:16px;font:400 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.55);padding:8px 10px}
-html:not(.js) #themes,.still #themes{height:auto}
-html:not(.js) .th-stage,.still .th-stage{position:relative;height:auto}
-@media (max-width:1020px){
-  .th-stage{grid-template-columns:1fr;align-content:center;gap:18px;padding-top:76px}
-  .swatches{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:16px;gap:4px}
-  .sw button{grid-template-columns:1fr;padding:6px 2px}
-  .sw .chips{grid-row:auto}.sw .chips i{flex:1;height:18px;width:auto}
-  .sw small{display:none}.sw b{font-size:11px;letter-spacing:-.01em;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:clip}
-  .th-copy .lead{display:none}
-}
-
-/* pricing on phones (2026-10-15, Anthony: the whole pricing on one screen). Built by JS from the table, so the
-   prices still live only in the .amt spans. All three prices sit in the tabs; one plan's details show below. */
-.lede-s,.pmob{display:none}
-@media (max-width:759px){
-  .js .pricing{padding-top:64px;padding-bottom:40px}
-  .js .pricing .t-xl{font-size:30px}
-  .js .pricing .lede{display:none}
-  .js .lede-s{display:block;margin-top:6px;color:#C9CCD6;font-size:13.5px;line-height:1.35}
-  .js .pricing .ptable-wrap,.js .pricing .swipe-hint{display:none}
-  .js .pmob{display:block;margin-top:12px}
-  .pm-tabs{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line2)}
-  .pm-tabs button{all:unset;cursor:pointer;padding:7px 4px 8px;text-align:center;border-left:1px solid var(--line2);box-sizing:border-box}
-  .pm-tabs button:first-child{border-left:0}
-  .pm-tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
-  .pm-tabs b{display:block;font:700 12px/1.2 var(--sans);letter-spacing:.04em;color:#C9CCD6}
-  .pm-tabs .amt{display:block;margin-top:3px;font:850 20px/1 var(--sans);font-variation-settings:var(--wide);font-variant-numeric:tabular-nums;color:var(--ink)}
-  .pm-tabs small{display:block;margin-top:3px;font-size:10.5px;color:var(--mute)}
-  .pm-tabs button[aria-selected=true]{background:var(--gold)}
-  .pm-tabs button[aria-selected=true] b,.pm-tabs button[aria-selected=true] .amt,.pm-tabs button[aria-selected=true] small{color:#000}
-  .pm-card{border:1px solid var(--line2);border-top:0;padding:6px 12px 10px}
-  .pm-when{font-size:12px;color:#C9CCD6;margin-bottom:2px}
-  .pm-rows{margin:0;padding:0;list-style:none}
-  .pm-rows li{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-top:1px solid var(--line);font-size:12.5px;line-height:1.25}
-  .pm-rows li span{color:var(--mute)}
-  .pm-rows li b{font-weight:600;text-align:right;max-width:58%}
-  .pm-rows li b.no{color:var(--mute);font-weight:400}
-  .pm-all{margin-top:4px;padding-top:5px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.35;color:var(--mute)}
-  .pm-card .btn{width:100%;margin-top:8px;min-height:42px}
-  .js .pricing .care{margin-top:8px;padding:8px 0;gap:2px 12px;grid-template-columns:1fr auto;align-items:center}
-  .js .pricing .care h3{font-size:17px}
-  .js .pricing .care p:not(.care-amt):not(.care-s){display:none}
-  .js .pricing .care-amt{grid-column:2;grid-row:1}
-  .js .pricing .care-amt .amt{font-size:22px}
-  .js .pricing .fine{margin-top:6px;font-size:11px;line-height:1.35}
-}
-
 .dec-e{color:var(--gold);opacity:.8}
 .dec-r{visibility:hidden}
 
@@ -738,13 +601,6 @@ html:not(.js) .th-stage,.still .th-stage{position:relative;height:auto}
 @media (min-width:900px){.sec{padding-top:clamp(64px,9vh,104px);padding-bottom:clamp(64px,9vh,104px)}}
 .built{padding-top:clamp(56px,9vh,110px);padding-bottom:clamp(56px,9vh,110px)}
 .final{padding-top:clamp(64px,10vh,120px)}
-/* themes on phones: heading up under the menu, the screenshot in the middle of the space left (like the walkthrough) */
-@media (max-width:1020px){
-  .js .th-stage{display:flex;flex-direction:column;align-content:normal;padding-top:68px;padding-bottom:24px}
-  .js .th-frame{margin:auto 0}
-}
-/* phones: the themes section slides up over the empty bottom of the walkthrough as it ends, no dark band between them */
-@media (max-width:899px){.js #themes{margin-top:-24vh;z-index:2}}
 .foot-link{color:inherit;text-underline-offset:.25em;margin-left:10px;display:inline-block;padding:10px 4px}
 .foot-link:hover{color:var(--gold)}
 /* until the motion code builds the pin, hold the opening at its real length so the lazy pictures further down wait */
@@ -764,3 +620,386 @@ html:not(.js) .th-stage,.still .th-stage{position:relative;height:auto}
 .js .dp-short .dp-card>p{font-size:14px;line-height:1.4;margin-top:4px}
 .js .dp-short .dp-chart,.js .dp-short .dp-note{display:none}
 .js .dp-short .dp-index{font-size:12px}
+
+/* =====================================================================================================
+   NEW BLOCKS (2026-11-25 copy deck). Everything below belongs to the three new sections and the pricing
+   add-on line. Built from the page's own parts: .t-xl / .lede heads, hairline rules, mono "// 01" labels,
+   gold used sparingly. Restyle here; nothing above this banner depends on these classes.
+   ===================================================================================================== */
+
+/* ---------- PAYOFF (#payoff): six claims, the first three lead in the page's big wide heavy type ---------- */
+.pay-head{text-align:center}
+.pay-head .lede{margin-left:auto;margin-right:auto}
+.pay-list{display:grid;grid-template-columns:1fr;margin-top:clamp(44px,6vw,72px)}
+.pay{padding:26px 0 28px;border-top:1px solid var(--line)}
+.pay-n{font:500 13px/1 var(--mono);color:var(--gold);margin-bottom:12px}
+.pay h3{font:800 clamp(24px,2.4vw,34px)/1.05 var(--sans);font-variation-settings:'wdth' 116;letter-spacing:-.015em;text-wrap:balance}
+.pay>p:last-child{margin-top:12px;color:#C4C7D0;max-width:58ch}
+.pay-lead{padding:34px 0 38px;border-top:1px solid var(--line2)}
+.pay-lead h3{font:850 clamp(33px,6.2vw,84px)/.96 var(--sans);font-variation-settings:var(--wide);letter-spacing:-.024em;max-width:17ch}
+.pay-lead>p:last-child{margin-top:18px;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:#C9CCD6}
+@media (min-width:900px){
+  .pay-list{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}
+  .pay-lead{grid-column:1/-1;display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1fr);column-gap:40px;padding:48px 0 52px}
+  .pay-lead .pay-n{grid-column:1;grid-row:1;margin:0;line-height:1.9}
+  .pay-lead h3{grid-column:2/4;grid-row:1}
+  .pay-lead>p:last-child{grid-column:3;grid-row:2;margin-top:22px}
+  .pay:not(.pay-lead){padding:30px 0 0}
+}
+.pay-strip{display:grid;grid-template-columns:1fr;margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--line2)}
+.pay-strip li{padding:18px 0;border-bottom:1px solid var(--line);color:#C9CCD6;font-size:15px;line-height:1.5}
+.pay-strip li::before{content:"";display:block;width:18px;height:2px;background:var(--gold);margin-bottom:12px}
+@media (min-width:900px){.pay-strip{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}.pay-strip li{border-bottom:0;padding:22px 0 0}}
+.pay-cta{justify-content:center;margin-top:clamp(36px,5vw,56px)}
+
+/* ---------- STUDIED PRACTICE (#studied): number strip like HOME's figures, then three labelled blocks ---------- */
+.std-head{text-align:center}
+.std-head .lede{margin-left:auto;margin-right:auto}
+.std-nums{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-top:clamp(40px,5vw,64px)}
+.std-nums>div{display:flex;flex-direction:column-reverse;padding:14px 0;border-top:1px solid var(--line2)}
+.std-nums dt{color:#AEB2BD;font-size:14px}
+.std-nums dd{font:800 clamp(44px,6vw,84px)/1.02 var(--sans);font-variation-settings:'wdth' 112;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+@media (min-width:900px){.std-nums{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px}}
+.std-grid{display:grid;grid-template-columns:1fr;margin-top:clamp(36px,5vw,64px)}
+.std{padding:26px 0;border-top:1px solid var(--line)}
+.std-n{font:500 14px/1 var(--mono);color:var(--gold);margin-bottom:12px}
+.std h3{font:800 clamp(24px,2.6vw,36px)/1.05 var(--sans);font-variation-settings:'wdth' 116;letter-spacing:-.015em;text-wrap:balance}
+.std>p:last-child{margin-top:10px;color:#C4C7D0;max-width:58ch}
+@media (min-width:900px){.std-grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}.std{padding:28px 0 0;border-top-color:var(--line2)}}
+.std-fine{margin-top:clamp(30px,4vw,48px);color:var(--mute);max-width:70ch;font-size:15px;text-wrap:pretty}
+
+/* ---------- OPEN MODELS (#open-models): the add-on, sitting under pricing like the care plan ---------- */
+.openm{padding-top:0}
+.openm-in{display:grid;gap:14px;padding:26px 0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.openm-n{font:500 13px/1.3 var(--mono);color:var(--gold);margin-bottom:12px}
+.openm h3{font:800 clamp(26px,3.2vw,46px)/1.02 var(--sans);font-variation-settings:'wdth' 118;letter-spacing:-.018em;text-wrap:balance;max-width:16ch}
+.openm-tx{color:#C4C7D0;max-width:62ch}
+@media (min-width:900px){.openm-in{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:0 56px;padding:36px 0;align-items:start}}
+
+/* ---------- pricing: the add-ons line under the fine print ---------- */
+.fine-add{margin-top:8px}
+
+/* ---------- DEPARTMENTS at 11 (2026-11-25): only the trading desk card keeps the chart column on desktop, so the
+   longer new cards read across the full card instead of stacking tall in its left half ---------- */
+@media (min-width:900px){
+  .js .dp-card{grid-template-columns:minmax(0,1fr)}
+  .js .dp-card.dp-card-chart{grid-template-columns:1fr 300px}
+}
+
+/* =====================================================================================================
+   A2 "TIGHTENED FLOW" (2026-11-25). Same look, sales order: story, what it is, the payoff, proof, what it runs,
+   how it stays good, then the close. Everything below is A2's; the rules above are the shared page.
+   ===================================================================================================== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sec{padding-top:clamp(44px,6vh,60px);padding-bottom:clamp(44px,6vh,60px)}
+@media (min-width:900px){.sec{padding-top:clamp(60px,8vh,96px);padding-bottom:clamp(60px,8vh,96px)}}
+
+/* ---------- the phone action bar: thumb reach after the story, gone inside pricing and at the final call ---------- */
+.abar{display:none}
+@media (max-width:899px){
+  .abar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(7,8,11,.94);border-top:1px solid var(--line2);transform:translateY(110%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s}
+  .abar[hidden]{display:none}
+  .abar.on{transform:none;visibility:visible}
+  .abar .btn{min-height:48px;padding:0 10px}
+  .abar .btn-gold{mix-blend-mode:normal}
+  .abar .btn-line{background:var(--bg)}
+  html.abar-on .nav .nav-price,html.abar-on .nav .nav-book{opacity:0;visibility:hidden;pointer-events:none}
+}
+.still .abar{transition:none}
+
+/* ---------- what it is: the price teaser beside the buttons ---------- */
+.st-act{display:flex;flex-direction:column;gap:14px}
+.teaser{font:500 14px/1.3 var(--mono);color:#C9CCD6;letter-spacing:.01em}
+@media (min-width:900px){.st-act{align-items:flex-start}}
+
+/* ---------- the still page's story: the opening reads as one short manifesto, then the chat, KEVIN and the layers ---------- */
+html:not(.js) .story{padding-top:96px}
+html:not(.js) .beat{font-size:clamp(23px,6.4vw,50px);line-height:1.04;max-width:21ch;margin-bottom:.5em}
+html:not(.js) .b-q{font-size:clamp(36px,10vw,104px);line-height:.98;max-width:13ch;margin-bottom:.4em}
+html:not(.js) .b-pc{margin-bottom:0}
+html:not(.js) .gchat{margin:44px auto 20px}
+html:not(.js) .gwin.one{height:470px;display:flex;flex-direction:column}
+html:not(.js) .gwin.one .gwin-top{flex:none}
+html:not(.js) .gwin.one .gmsgs{flex:1;min-height:0;overflow:hidden;justify-content:flex-end;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 70px);mask-image:linear-gradient(to bottom,transparent,#000 70px)}
+html:not(.js) .kv{padding:40px var(--pad) 20px}
+html:not(.js) .home{margin:24px 0}
+/* the five layers, each with its caption right under it (not five pictures, then five captions) */
+html:not(.js) .stack{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:calc(var(--maxw) + var(--pad)*2);margin:0 auto;padding-top:28px}
+html:not(.js) .layers,html:not(.js) .caps{display:contents}
+html:not(.js) #lyBrain{order:1}
+html:not(.js) .cap:nth-child(1){order:2}
+html:not(.js) #lyChat{order:3}
+html:not(.js) .cap:nth-child(2){order:4}
+html:not(.js) #lyModels{order:5}
+html:not(.js) .cap:nth-child(3){order:6}
+html:not(.js) #lySkills{order:7}
+html:not(.js) .cap:nth-child(4){order:8}
+html:not(.js) #lyHooks{order:9}
+html:not(.js) .cap:nth-child(5){order:10}
+html:not(.js) .cap{margin-bottom:30px}
+html:not(.js) .cap:last-child{margin-bottom:0}
+html:not(.js) .ly-models{aspect-ratio:auto}
+html:not(.js) .ly-models .pane-models{position:relative;inset:auto;padding:10px}
+@media (min-width:900px){
+  html:not(.js) .stack{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px 48px;align-items:center}
+  html:not(.js) #lyChat,html:not(.js) .cap:nth-child(2){grid-column:1/-1}
+  html:not(.js) .cap{margin:0}
+}
+
+/* ---------- THE PAYOFF (signature): three lead claims in the story's own type; on the animated page they hold the screen one at a time ---------- */
+.pay-pin{margin-top:clamp(36px,5vw,64px)}
+.pay-leads{display:grid}
+.pay-lead{padding:30px 0 34px;border-top:1px solid var(--line2)}
+.pay-lead h3{font:850 clamp(38px,9.6vw,112px)/.93 var(--sans);font-variation-settings:var(--wide);letter-spacing:-.026em;max-width:14ch;text-wrap:balance}
+.pay-lead .pay-n{font:500 14px/1 var(--mono);color:var(--gold);margin-bottom:16px}
+.pay-lead>p:last-child{margin-top:18px;font-size:clamp(17px,1.5vw,21px);line-height:1.5;color:#D3D6DE;max-width:44ch}
+.pay-lead h3 .w{display:inline-block}
+.pay-prog{display:none}
+.pay-more{display:grid;grid-template-columns:1fr;margin-top:8px}
+.pay-more .pay{padding:24px 0 26px;border-top:1px solid var(--line)}
+@media (min-width:900px){
+  .pay-lead{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr);column-gap:44px;padding:46px 0 50px}
+  .pay-lead .pay-n{grid-column:1;grid-row:1;margin:0;line-height:2.4}
+  .pay-lead h3{grid-column:2/4;grid-row:1}
+  .pay-lead>p:last-child{grid-column:3;grid-row:2;margin-top:24px}
+  .pay-more{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px;margin-top:0;border-top:1px solid var(--line2)}
+  .pay-more .pay{border-top:0;padding:30px 0 0}
+}
+/* animated page: the pin. One claim fills the screen, its words light up in order like the opening, its line follows */
+.js .pay-pin{position:relative;height:100vh;height:100dvh;overflow:hidden;margin-top:0}
+.js .pay-leads{position:absolute;inset:0}
+.js .pay-lead{position:absolute;inset:0;border:0;display:flex;flex-direction:column;justify-content:center;padding:96px 0 96px}
+.js .pay-prog{display:flex;position:absolute;left:0;right:0;top:72px;align-items:center;gap:14px;font:500 13px/1 var(--mono);color:var(--mute)}
+.pp-n{color:var(--gold)}
+.pp-bars{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pp-bars i{display:block;height:2px;background:var(--line2);position:relative;overflow:hidden}
+.pp-bars i::after{content:"";position:absolute;inset:0;background:var(--gold);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+@media (min-width:900px){
+  .js .pay-lead{display:grid;align-content:center;padding:110px 0 120px}
+  .js .pay-prog{top:auto;bottom:clamp(36px,7vh,64px)}
+}
+.js .payoff .pay-head{padding-bottom:clamp(8px,2vh,24px)}
+
+/* ---------- themes: a compact strip under the real interfaces, tap a look to re-skin the cockpit ---------- */
+.themes{padding-top:clamp(28px,4vh,44px);transition:background-color .6s cubic-bezier(.16,1,.3,1)}
+.th-strip{display:grid;gap:18px;align-items:center}
+.th-h{font:640 clamp(28px,3.4vw,52px)/.98 var(--sans);font-variation-settings:'wdth' 112;letter-spacing:-.03em}
+.th-copy .lead{margin-top:10px;font-size:15.5px;line-height:1.45;color:#C9CCD6;max-width:34em}
+.swatches{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.sw button{all:unset;cursor:pointer;display:grid;grid-template-columns:1fr;align-items:center;width:100%;min-height:44px;padding:6px 2px;box-sizing:border-box;box-shadow:inset 0 -2px 0 transparent;transition:background-color .3s,box-shadow .3s}
+.sw button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sw .chips{display:flex;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.sw .chips i{flex:1;height:18px;display:block}
+.sw b{font-weight:640;font-variation-settings:'wdth' 108;font-size:12px;margin-top:6px;color:#C9CCD6;white-space:nowrap;overflow:hidden;transition:color .3s}
+.sw small{display:none}
+.sw.on button{background:rgba(255,255,255,.05);box-shadow:inset 0 -2px 0 var(--ac)}
+.sw.on b{color:var(--ink)}
+.th-frame{position:relative;aspect-ratio:16/9;width:100%;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 50px 100px -40px rgba(0,0,0,.95);overflow:hidden;background:#000}
+.th-frame .th-shot{position:absolute;margin:0;inset:0;width:100%;height:100%;object-fit:cover;clip-path:circle(0% at 0% 50%);transition:clip-path .8s cubic-bezier(.65,0,.35,1)}
+.th-frame .th-shot.on,.th-frame .th-shot:first-child{clip-path:circle(150% at 0% 50%)}
+.th-name{position:absolute;right:12px;bottom:12px;font:400 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.6);padding:7px 9px}
+html:not(.js):not(.still) .swatches{display:none}
+@media (min-width:900px){
+  .th-strip{grid-template-columns:minmax(280px,.75fr) minmax(0,1.5fr);gap:56px}
+  .sw b{font-size:14px}
+  .swatches{margin-top:24px}
+}
+
+/* ---------- what it runs: marketing (named), the four setups, then the departments; tighter rows, no dead scroll ---------- */
+.mkt-list{margin-top:34px}
+.mkt-list>div{padding:13px 0}
+.wall{margin-top:34px}
+.wall-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 0;margin-top:16px;background:none;border:0}
+.wall-grid li{background:none;padding:2px 12px;border-left:1px solid var(--line2);font:400 13.5px/1.45 var(--mono);color:#C9CCD6}
+.wall-grid li:first-child{border-left:0}
+html:not(.js) .dp{padding:18px 0}
+html:not(.js) .dp-card h3{font-size:clamp(21px,2.4vw,30px)}
+html:not(.js) .dp-card>p{font-size:16px}
+html:not(.js) .dp-chart{max-width:360px}
+@media (min-width:900px){html:not(.js) .dp-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}}
+
+/* ---------- how it stays good: the reel, studied practice, the folder and the skill library in one block ---------- */
+.film{grid-template-columns:repeat(4,1fr);margin-top:30px}
+@media (min-width:900px){.film{grid-template-columns:repeat(6,1fr)}}
+.steps3{margin-top:30px;gap:18px}
+.std-grid .std{padding:22px 0}
+.files .skills{margin-top:clamp(44px,6vw,80px);padding-top:clamp(40px,5vw,72px);border-top:1px solid var(--line2)}
+.files .bv-all{margin-top:20px}
+.shelves{margin-top:30px}
+@media (max-width:899px){
+  .shelves{grid-template-columns:1fr;gap:0}
+  .shelf{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
+  .shelf h3{font-size:16px;border:0;padding:0;margin:0}
+  .shelf ul{display:flex;flex-wrap:wrap;gap:0 14px}
+  .shelf li{font-size:13px;line-height:1.6}
+}
+
+/* ---------- the close: steps, the person, the price ---------- */
+.tl{margin-top:34px}
+.tl li{padding:15px 0}
+.founder{padding-bottom:0}
+.fq{align-items:center}
+@media (max-width:899px){
+  .fq{grid-template-columns:88px 1fr;gap:16px 18px}
+  .fq img{width:88px;height:88px}
+  .fq blockquote{grid-column:1/-1;font-size:21px;line-height:1.3}
+  .fq figcaption{grid-column:2;grid-row:1;align-self:center}
+}
+
+/* pricing: the three plans side by side on every screen, then only the lines that differ */
+.ptable{width:100%;margin-top:40px;border-collapse:collapse;font-size:15.5px;border-top:1px solid var(--line2)}
+.ptable th,.ptable td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ptable td{color:#D3D6DE}
+.ptable td.no{color:var(--mute)}
+.ptable tbody th{font-weight:600;color:#D6D8DF;width:24%}
+.ptable thead th{padding:24px 16px 22px;vertical-align:top}
+.pn{display:block;font:800 22px/1 var(--sans);font-variation-settings:'wdth' 118}
+.ptable .amt{display:block;margin-top:10px;font:850 clamp(36px,4vw,56px)/1 var(--sans);font-variation-settings:var(--wide);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.when{display:block;margin-top:8px;color:#C4C7D0;font-weight:400;font-size:14px;line-height:1.35}
+.ptable thead .tag{display:block;margin-top:10px;max-width:26ch;color:var(--ink);font-size:14px;line-height:1.35;font-weight:400}
+.ptable thead .btn{margin-top:18px;min-height:46px;padding:0 18px;font-size:14px}
+.ptable thead .btn-gold{mix-blend-mode:normal}
+.ptable tr.grp th{width:auto;padding:30px 16px 12px;font:800 19px/1.1 var(--sans);font-variation-settings:'wdth' 112;color:var(--ink);border-bottom:1px solid var(--line2)}
+@media (max-width:759px){
+  .ptable,.ptable thead,.ptable tbody{display:block}
+  .ptable{margin-top:28px;font-size:13.5px}
+  .ptable tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:10px;border-bottom:1px solid var(--line)}
+  .ptable th,.ptable td{padding:0;border:0}
+  .ptable thead tr{border-bottom:1px solid var(--line2)}
+  .ptable .ph-lab{display:none}
+  .ptable thead th.ph{display:flex;flex-direction:column;padding:16px 0}
+  .pn{font-size:15px}
+  .ptable .amt{margin-top:6px;font-size:23px}
+  .when{margin-top:6px;font-size:11.5px;line-height:1.3}
+  .ptable thead .tag{margin:8px 0 14px;font-size:12px;line-height:1.3;color:#D6D8DF}
+  .ptable thead .btn{margin-top:auto;width:100%;min-height:44px;padding:0 4px;font-size:12.5px;white-space:normal;text-align:center;line-height:1.1}
+  .ptable tbody th[scope=row]{grid-column:1/-1;width:auto;padding:12px 0 5px;font:500 12px/1.3 var(--mono);color:var(--mute)}
+  .ptable tbody td{padding:0 0 12px;font-size:13.5px;line-height:1.35}
+  .ptable tr.grp{border-bottom:0}
+  .ptable tr.grp th{grid-column:1/-1;padding:20px 0 2px;font-size:17px;border:0}
+}
+.every{margin-top:34px}
+.every h3{font:800 19px/1.1 var(--sans);font-variation-settings:'wdth' 112;padding-bottom:12px;border-bottom:1px solid var(--line2)}
+.every ul{display:grid;grid-template-columns:1fr;column-gap:28px}
+.every li{position:relative;padding:10px 0 10px 24px;border-bottom:1px solid var(--line);color:#D3D6DE;font-size:15px;line-height:1.4}
+.every li::before{content:"";position:absolute;left:3px;top:15px;width:10px;height:5px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+@media (min-width:600px){.every ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.every ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pick{margin:28px auto 0;max-width:68ch;text-align:center;color:#D6D8DF;font-size:17px;line-height:1.5}
+@media (max-width:759px){.pick{text-align:left;font-size:15.5px}}
+.care{display:grid;gap:8px 30px;margin-top:30px;padding:20px 0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.care h3{font:800 22px/1 var(--sans);font-variation-settings:'wdth' 118}
+.care p{color:#C4C7D0;max-width:60ch}
+.care-amt{font-weight:600;color:var(--ink)!important}
+.care-amt .amt{font:850 36px/1 var(--sans);font-variation-settings:var(--wide)}
+@media (max-width:899px){
+  .care{grid-template-columns:1fr auto;align-items:center}
+  .care p:not(.care-amt){grid-column:1/-1;grid-row:2;font-size:15px}
+  .care-amt{grid-column:2;grid-row:1}
+  .care-amt .amt{font-size:26px}
+}
+@media (min-width:900px){.care{grid-template-columns:200px 1fr auto;align-items:center}}
+.fine{margin-top:22px;color:var(--mute);max-width:70ch;font-size:15px}
+.fine-add{margin-top:8px}
+
+/* ---------- A2 round 2: tighter phone page (the still phone page was only 9% shorter than A1 after round 1) ---------- */
+@media (max-width:899px){.sec{padding-top:38px;padding-bottom:38px}}
+/* still page: the coded chat layer is a window onto the turn, newest lines at the bottom (it was 1200px tall on a phone) */
+html:not(.js) .ly-chat .lib{height:600px;min-height:0}
+html:not(.js) .ly-chat .lib-log{justify-content:flex-end;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 60px);mask-image:linear-gradient(to bottom,transparent,#000 60px)}
+@media (min-width:900px){html:not(.js) .ly-chat .lib{height:620px}}
+html:not(.js) .cap h3{font-size:clamp(23px,3vw,40px)}
+html:not(.js) .cap p:last-child{font-size:15.5px}
+/* what it is: the five facts read as one tight list on a phone */
+@media (max-width:899px){
+  .statement .facts{gap:0 16px;margin-top:36px}
+  .statement .facts li{padding:12px 12px 0 0}
+  .statement .facts span{font-size:14px;margin-top:2px}
+}
+/* payoff: the lead claims keep their size; the rest sits tighter */
+@media (max-width:899px){
+  .pay-more .pay{padding:20px 0 22px}
+  .pay-more .pay h3{font-size:23px}
+  .pay-more .pay>p:last-child{font-size:16px;margin-top:10px}
+  .pay-strip li{padding:14px 0}
+}
+/* real interfaces: the close-up cards on a phone, a little denser */
+@media (max-width:899px){.pc{font-size:11.5px;line-height:1.5;padding:10px 12px}.lift{margin-top:12px}.lift-lab{margin-top:6px;font-size:15px}}
+/* marketing rows */
+@media (max-width:899px){.mkt-list>div{padding:11px 0}.mkt-list dd{font-size:15.5px;line-height:1.45}}
+/* departments, still page, phones */
+@media (max-width:899px){
+  html:not(.js) .dp{padding:15px 0}
+  html:not(.js) .dp-card h3{font-size:21px;gap:8px}
+  html:not(.js) .dp-card>p{font-size:15.5px;line-height:1.45;margin-top:6px}
+  html:not(.js) .dp-sk{font-size:12.5px}
+  html:not(.js) .dp-chart{max-width:300px;margin-top:10px}
+}
+/* the wall of jobs closes the departments block */
+.depts .wall{max-width:var(--maxw);margin:34px auto 0;text-align:center}
+.js .depts .wall{padding:44px var(--pad) 8px;margin-top:0}
+.wall-line{margin:22px auto 0;font-size:clamp(22px,2.6vw,38px);max-width:22ch;text-align:center}
+/* steps */
+@media (max-width:899px){.tl li{grid-template-columns:96px 1fr;padding:12px 0}.tl h3{font-size:20px}.tl li>p:last-child{font-size:15.5px}}
+/* skill shelves on a phone: two columns of short runs */
+@media (max-width:899px){
+  .shelves{grid-template-columns:1fr 1fr;column-gap:18px}
+  .shelf{grid-template-columns:1fr;gap:4px}
+  .shelf ul{display:block}
+  .shelf li{display:inline;font-size:12.5px}
+  .shelf li:not(:last-child)::after{content:", "}
+}
+/* pricing extras */
+@media (max-width:899px){.every li{padding:8px 0 8px 24px;font-size:14.5px}.every li::before{top:13px}.every{margin-top:28px}}
+@media (max-width:899px){.studied .std{padding:18px 0}.std>p:last-child{font-size:16px}}
+
+/* ---------- A2 round 2b ---------- */
+/* still page on a phone: layer 02 is the real Cockpit screenshot of the finished turn. The coded chat showed the same
+   Birch Lane turn that Real interfaces shows again with readable close-ups, so the phone reads it once. */
+@media (max-width:759px){
+  html:not(.js) .ly-chat .lib{display:none}
+  html:not(.js) .ly-chat .lib-real{display:block;width:100%;height:auto}
+}
+@media (max-width:899px){.sec{padding-top:34px;padding-bottom:34px}}
+.statement{padding-bottom:clamp(20px,4vh,48px)}
+html:not(.js) .beat{margin-bottom:.42em}
+html:not(.js) .gwin.one{height:430px}
+@media (max-width:899px){
+  .std-nums{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 10px}
+  .std-nums dd{font-size:34px}
+  .std-nums dt{font-size:12.5px;line-height:1.3}
+  .pay-lead{padding:26px 0 30px}
+  .pay-pin{margin-top:30px}
+  .scr-set{margin-top:24px}
+  .openm-in{padding:22px 0}
+  .tagq{font-size:11px;padding:5px 7px}
+}
+
+/* ---------- A2 round 3: last phone trims ---------- */
+@media (max-width:899px){
+  html:not(.js) .dp-chart,html:not(.js) .dp-note{display:none}
+  .lede{margin-top:14px}
+  .qa{margin-top:28px}
+  .qa summary{padding:15px 40px 15px 0;font-size:17.5px}
+  .qa summary::after{top:13px}
+  .fwhy{font-size:15.5px}
+  .t-xl{font-size:clamp(36px,9.6vw,120px)}
+  .reel .steps3 h3{font-size:21px}
+  .final{padding-top:56px}
+}
+@media (max-width:899px){
+  html:not(.js) .stack{gap:10px}
+  html:not(.js) .cap{margin-bottom:24px}
+  html:not(.js) .kv{padding:28px var(--pad) 12px}
+  html:not(.js) .gchat{margin:32px auto 14px}
+  html:not(.js) .dp{padding:13px 0}
+  .pay-strip li{padding:12px 0}
+  .mkt-list>div{padding:10px 0}
+  .depts .wall{margin-top:26px}
+  .tl li{padding:11px 0}
+}
+/* round 3: the pinned claim owns the phone screen; the still opening line gets a wider measure on desktop */
+@media (max-width:899px){.js .pay-lead h3{font-size:clamp(38px,10.6vw,60px);max-width:none}}
+@media (min-width:900px){html:not(.js) .b-q{max-width:17ch}html:not(.js) .beat{max-width:26ch}}
+@media (max-width:899px){.mkt-list dd:not(.st){grid-column:1/-1}}
+.std-nums>div{justify-content:flex-end}
