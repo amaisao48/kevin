@@ -56,7 +56,7 @@
   // Native scrolling keeps a wheel, touch gesture and keyboard at the same story position.
   var picker = $('#scenePicker');
   var sceneTimes = {};
-  picker.addEventListener('change', function () {
+  if (picker) picker.addEventListener('change', function () {
     var scene = picker.value;
     if (scene === 'product') {
       var product = $('#product');
@@ -648,8 +648,10 @@
       if (pTop < -400 && sin.style.visibility === 'hidden' && !html.classList.contains('kv-stage') && !html.classList.contains('kv-night') && !nav.classList.contains('hide')) return;
       // on the pinned stage nothing scrolls under the nav, so it drops its white bar until the paper comes back under it
       var onStage = pTop > navH - 1 && stageST.progress < 1;
-      picker.parentNode.hidden = !onStage;
-      picker.parentNode.style.setProperty('--scene-progress', stageST.progress.toFixed(4));
+      if (picker) {
+        picker.parentNode.hidden = !onStage;
+        picker.parentNode.style.setProperty('--scene-progress', stageST.progress.toFixed(4));
+      }
       var dark = onStage && nP.r >= rNav;
       if (html.classList.contains('kv-stage') !== onStage) html.classList.toggle('kv-stage', onStage);
       if (html.classList.contains('kv-night') !== dark) html.classList.toggle('kv-night', dark);
