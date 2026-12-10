@@ -10,9 +10,11 @@
   var DPR = Math.min(touchDisplay ? 1.25 : 2, window.devicePixelRatio || 1);
   var inkColor = '#e02e0d';
   var BURST = /[?&]kv=burst/.test(location.search);
-  var st = { shatter: 0, gather: 0, release: 0, stars: 0, word: 1, hush: 0 };
+  var st = { panelReady: 0, shatter: 0, gather: 0, release: 0, stars: 0, word: 1, hush: 0 };
   var W, H, panel, box, word, shadow, atlas, pieces = [], stars = [], generation = 0;
-  var nativeHidden = false, painted = false, starFrame = 0, last = [];
+  var chips, mobile, textureScale, nativeMark;
+  var nativeHidden = false, painted = false, frameRequest = 0, last = [];
+  var movingChips = false, canvasVisible = false, panelDirty = false;
   var scrollY = window.scrollY || 0;
   var tau = Math.PI * 2;
 
@@ -47,13 +49,13 @@
       width: box.w + 'px', height: box.h + 'px', transform: 'none', opacity: '1', visibility: 'visible' });
     var sw = box.w, sh = box.h;
     var markup = new XMLSerializer().serializeToString(clone);
-    var pw = Math.ceil(sw * DPR), ph = Math.ceil(sh * DPR), image = new Image();
+    var pw = Math.ceil(sw * textureScale), ph = Math.ceil(sh * textureScale), image = new Image();
     // Scale inside the HTML layer. WebKit can paint foreignObject at CSS size
     // even when the surrounding SVG viewBox scales it to a high-density texture.
     image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" width="' + pw + '" height="' + ph +
       '"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;' +
-      'width:' + sw + 'px;height:' + sh + 'px;zoom:' + DPR + '">' +
+      'width:' + sw + 'px;height:' + sh + 'px;zoom:' + textureScale + '">' +
       markup + '</div></foreignObject></svg>');
     return image;
   }
@@ -61,8 +63,8 @@
   // Displace a shared mesh over the panel face.
   // Adjacent pieces share the same pixel boundary. A scanline owns its pixels
   // exclusively, so a resting joint cannot leave an antialiased hairline.
-  function cutPanel(image) {
-    var cols = W < 760 ? 6 : 8, rows = 6, rand = random(1717), nodes = [];
+  function cutPanel(image, ticket, done) {
+    var cols = mobile || W < 760 ? 6 : 8, rows = mobile ? 5 : 6, rand = random(1717), nodes = [];
     var width = image.naturalWidth, height = image.naturalHeight;
     var rx = width / box.w, ry = height / box.h;
     var source = canvas(width, height);
@@ -99,11 +101,7 @@
         drift: rand(), lean: .35 + rand() * .55 });
       cursor += tw + 2; shelf = Math.max(shelf, th + 2); atlasWidth = Math.max(atlasWidth, cursor);
     }
-    atlasHeight += shelf;
-    atlas = canvas(atlasWidth, atlasHeight * 2);
-    var g = atlas.getContext('2d');
-    result.forEach(function (p) {
-      var bounds = new Path2D();
+    function spans(p, emit) {
       for (var y = p.top; y < p.top + p.th; y++) {
         var sample = y + .5, lo = p.left + p.tw, hi = p.left;
         for (var e = 0; e < 4; e++) {
@@ -112,8 +110,49 @@
           var cross = Math.ceil(a.x + (b.x - a.x) * (sample - a.y) / (b.y - a.y) - .5);
           lo = Math.min(lo, cross); hi = Math.max(hi, cross);
         }
-        if (hi > lo) bounds.rect(lo - p.left, y - p.top, hi - lo, 1);
+        if (hi > lo) emit(lo - p.left, y - p.top, hi - lo);
       }
+    }
+    if (mobile) {
+      // Build a few small native-density surfaces per turn. A cold load never
+      // compiles thousands of clip edges or uploads a two-face atlas on touch.
+      var next = 0, fragment = document.createDocumentFragment();
+      function prepare() {
+        if (ticket !== generation) return;
+        var end = Math.min(next + 5, result.length);
+        for (; next < end; next++) {
+          var p = result[next], tile = canvas(p.tw, p.th), g = tile.getContext('2d');
+          var mask = g.createImageData(p.tw, p.th), rgba = new Uint32Array(mask.data.buffer);
+          spans(p, function (x, y, w) { rgba.fill(0xffffffff, y * p.tw + x, y * p.tw + x + w); });
+          g.putImageData(mask, 0, 0);
+          g.globalCompositeOperation = 'source-in';
+          g.drawImage(source, p.left, p.top, p.tw, p.th, 0, 0, p.tw, p.th);
+          tile.style.cssText = 'position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform';
+          tile.style.width = p.w + 'px'; tile.style.height = p.h + 'px';
+          p.tile = tile; fragment.appendChild(tile);
+          // At gathering time each chip is already less than 14% of its initial
+          // size. Cache that face separately; the title targets retain every pixel.
+          p.preview = canvas(Math.ceil(p.w * .20 * DPR), Math.ceil(p.h * .20 * DPR));
+          var preview = p.preview.getContext('2d');
+          preview.drawImage(tile, 0, 0, p.preview.width, p.preview.height);
+          preview.globalCompositeOperation = 'source-atop';
+          preview.fillStyle = 'rgba(0,0,0,' + p.shade + ')';
+          preview.fillRect(0, 0, p.preview.width, p.preview.height);
+        }
+        // Yield to input between batches without waiting for six display frames
+        // on a browser that is throttling animation callbacks during startup.
+        if (next < result.length) setTimeout(prepare, 0);
+        else { chips.replaceChildren(fragment); done(result); }
+      }
+      setTimeout(prepare, 0);
+      return;
+    }
+    atlasHeight += shelf;
+    atlas = canvas(atlasWidth, atlasHeight * 2);
+    var g = atlas.getContext('2d');
+    result.forEach(function (p) {
+      var bounds = new Path2D();
+      spans(p, function (x, y, w) { bounds.rect(x, y, w, 1); });
       // Pack both lighting states into one texture, with transparent gutters.
       p.litY = p.ay + atlasHeight;
       [p.ay, p.litY].forEach(function (ay) {
@@ -129,11 +168,20 @@
         g.restore();
       });
     });
-    return result;
+    done(result);
   }
 
   function setChat(root, rect, width, height) {
     W = width; H = height; panel = root.parentNode; box = rect;
+    mobile = matchMedia('(pointer:coarse)').matches && Math.min(W, H) < 760;
+    textureScale = mobile ? Math.min(3, window.devicePixelRatio || 1) : DPR;
+    if (chips) { chips.remove(); chips = null; }
+    if (mobile) {
+      chips = document.createElement('div');
+      chips.setAttribute('aria-hidden', 'true');
+      chips.style.cssText = 'position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict;visibility:hidden';
+      cv.after(chips);
+    }
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
     cv.style.width = W + 'px'; cv.style.height = H + 'px';
     nativeHidden = false; panel.style.display = ''; pieces = []; last = []; painted = false;
@@ -151,9 +199,11 @@
     var ticket = ++generation, image = panelImage(root);
     image.onload = function () {
       if (ticket !== generation) return;
-      pieces = cutPanel(image);
-      assignTargets();
-      last = []; render();
+      cutPanel(image, ticket, function (ready) {
+        pieces = ready;
+        assignTargets();
+        last = []; render();
+      });
     };
     image.onerror = function () {
       if (ticket === generation) { last = []; render(); }
@@ -171,8 +221,19 @@
     g.textBaseline = 'alphabetic';
     g.translate(20, kv.fs); g.scale(kv.len / g.measureText('KEVIN').width, 1);
     g.fillText('KEVIN', 0, 0);
-    word = { img: off, x: Math.round((kv.x - 20) * DPR) / DPR, y: Math.round((kv.y - kv.fs) * DPR) / DPR,
+    var grid = Math.min(2, R);  // Preserve the approved title origin independently of the moving canvas density.
+    word = { img: off, x: Math.round((kv.x - 20) * grid) / grid, y: Math.round((kv.y - kv.fs) * grid) / grid,
       w: off.width / R, h: off.height / R, resolution: R };
+    if (nativeMark) { nativeMark.remove(); nativeMark = null; }
+    if (touchDisplay && R > DPR) {
+      // Display the actual glyph bitmap during the settled hold. Stars can
+      // twinkle underneath without resampling the title through the motion canvas.
+      nativeMark = off;
+      off.setAttribute('aria-hidden', 'true');
+      Object.assign(off.style, { position: 'fixed', zIndex: '-1', pointerEvents: 'none', opacity: '0',
+        left: word.x + 'px', top: word.y + 'px', width: word.w + 'px', height: word.h + 'px' });
+      (chips || cv).after(off);
+    }
     assignTargets();
   }
 
@@ -183,13 +244,21 @@
     var img = word.img, R = word.resolution, step = Math.ceil(4 * R);
     var cols = Math.ceil(img.width / step), rows = Math.ceil(img.height / step);
     var occupied = new Uint8Array(cols * rows), birthPoints = [];
-    var pixels = img.getContext('2d').getImageData(0, 0, img.width, img.height).data;
-    for (var y = 0; y < img.height; y++) {
-      var row = Math.floor(y / step) * cols;
-      for (var x = 0; x < img.width; x++) {
-        if (!pixels[(y * img.width + x) * 4 + 3]) continue;
-        var block = row + Math.floor(x / step);
-        if (BURST && !occupied[block]) birthPoints.push({ x: word.x + x / R, y: word.y + y / R });
+    // The phone only needs a density map to choose cuts. Read one alpha value
+    // per block; the leaf rectangles still partition the full original bitmap.
+    var probe = img, stride = step;
+    if (mobile) {
+      probe = canvas(cols, rows);
+      probe.getContext('2d', { willReadFrequently: true }).drawImage(img, 0, 0, img.width / step, img.height / step);
+      stride = 1;
+    }
+    var pixels = probe.getContext('2d').getImageData(0, 0, probe.width, probe.height).data;
+    for (var y = 0; y < probe.height; y++) {
+      var row = Math.floor(y / stride) * cols;
+      for (var x = 0; x < probe.width; x++) {
+        if (!pixels[(y * probe.width + x) * 4 + 3]) continue;
+        var block = row + Math.floor(x / stride);
+        if (BURST && !occupied[block]) birthPoints.push({ x: word.x + x * step / (R * stride), y: word.y + y * step / (R * stride) });
         occupied[block] = 1;
       }
     }
@@ -200,18 +269,19 @@
         x0 = Math.min(x0, x); x1 = Math.max(x1, x + 1);
         y0 = Math.min(y0, y); y1 = Math.max(y1, y + 1);
       }
+      if (!mobile) { l = x0; t = y0; r = x1; b = y1; }
       if (n > 1 && Math.max(x1 - x0, y1 - y0) > 1) {
         var half = Math.floor(n / 2);
         if (x1 - x0 >= y1 - y0) {
           var mx = Math.floor((x0 + x1) / 2);
-          divide(x0, y0, mx, y1, half); divide(mx, y0, x1, y1, n - half);
+          divide(l, t, mx, b, half); divide(mx, t, r, b, n - half);
         } else {
           var my = Math.floor((y0 + y1) / 2);
-          divide(x0, y0, x1, my, half); divide(x0, my, x1, y1, n - half);
+          divide(l, t, r, my, half); divide(l, my, r, b, n - half);
         }
       } else {
-        var left = x0 * step, top = y0 * step;
-        var w = Math.min(img.width, x1 * step) - left, h = Math.min(img.height, y1 * step) - top;
+        var left = l * step, top = t * step;
+        var w = Math.min(img.width, r * step) - left, h = Math.min(img.height, b * step) - top;
         targets.push({ left: left, top: top, w: w, h: h, x: word.x + (left + w / 2) / R, y: word.y + (top + h / 2) / R });
       }
     }
@@ -279,14 +349,26 @@
       x = mix(x, p.cloudX, burst); y = mix(y, p.cloudY, burst);
       angle += p.spin * burst;
     }
+    if (p.tile && st.gather === 0) {
+      var cos = Math.cos(angle), sin = Math.sin(angle);
+      var a = cos * scale * squash, b = sin * scale * squash, c = -sin * scale, d = cos * scale;
+      var style = p.tile.style;
+      var matrix = 'matrix(' + [a, b, c, d, x + a * p.dx + c * p.dy, y + b * p.dx + d * p.dy].join(',') + ')';
+      if (p.matrix !== matrix) { style.transform = matrix; p.matrix = matrix; }
+      var light = 1 - p.shade * smooth(depart / .33);
+      if (p.light !== light) { style.filter = 'brightness(' + light + ')'; p.light = light; }
+      if (p.opacity !== opacity) { style.opacity = opacity; p.opacity = opacity; }
+      return;
+    }
     ctx.save(); ctx.translate(x, y); ctx.rotate(angle);
     if (dye < 1) {
       var sx = scale * squash * (1 - land * .55), sy = scale * (1 - land * .55);
       var shade = smooth(depart / .33), alpha = opacity * (1 - dye);
       var dx = p.dx * sx, dy = p.dy * sy, w = p.w * sx, h = p.h * sy;
       ctx.globalAlpha = alpha;
-      ctx.drawImage(atlas, p.ax, shade === 1 ? p.litY : p.ay, p.tw, p.th, dx, dy, w, h);
-      if (shade > 0 && shade < 1) {
+      if (p.preview) ctx.drawImage(p.preview, dx, dy, w, h);
+      else ctx.drawImage(atlas, p.ax, shade === 1 ? p.litY : p.ay, p.tw, p.th, dx, dy, w, h);
+      if (!p.preview && shade > 0 && shade < 1) {
         ctx.globalAlpha = alpha * shade; ctx.drawImage(atlas, p.ax, p.litY, p.tw, p.th, dx, dy, w, h);
       }
     }
@@ -303,36 +385,59 @@
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.clearRect(0, 0, W, H); ctx.globalAlpha = 1;
     if (st.stars > 0) drawStars(now);
-    if (st.shatter > 0 && st.gather < 1 && pieces.length) pieces.forEach(drawPiece);
+    if (st.shatter > 0 && st.gather < 1 && !(mobile && st.gather === 0)) pieces.forEach(drawPiece);
     if (BURST && st.gather >= 1 && st.release > 0 && st.release < 1) pieces.forEach(drawPiece);
-    if (word && (st.gather >= 1 || !pieces.length) && st.word > 0 && (!BURST || st.release === 0)) {
+    if (word && (!nativeMark || st.gather < 1) && (st.gather >= 1 || !pieces.length) && st.word > 0 && (!BURST || st.release === 0)) {
       ctx.globalAlpha = st.word * smooth(st.gather); ctx.drawImage(word.img, word.x, word.y, word.w, word.h);
     }
     ctx.globalAlpha = 1;
   }
-  function tick(now) {
-    starFrame = 0;
-    if (document.hidden || st.stars <= 0) return;
-    paint(now);
-    starFrame = requestAnimationFrame(tick);
-  }
-  function render() {
-    if (!panel) return;
-    var changed = [st.shatter, st.gather, st.release, st.word, st.hush, st.stars];
-    if (changed.every(function (v, i) { return v === last[i]; })) return;
-    last = changed;
-    var owns = st.shatter > 0 && (pieces.length > 0 || st.shatter >= 1);
+  function syncPanel() {
+    // Transfer exactly once during the settled reset panel, before movement.
+    // The same prepainted surfaces then move forward and backward with the finger.
+    var owns = movingChips || (st.shatter > 0 && (pieces.length > 0 || st.shatter >= 1));
+    if (chips) {
+      var visibility = movingChips ? 'visible' : 'hidden';
+      if (chips.style.visibility !== visibility) chips.style.visibility = visibility;
+      if (movingChips) pieces.forEach(drawPiece);
+    }
     if (nativeHidden !== owns) { panel.style.display = owns ? 'none' : ''; nativeHidden = owns; }
+    if (nativeMark) {
+      var markOpacity = st.gather >= 1 && (!BURST || st.release === 0) ? String(st.word) : '0';
+      if (nativeMark.style.opacity !== markOpacity) nativeMark.style.opacity = markOpacity;
+    }
     var contact = owns && st.shatter < .30 ? String(1 - smooth(st.shatter / .30)) : '0';
     if (shadow.style.opacity !== contact) shadow.style.opacity = contact;
     // Direct seeks and browsers that cannot decode the snapshot still get both endpoints.
     var fallback = !pieces.length && st.shatter > 0 ? 'opacity(' + (1 - st.shatter) + ')' : '';
     if (panel.style.filter !== fallback) panel.style.filter = fallback;
-    var visible = st.shatter > 0 || st.stars > 0;
-    if ((visible || painted) && (!starFrame || st.stars === 0)) paint(performance.now());
-    painted = visible;
-    if (st.stars > 0 && !starFrame && !document.hidden) starFrame = requestAnimationFrame(tick);
-    if (st.stars === 0 && starFrame) { cancelAnimationFrame(starFrame); starFrame = 0; }
+    panelDirty = false;
+  }
+  function queueFrame() {
+    if (!frameRequest && !document.hidden) frameRequest = requestAnimationFrame(frame);
+  }
+  // Scroll and twinkle share one paint, using the latest state. A final clear
+  // and its switch back to the panel land together when reversing.
+  function frame(now) {
+    frameRequest = 0;
+    if (document.hidden) return;
+    if (panelDirty) syncPanel();
+    if (canvasVisible || painted) paint(now);
+    painted = canvasVisible;
+    if (st.stars > 0) queueFrame();
+  }
+  function render() {
+    if (!panel) return;
+    var changed = [st.shatter, st.gather, st.release, st.word, st.hush, st.stars, st.panelReady];
+    if (changed.every(function (v, i) { return v === last[i]; })) return;
+    last = changed;
+    movingChips = mobile && pieces.length > 0 && st.panelReady === 1 && st.gather === 0;
+    canvasVisible = !movingChips && (st.shatter > 0 || st.stars > 0);
+    panelDirty = true;
+    // The phone's canvas is already empty during breakup. Its compositor
+    // surfaces can follow the touch event without waiting another frame.
+    if (!canvasVisible && !painted) syncPanel();
+    else queueFrame();
   }
 
   document.addEventListener('visibilitychange', function () { last = []; render(); });

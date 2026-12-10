@@ -250,7 +250,7 @@
     if (sky) {
       sky.setChat(greset, { x: gr.left - sr.left, y: gr.top - sr.top, w: gr.width, h: gr.height }, W, H);
       sky.setLetters({ x: x0, y: base, fs: fs, len: len });
-      gsap.set(sky.st, { shatter: 0, gather: 0, release: 0, stars: 0, word: 1, hush: 0 });
+      gsap.set(sky.st, { panelReady: 0, shatter: 0, gather: 0, release: 0, stars: 0, word: 1, hush: 0 });
     }
 
     /* ---- HOME ---- */
@@ -471,6 +471,7 @@
     tl.fromTo(win1, { x: 0, rotation: 0, scale: 1 }, { x: swipeLeft, rotation: -5, scale: 0.96, duration: 0.7, ease: 'power3.inOut', immediateRender: false }, 6.1);
     tl.fromTo(gflag, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.2, immediateRender: false }, 6.05);
     tl.fromTo(greset, { xPercent: 130, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, duration: 0.7, ease: 'expo.out' }, 6.15);
+    if (sky) flip(sky.st, { panelReady: 0 }, { panelReady: 1 }, 6.86);
     beatOut('b-forget', 6.9); beatIn('b-demo', 8.05, 0.75);
     // the points from the shattered chat hang back behind the words so they never sit on top of them
     if (sky) { tl.fromTo(sky.st, { hush: 0 }, { hush: 1, duration: 0.5 }, 7.6); tl.fromTo(sky.st, { hush: 1 }, { hush: 0, duration: 0.4, immediateRender: false }, 9.85); }
