@@ -1,272 +1,341 @@
-/* KEVIN sky: one set of points that (1) shatter out of the failing chat window, (2) fly together into the KEVIN
-   letters, (3) drift out into the faint star field that stays behind the rest of the page.
-   The main timeline drives it by writing to KVSky.st (shatter, gather, word, release, stars). */
+/* The reset chat and the KEVIN bitmap are the two faces of one set of pieces.
+   Geometry and textures are built once per layout. Scrubbing only moves them. */
 (function () {
   'use strict';
   var cv = document.getElementById('sky');
-  if (!cv || !cv.getContext || document.documentElement.className.indexOf('js') < 0) return;
+  if (!cv || !cv.getContext || !document.documentElement.classList.contains('js')) return;
   var ctx = cv.getContext('2d');
-  var DPR = Math.min(2, window.devicePixelRatio || 1);
-  var W = 0, H = 0, phone = false;
-  var P = [];           // particles
-  var starPoints = [];
-  var hasPaint = false;
-  var framePending = false;
-  var inkColor = '#e02e0d';  // The original filtered color, painted directly into the canvas.
-  var sprite;           // one round point, drawn once
-  var shatter = 0;
-  var st = {
-    // The timeline starts and reverses the particle pass through this property.
-    get shatter() { return shatter; },
-    set shatter(value) { shatter = value; wake(); },
-    gather: 0, release: 0, stars: 0, word: 1, hush: 0, chat: null, kv: null };
-  var word = null;      // the solid KEVIN, drawn from the SAME glyph picture the points are sampled from
-  var t0 = performance.now();
-  var scrollY = 0;
-  // ?kv=burst: every star is born in the KEVIN letters and blown out into place (the extra points stay as faint stars)
+  // Limit the moving canvas on touch displays to keep swipes responsive.
+  var touchDisplay = window.matchMedia('(pointer: coarse)').matches;
+  var DPR = Math.min(touchDisplay ? 1.25 : 2, window.devicePixelRatio || 1);
+  var inkColor = '#e02e0d';
   var BURST = /[?&]kv=burst/.test(location.search);
+  var st = { shatter: 0, gather: 0, release: 0, stars: 0, word: 1, hush: 0 };
+  var W, H, panel, box, word, shadow, atlas, pieces = [], stars = [], generation = 0;
+  var nativeHidden = false, painted = false, starFrame = 0, last = [];
+  var scrollY = window.scrollY || 0;
+  var tau = Math.PI * 2;
 
-  function makeSprite() {
-    sprite = document.createElement('canvas');
-    sprite.width = sprite.height = 32;
-    var g = sprite.getContext('2d');
-    g.fillStyle = inkColor;
-    g.beginPath(); g.arc(16, 16, 15, 0, Math.PI * 2); g.fill();
+  function canvas(w, h) {
+    var c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    return c;
+  }
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+  function mix(a, b, t) { return a + (b - a) * t; }
+  function smooth(t) { t = clamp(t); return t * t * (3 - 2 * t); }
+  function random(seed) {
+    return function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   }
 
-  function rnd(a, b) { return a + Math.random() * (b - a); }
-  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-  function eo(t) { return 1 - Math.pow(1 - t, 3); }
-  function eio(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-
-  function size() {
-    var r = cv.getBoundingClientRect();
-    var w = Math.round(r.width), h = Math.round(r.height);
-    if (w === W && Math.abs(h - H) < 2) return false;
-    W = w; H = h; phone = W < 760;
-    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-    return true;
+  // Use the browser's layout and text renderer for the meter, prompt, input
+  // and border. No external fonts/images occur in this panel.
+  function panelImage(root) {
+    var clone = root.cloneNode(true);
+    var src = [root].concat(Array.from(root.querySelectorAll('*')));
+    var dst = [clone].concat(Array.from(clone.querySelectorAll('*')));
+    var props = ('box-sizing display position top right bottom left margin padding border-top border-right border-bottom border-left border-radius ' +
+      'width height flex-direction align-items justify-content gap place-items overflow box-shadow ' +
+      'color background-color font-family font-size font-weight font-style font-variant-numeric ' +
+      'line-height letter-spacing text-align transform transform-origin').split(' ');
+    src.forEach(function (el, i) {
+      var css = getComputedStyle(el), style = dst[i].style;
+      props.forEach(function (key) { style.setProperty(key, css.getPropertyValue(key)); });
+      dst[i].removeAttribute('id');
+    });
+    Object.assign(clone.style, { position: 'absolute', inset: 'auto', left: '0', top: '0', boxShadow: 'none',
+      width: box.w + 'px', height: box.h + 'px', transform: 'none', opacity: '1', visibility: 'visible' });
+    var sw = box.w, sh = box.h;
+    var markup = new XMLSerializer().serializeToString(clone);
+    var pw = Math.ceil(sw * DPR), ph = Math.ceil(sh * DPR), image = new Image();
+    // Scale inside the HTML layer. WebKit can paint foreignObject at CSS size
+    // even when the surrounding SVG viewBox scales it to a high-density texture.
+    image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="' + pw + '" height="' + ph +
+      '"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;' +
+      'width:' + sw + 'px;height:' + sh + 'px;zoom:' + DPR + '">' +
+      markup + '</div></foreignObject></svg>');
+    return image;
   }
 
-  function build() {
-    var n = phone ? 1000 : 1800;
-    P = [];
-    // even coverage: one star per jittered grid cell
-    var cols = Math.ceil(Math.sqrt(n * W / H)), rows = Math.ceil(n / cols), k = 0;
-    for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
-      if (k++ >= n) break;
-      P.push({
-        sx: (x + rnd(.1, .9)) / cols, sy: (y + rnd(.1, .9)) / rows,
-        sr: Math.random() < .08 ? rnd(1.1, 1.6) : rnd(.45, .95),
-        sa: Math.random() < .1 ? rnd(.55, .85) : rnd(.14, .42),
-        ph: rnd(0, 6.28), sp: rnd(.25, .9), dep: rnd(.2, 1),
-        ox: 0, oy: 0, row: 0, col: Math.random() < .55 ? '#2A2E37' : Math.random() < .6 ? '#4A4F5B' : '#C9CCD3', vx: rnd(-1, 1), vy: rnd(-1.4, .2), tx: 0, ty: 0, hasT: false, d: rnd(0, .32), cell: 4
+  // Displace a shared mesh over the panel face.
+  // Adjacent pieces share the same pixel boundary. A scanline owns its pixels
+  // exclusively, so a resting joint cannot leave an antialiased hairline.
+  function cutPanel(image) {
+    var cols = W < 760 ? 6 : 8, rows = 6, rand = random(1717), nodes = [];
+    var width = image.naturalWidth, height = image.naturalHeight;
+    var rx = width / box.w, ry = height / box.h;
+    var source = canvas(width, height);
+    source.getContext('2d').drawImage(image, 0, 0);
+    for (var j = 0; j <= rows; j++) {
+      var row = [];
+      for (var i = 0; i <= cols; i++) {
+        var x = (i + (rand() - .5) * .68) / cols * box.w;
+        var y = (j + (rand() - .5) * .68) / rows * box.h;
+        row.push({ x: i === 0 ? 0 : i === cols ? width : x * rx,
+          y: j === 0 ? 0 : j === rows ? height : y * ry });
+      }
+      nodes.push(row);
+    }
+    var result = [], atlasWidth = 0, atlasHeight = 0, shelf = 0, cursor = 0;
+    for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
+      var corners = [nodes[r][c], nodes[r][c + 1], nodes[r + 1][c + 1], nodes[r + 1][c]];
+      var left = Math.floor(Math.min.apply(null, corners.map(function (p) { return p.x; })));
+      var top = Math.floor(Math.min.apply(null, corners.map(function (p) { return p.y; })));
+      var right = Math.ceil(Math.max.apply(null, corners.map(function (p) { return p.x; })));
+      var bottom = Math.ceil(Math.max.apply(null, corners.map(function (p) { return p.y; })));
+      if (c === 0) { atlasHeight += shelf; cursor = 1; shelf = 0; }
+      var tw = right - left, th = bottom - top;
+      var u = (c + .5) / cols, v = (r + .5) / rows;
+      var cx = box.x + u * box.w, cy = box.y + v * box.h;
+      result.push({ corners: corners, left: left, top: top, ax: cursor, ay: atlasHeight + 1, tw: tw, th: th,
+        x: cx, y: cy, dx: box.x + left / rx - cx, dy: box.y + top / ry - cy, w: tw / rx, h: th / ry,
+        shade: .24 + rand() * .17,
+        cloudX: W * (.06 + .88 * u + (rand() - .5) * .20),
+        cloudY: H * (.10 + .80 * v + (rand() - .5) * .19),
+        lift: (.62 * (1 - v) + .38 * (1 - u)) * .26 + rand() * .055,
+        spin: (rand() - .5) * 2.6, bow: (rand() - .5) * H * .23,
+        curlX: (rand() - .5) * Math.min(W, 960) * .17, curlY: -(rand() * .065 + .015) * H,
+        drift: rand(), lean: .35 + rand() * .55 });
+      cursor += tw + 2; shelf = Math.max(shelf, th + 2); atlasWidth = Math.max(atlasWidth, cursor);
+    }
+    atlasHeight += shelf;
+    atlas = canvas(atlasWidth, atlasHeight * 2);
+    var g = atlas.getContext('2d');
+    result.forEach(function (p) {
+      var bounds = new Path2D();
+      for (var y = p.top; y < p.top + p.th; y++) {
+        var sample = y + .5, lo = p.left + p.tw, hi = p.left;
+        for (var e = 0; e < 4; e++) {
+          var a = p.corners[e], b = p.corners[(e + 1) % 4];
+          if ((a.y > sample) === (b.y > sample)) continue;
+          var cross = Math.ceil(a.x + (b.x - a.x) * (sample - a.y) / (b.y - a.y) - .5);
+          lo = Math.min(lo, cross); hi = Math.max(hi, cross);
+        }
+        if (hi > lo) bounds.rect(lo - p.left, y - p.top, hi - lo, 1);
+      }
+      // Pack both lighting states into one texture, with transparent gutters.
+      p.litY = p.ay + atlasHeight;
+      [p.ay, p.litY].forEach(function (ay) {
+        g.save(); g.translate(p.ax, ay); g.clip(bounds);
+        g.drawImage(source, p.left, p.top, p.tw, p.th, 0, 0, p.tw, p.th);
+        if (ay === p.litY) {
+          var shade = g.createLinearGradient(0, 0, p.tw, p.th);
+          shade.addColorStop(0, 'rgba(82,77,73,.10)');
+          shade.addColorStop(1, 'rgba(82,77,73,' + p.shade + ')');
+          g.globalCompositeOperation = 'source-atop';
+          g.fillStyle = shade; g.fillRect(0, 0, p.tw, p.th);
+        }
+        g.restore();
       });
-    }
-    // shuffle so letter targets are spread across the star field
-    for (var i = P.length - 1; i > 0; i--) { var j = (Math.random() * (i + 1)) | 0; var t = P[i]; P[i] = P[j]; P[j] = t; }
-    // only the original page's number of stars stays behind (Anthony 2026-10-15: "it shouldn't add more stars")
-    var keep = Math.round(W * H / (phone ? 4200 : 6800));
-    for (var q0 = 0; q0 < P.length; q0++) {
-      var pk = P[q0];
-      if (q0 < keep) { var z = Math.random(), big = Math.random() < .07; pk.sr = (big ? .95 : .38 + z * .5) * (phone ? 1.08 : 1); pk.sa = big ? .8 : (phone ? .22 : .12) + z * (phone ? .5 : .42); pk.col = '#C9CCD3'; }
-      else pk.sa = 0;
-    }
-    // extra points that only live for the KEVIN moment (Anthony 2026-10-15: more granular, one solid piece).
-    // They are invisible as stars (sa 0), so the star field after the letters stays as calm as before.
-    var nx = phone ? 950 : 1900;
-    for (var e = 0; e < nx; e++) P.push({ sx: Math.random(), sy: Math.random(), sr: rnd(.35, .7), sa: 0, ph: rnd(0, 6.28), sp: rnd(.25, .9), dep: rnd(.2, 1),
-      ox: 0, oy: 0, row: 0, col: Math.random() < .5 ? '#2A2E37' : '#4A4F5B', vx: rnd(-1, 1), vy: rnd(-1.4, .2), tx: 0, ty: 0, hasT: false, d: 0, arc: 0, cell: 4, ex: true });
-    // mix the extras into the chat grid so the shatter is even
-    for (var i2 = P.length - 1; i2 > 0; i2--) { var j2 = (Math.random() * (i2 + 1)) | 0; var t2 = P[i2]; P[i2] = P[j2]; P[j2] = t2; }
-    starPoints = P.filter(function (point) { return point.sa > 0; });
-    if (st.chat) setChat(st.chat);
-    if (st.kv) setLetters(st.kv);
+    });
+    return result;
   }
 
-  // origins: a grid across the gray chat window
-  function setChat(r) {
-    st.chat = r;
-    var n = P.length, cols = Math.max(8, Math.round(Math.sqrt(n * r.w / r.h))), rows = Math.ceil(n / cols);
-    var cw = r.w / cols, ch = r.h / rows;
-    for (var i = 0; i < n; i++) {
-      var c = i % cols, ro = (i / cols) | 0, p = P[i];
-      p.ox = r.x + (c + .5) * cw; p.oy = r.y + (ro + .5) * ch; p.row = (ro + .5) / rows; p.cell = Math.max(2, Math.min(cw, ch) * .9);
-      // where it hangs after the blast: the window's grid blown up to fill the whole screen, centred on the screen
-      // (2026-10-16: on phones the cloud drifted up and left dead space at the bottom)
-      p.hx0 = W / 2 + (p.ox - (r.x + r.w / 2)) * (W * 1.02 / r.w) + rnd(-.07, .07) * W;
-      p.hy0 = H / 2 + (p.oy - (r.y + r.h / 2)) * (H * .96 / r.h) + rnd(-.05, .05) * H;
+  function setChat(root, rect, width, height) {
+    W = width; H = height; panel = root.parentNode; box = rect;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    nativeHidden = false; panel.style.display = ''; pieces = []; last = []; painted = false;
+    // Only the surface breaks. Let the original CSS contact shadow die away
+    // as it lifts, without keeping any copy of the panel beneath the pieces.
+    if (!shadow) {
+      shadow = document.createElement('div');
+      shadow.setAttribute('aria-hidden', 'true');
+      panel.before(shadow);
     }
+    var style = getComputedStyle(root);
+    Object.assign(shadow.style, { position: 'absolute', pointerEvents: 'none', opacity: '0', left: box.x + 'px',
+      top: box.y + 'px', width: box.w + 'px', height: box.h + 'px', borderRadius: style.borderRadius, boxShadow: style.boxShadow });
+    buildStars();
+    var ticket = ++generation, image = panelImage(root);
+    image.onload = function () {
+      if (ticket !== generation) return;
+      pieces = cutPanel(image);
+      assignTargets();
+      last = []; render();
+    };
+    image.onerror = function () {
+      if (ticket === generation) { last = []; render(); }
+    };
   }
 
-  // targets: pixels inside the KEVIN letters, drawn with the same font, size and box as the on-screen word
   function setLetters(kv) {
-    st.kv = kv;
     var R = Math.min(3, window.devicePixelRatio || 1);
-    var off = document.createElement('canvas'), w = Math.ceil(kv.len + 40), h = Math.ceil(kv.fs * 1.2);
-    off.width = Math.ceil(w * R); off.height = Math.ceil(h * R);
+    var off = canvas(Math.ceil(Math.ceil(kv.len + 40) * R), Math.ceil(Math.ceil(kv.fs * 1.2) * R));
     var g = off.getContext('2d');
-    g.scale(R, R);
-    g.fillStyle = inkColor;
+    g.scale(R, R); g.fillStyle = inkColor;
     g.font = '900 expanded ' + kv.fs + 'px Archivo';
     if (g.font.indexOf('expanded') < 0) g.font = '900 ' + kv.fs + 'px Archivo';
     try { g.fontStretch = 'expanded'; } catch (e) {}
     g.textBaseline = 'alphabetic';
-    var mw = g.measureText('KEVIN').width;
-    g.save(); g.translate(20, kv.fs); g.scale(kv.len / mw, 1); g.fillText('KEVIN', 0, 0); g.restore();
+    g.translate(20, kv.fs); g.scale(kv.len / g.measureText('KEVIN').width, 1);
+    g.fillText('KEVIN', 0, 0);
     word = { img: off, x: Math.round((kv.x - 20) * DPR) / DPR, y: Math.round((kv.y - kv.fs) * DPR) / DPR,
       w: off.width / R, h: off.height / R, resolution: R };
+    assignTargets();
+  }
 
-    // Cut the painted letters into adjoining fragments. Each arriving point carries its piece
-    // of ink, including the antialiased edge, all the way to its exact place in the final mark.
-    var pixels = g.getImageData(0, 0, off.width, off.height).data;
-    var step = Math.ceil(Math.sqrt(off.width * off.height / (P.length * .82)));
-    var pieces = [];
-    for (var top = 0; top < off.height; top += step) {
-      for (var left = 0; left < off.width; left += step) {
-        var pw = Math.min(step, off.width - left), ph = Math.min(step, off.height - top);
-        var painted = false;
-        for (var row = top; row < top + ph && !painted; row++) {
-          for (var col = left; col < left + pw; col++) {
-            if (pixels[(row * off.width + col) * 4 + 3]) { painted = true; break; }
-          }
-        }
-        if (painted) pieces.push({ x: left, y: top, w: pw, h: ph });
+  // Locate occupied blocks once at layout time. Recursively split the ink into
+  // adjoining full-resolution crops, retaining every antialiased glyph pixel.
+  function assignTargets() {
+    if (!word || !pieces.length) return;
+    var img = word.img, R = word.resolution, step = Math.ceil(4 * R);
+    var cols = Math.ceil(img.width / step), rows = Math.ceil(img.height / step);
+    var occupied = new Uint8Array(cols * rows), birthPoints = [];
+    var pixels = img.getContext('2d').getImageData(0, 0, img.width, img.height).data;
+    for (var y = 0; y < img.height; y++) {
+      var row = Math.floor(y / step) * cols;
+      for (var x = 0; x < img.width; x++) {
+        if (!pixels[(y * img.width + x) * 4 + 3]) continue;
+        var block = row + Math.floor(x / step);
+        if (BURST && !occupied[block]) birthPoints.push({ x: word.x + x / R, y: word.y + y / R });
+        occupied[block] = 1;
       }
     }
-    // P was shuffled when the field was built. Distribute pieces across the chat cloud,
-    // so the whole window feeds the word while the other points become background stars.
-    var reach = Math.min(W, H) * .42;
-    for (var q = 0; q < P.length; q++) { P[q].hasT = false; P[q].piece = null; }
-    for (var i = 0; i < pieces.length; i++) {
-      var j = (Math.random() * (i + 1)) | 0, swap = pieces[i];
-      pieces[i] = pieces[j]; pieces[j] = swap;
+    var targets = [];
+    function divide(l, t, r, b, n) {
+      var x0 = r, x1 = l, y0 = b, y1 = t;
+      for (var y = t; y < b; y++) for (var x = l; x < r; x++) if (occupied[y * cols + x]) {
+        x0 = Math.min(x0, x); x1 = Math.max(x1, x + 1);
+        y0 = Math.min(y0, y); y1 = Math.max(y1, y + 1);
+      }
+      if (n > 1 && Math.max(x1 - x0, y1 - y0) > 1) {
+        var half = Math.floor(n / 2);
+        if (x1 - x0 >= y1 - y0) {
+          var mx = Math.floor((x0 + x1) / 2);
+          divide(x0, y0, mx, y1, half); divide(mx, y0, x1, y1, n - half);
+        } else {
+          var my = Math.floor((y0 + y1) / 2);
+          divide(x0, y0, x1, my, half); divide(x0, my, x1, y1, n - half);
+        }
+      } else {
+        var left = x0 * step, top = y0 * step;
+        var w = Math.min(img.width, x1 * step) - left, h = Math.min(img.height, y1 * step) - top;
+        targets.push({ left: left, top: top, w: w, h: h, x: word.x + (left + w / 2) / R, y: word.y + (top + h / 2) / R });
+      }
     }
-    // In the alternate burst ending the persistent stars have to leave from inside the word.
-    var burstPoints = BURST ? P.filter(function (p) { return p.sa > 0; }).concat(P.filter(function (p) { return p.sa === 0; })) : null;
-    for (var k = 0; k < pieces.length; k++) {
-      var p = BURST ? burstPoints[k] : P[Math.floor(k * P.length / pieces.length)];
-      var piece = pieces[k];
-      p.hasT = true; p.piece = piece;
-      p.tx = word.x + (piece.x + piece.w / 2) / R;
-      p.ty = word.y + (piece.y + piece.h / 2) / R;
-      var fx = clamp((p.tx - kv.x) / kv.len);
-      p.d = .02 + fx * .42 + rnd(0, .05);
-      p.arc = -reach * rnd(.08, .16);
-      var bx = p.tx - (kv.x + kv.len / 2), by = p.ty - (kv.y - kv.fs * .36);
-      p.bd = Math.min(1, Math.sqrt(bx * bx + by * by) / (kv.len * .55));
+    divide(0, 0, cols, rows, pieces.length);
+    // Nearby destinations keep the flight legible without crossing the whole word.
+    pieces.slice().sort(function (a, b) { return a.cloudX - b.cloudX; }).forEach(function (p) {
+      var closest = 0, best = Infinity;
+      targets.forEach(function (v, i) {
+        var d = Math.hypot(p.cloudX - v.x, (p.cloudY - v.y) * .55);
+        if (d < best) { closest = i; best = d; }
+      });
+      p.target = targets.splice(closest, 1)[0];
+      if (p.target) p.delay = .025 + .37 * (p.target.x - word.x) / word.w + .035 * p.drift;
+    });
+    if (birthPoints.length) {
+      var rand = random(5903);
+      stars.forEach(function (s) {
+        var birth = birthPoints[Math.floor(rand() * birthPoints.length)];
+        s.birthX = birth.x; s.birthY = birth.y;
+      });
     }
-    for (var q2 = 0; q2 < P.length; q2++) if (!P[q2].hasT) P[q2].d = rnd(0, .32);
   }
 
-  function wake() {
-    if (framePending || document.hidden || (!hasPaint && st.shatter <= 0 && st.stars <= 0)) return;
-    framePending = true;
-    requestAnimationFrame(frame);
-  }
-
-  function frame(now) {
-    framePending = false;
-    if (document.hidden) return;
-    var s = st.shatter, g = st.gather, re = st.release, sk = st.stars;
-    if (s <= 0 && sk <= 0) {
-      if (hasPaint) ctx.clearRect(0, 0, W, H);
-      hasPaint = false;
-      return;
+  function buildStars() {
+    var rand = random(6143), mobile = W < 760;
+    var n = Math.round(W * H / (mobile ? 4200 : 6800));
+    stars = [];
+    for (var i = 0; i < n; i++) {
+      var big = rand() < .07, z = rand();
+      stars.push({ x: rand() * W, y: rand() * H, radius: big ? .95 : .38 + z * .5,
+        alpha: big ? .8 : (mobile ? .22 : .12) + z * (mobile ? .5 : .42),
+        depth: .2 + .8 * rand(), phase: tau * rand(), speed: .25 + .65 * rand() });
     }
-    hasPaint = true;
-    var t = (now - t0) / 1000;
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    ctx.clearRect(0, 0, W, H);
+  }
+  function drawStars(now) {
+    var t = now / 1000, opacity = st.stars * smooth(st.gather);
+    var launch = BURST ? smooth(st.release) : 1;
+    if (!launch) return;
     ctx.fillStyle = inkColor;
-    var par = scrollY * .025;
-    var active = s > 0 && re < 1;
-    // Before assembly every visible shard has the same tint and opacity. Paint the
-    // cloud as one path; keep individual alpha and glyph textures during assembly.
-    var scatter = active && g === 0 && re === 0;
-    if (scatter) ctx.beginPath();
-    var points = active && !(g >= 1 && re > 0 && !BURST) ? P : starPoints;
-    for (var i = 0, n = points.length; i < n; i++) {
-      var p = points[i];
-      var assembled = p.hasT && g >= 1 && (!BURST || re === 0);
-      if (assembled && (p.sa <= 0 || re === 0)) continue;
-      // star position with a slow drift and a little scroll parallax
-      var sx = p.sx * W + Math.sin(t * .05 * p.sp + p.ph) * 6 * p.dep;
-      var sy = ((p.sy * H - par * p.dep) % H + H) % H;
-      var tw = .72 + .28 * Math.sin(t * p.sp * 1.3 + p.ph);
-      var starA = p.sa * tw * sk, x = sx, y = sy, a = starA, r = p.sr, sq = 0;
-      var ink = 0;
-      if (assembled) a = starA * re;
-      else if (active) {
-        var ls = clamp((s - (1 - p.row) * .55) / .45), el = eo(ls);
-        var hx = p.ox + (p.hx0 - p.ox) * el + Math.sin(t * .6 + p.ph) * 8 * el;
-        var hy = p.oy + (p.hy0 - p.oy) * el + Math.cos(t * .5 + p.ph) * 5 * el;
-        var sa = ls > 0 ? .9 : 0;
-        x = hx; y = hy; a = sa; sq = 1 - clamp(ls * 1.6); r = p.cell * .5 * (1 - el) + 1.1 * el;
-        if (g > 0) {
-          var lg = p.hasT ? eio(clamp((g - p.d) / .51)) : eio(clamp((g - p.d) / .68));
-          if (p.hasT) {
-            x = hx + (p.tx - hx) * lg;
-            y = hy + (p.ty - hy) * lg + Math.sin(lg * Math.PI) * p.arc;
-            r += ((phone ? .78 : 1.1) - r) * lg;
-            a = sa + (1 - sa) * lg;
-            ink = clamp((lg - .68) / .32);
-          }
-          else { x = hx + (sx - hx) * lg; y = hy + (sy - hy) * lg; a = sa + (starA - sa) * lg; r = r + (p.sr - r) * lg; }
-          sq = sq * (1 - lg);
-        }
-        if (re > 0 && p.hasT) {
-          var lr = BURST ? eo(clamp((re - p.bd * .28) / .72)) : eio(clamp((re - p.d * .6) / .8));
-          ink *= 1 - lr;
-          x = x + (sx - x) * lr; y = y + (sy - y) * lr; a = a + (starA - a) * lr; r = r + (p.sr - r) * lr;
-        }
-        if (re > 0 && !p.hasT) { a = starA; }
-        if (p.ex && !p.hasT && g > 0) a = a * (1 - eio(clamp(g * 1.6)));
+    stars.forEach(function (s) {
+      var x = s.x + Math.sin(t * .05 * s.speed + s.phase) * 6 * s.depth;
+      var y = ((s.y - scrollY * .025 * s.depth) % H + H) % H;
+      if (launch < 1 && s.birthX !== undefined) {
+        x = mix(s.birthX, x, launch); y = mix(s.birthY, y, launch);
       }
-      if (active && st.hush > 0) a *= 1 - st.hush * .72;
-      if (a <= .01) continue;
-      if (scatter) {
-        if (sq > .5) ctx.rect(x - r, y - r, r * 2, r * 2);
-        else {
-          var radius = r * 15 / 16;  // Same round footprint as the 32px sprite.
-          ctx.moveTo(x + radius, y);
-          ctx.arc(x, y, radius, 0, Math.PI * 2);
-        }
-        continue;
-      }
-      if (ink > 0) {
-        var tile = p.piece, scale = (.23 + .77 * ink) / word.resolution;
-        var width = tile.w * scale, height = tile.h * scale;
-        ctx.globalAlpha = a * ink;
-        ctx.drawImage(word.img, tile.x, tile.y, tile.w, tile.h, x - width / 2, y - height / 2, width, height);
-      }
-      if (ink >= 1) continue;
-      ctx.globalAlpha = a * (1 - ink);
-      if (sq > .5) { ctx.fillRect(x - r, y - r, r * 2, r * 2); }
-      else ctx.drawImage(sprite, x - r, y - r, r * 2, r * 2);
+      ctx.globalAlpha = launch * opacity * s.alpha * (.72 + .28 * Math.sin(t * s.speed * 1.3 + s.phase));
+      ctx.beginPath(); ctx.arc(x, y, s.radius, 0, tau); ctx.fill();
+    });
+  }
+
+  function drawPiece(p) {
+    var depart = smooth((st.shatter - p.lift) / (1 - p.lift));
+    var land = smooth((st.gather - p.delay) / .57);
+    var crop = p.target, burst = BURST ? smooth(st.release) : 0;
+    if (!crop) return;
+    var x = mix(p.x, p.cloudX, depart), y = mix(p.y, p.cloudY, depart);
+    var turn = Math.sin(Math.PI * depart);
+    x += p.curlX * turn; y += p.curlY * turn;
+    x = mix(x, crop.x, land); y = mix(y, crop.y, land) + Math.sin(Math.PI * land) * p.bow;
+    var angle = p.spin * depart * (1 - land), scale = 1 - .86 * depart;
+    var squash = 1 - .60 * p.lean * depart;
+    var dye = smooth((land - .08) / .72);
+    var opacity = (1 - .72 * st.hush * depart) * (1 - burst);
+    if (burst) {
+      x = mix(x, p.cloudX, burst); y = mix(y, p.cloudY, burst);
+      angle += p.spin * burst;
     }
-    if (scatter) {
-      ctx.globalAlpha = .9 * (1 - st.hush * .72);
-      ctx.fill();
+    ctx.save(); ctx.translate(x, y); ctx.rotate(angle);
+    if (dye < 1) {
+      var sx = scale * squash * (1 - land * .55), sy = scale * (1 - land * .55);
+      var shade = smooth(depart / .33), alpha = opacity * (1 - dye);
+      var dx = p.dx * sx, dy = p.dy * sy, w = p.w * sx, h = p.h * sy;
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(atlas, p.ax, shade === 1 ? p.litY : p.ay, p.tw, p.th, dx, dy, w, h);
+      if (shade > 0 && shade < 1) {
+        ctx.globalAlpha = alpha * shade; ctx.drawImage(atlas, p.ax, p.litY, p.tw, p.th, dx, dy, w, h);
+      }
     }
-    if (word && g >= 1 && st.word > 0 && (!BURST || re === 0)) { ctx.globalAlpha = st.word; ctx.drawImage(word.img, word.x, word.y, word.w, word.h); }
+    if (dye > 0) {
+      var magnification = mix(.13, 1, land) * (1 - burst * .9) / word.resolution;
+      var dw = crop.w * magnification, dh = crop.h * magnification;
+      ctx.globalAlpha = opacity * dye;
+      ctx.drawImage(word.img, crop.left, crop.top, crop.w, crop.h, -dw / 2, -dh / 2, dw, dh);
+    }
+    ctx.restore();
+  }
+
+  function paint(now) {
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H); ctx.globalAlpha = 1;
+    if (st.stars > 0) drawStars(now);
+    if (st.shatter > 0 && st.gather < 1 && pieces.length) pieces.forEach(drawPiece);
+    if (BURST && st.gather >= 1 && st.release > 0 && st.release < 1) pieces.forEach(drawPiece);
+    if (word && (st.gather >= 1 || !pieces.length) && st.word > 0 && (!BURST || st.release === 0)) {
+      ctx.globalAlpha = st.word * smooth(st.gather); ctx.drawImage(word.img, word.x, word.y, word.w, word.h);
+    }
     ctx.globalAlpha = 1;
-    wake();
+  }
+  function tick(now) {
+    starFrame = 0;
+    if (document.hidden || st.stars <= 0) return;
+    paint(now);
+    starFrame = requestAnimationFrame(tick);
+  }
+  function render() {
+    if (!panel) return;
+    var changed = [st.shatter, st.gather, st.release, st.word, st.hush, st.stars];
+    if (changed.every(function (v, i) { return v === last[i]; })) return;
+    last = changed;
+    var owns = st.shatter > 0 && (pieces.length > 0 || st.shatter >= 1);
+    if (nativeHidden !== owns) { panel.style.display = owns ? 'none' : ''; nativeHidden = owns; }
+    var contact = owns && st.shatter < .30 ? String(1 - smooth(st.shatter / .30)) : '0';
+    if (shadow.style.opacity !== contact) shadow.style.opacity = contact;
+    // Direct seeks and browsers that cannot decode the snapshot still get both endpoints.
+    var fallback = !pieces.length && st.shatter > 0 ? 'opacity(' + (1 - st.shatter) + ')' : '';
+    if (panel.style.filter !== fallback) panel.style.filter = fallback;
+    var visible = st.shatter > 0 || st.stars > 0;
+    if ((visible || painted) && (!starFrame || st.stars === 0)) paint(performance.now());
+    painted = visible;
+    if (st.stars > 0 && !starFrame && !document.hidden) starFrame = requestAnimationFrame(tick);
+    if (st.stars === 0 && starFrame) { cancelAnimationFrame(starFrame); starFrame = 0; }
   }
 
-  // the same letters as a mask picture (the window HOME shows through, and the camera flies through its I)
-  function letterMask() {
-    if (!word) return null;
-    var R = Math.min(3, window.devicePixelRatio || 1), c = document.createElement('canvas');
-    c.width = Math.round(W * R); c.height = Math.round(H * R);
-    c.getContext('2d').drawImage(word.img, word.x * R, word.y * R, word.w * R, word.h * R);
-    return c.toDataURL('image/png');
-  }
-
+  document.addEventListener('visibilitychange', function () { last = []; render(); });
   window.addEventListener('scroll', function () { scrollY = window.scrollY || 0; }, { passive: true });
-  // width change: rebuild everything; height only (phone toolbars): re-centre the cloud on the new screen
-  window.addEventListener('resize', function () { var wOld = W; if (size()) { if (Math.abs(W - wOld) > 1) build(); else if (st.chat) setChat(st.chat); } });
-  makeSprite(); size(); build();
-  document.addEventListener('visibilitychange', wake);
-  window.KVSky = { st: st, setChat: setChat, setLetters: setLetters, rebuild: build, mask: letterMask, wordPic: function () { return word; }, size: function () { return { w: W, h: H }; } };
+  window.KVSky = { st: st, setChat: setChat, setLetters: setLetters, render: render, wordPic: function () { return word; } };
 })();
