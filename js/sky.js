@@ -746,7 +746,12 @@
     if (gl) { var fresh = cv.cloneNode(false); cv.parentNode.replaceChild(fresh, cv); cv = fresh; gl = null; }
     ctx = cv.getContext('2d');
   }
-  DPR = gl ? Math.min(3, window.devicePixelRatio || 1) : Math.min(2, window.devicePixelRatio || 1);
+  // A phone at device ratio 3 made a 1170 by 2532 surface, nearly 3 million pixels, and every frame of the opening
+  // redraws all of it with overlapping see-through particles. Fill rate, not the particle count, is what costs:
+  // capped at 2 the surface is 1.3 million pixels, 55% less work a frame, and at a phone's pixel density the
+  // difference cannot be seen. Desktop is untouched and keeps 3. (2026-12-11, the iPhone lag)
+  var dprCap = window.innerWidth < 760 ? 2 : 3;
+  DPR = gl ? Math.min(dprCap, window.devicePixelRatio || 1) : Math.min(2, window.devicePixelRatio || 1);
   makeSprite(); size(); build();
   document.addEventListener('visibilitychange', wake);
   window.KVSky = { st: st, setChat: setChat, setLetters: setLetters, rebuild: build, mask: letterMask, render: render,
