@@ -259,7 +259,7 @@
 
   function drawGL(now) {
     var s = st.shatter, g = st.gather, re = st.release, sk = st.stars;
-    lastDraw = now; lastPar = scrollY * .025;   // what this frame is drawing, so a repeat of it can be skipped
+    lastDraw = now; lastPar = scrollY * .025; lastSig = sig();  // what this frame drew, so a repeat can be skipped
     gl.viewport(0, 0, cv.width, cv.height);
     if (s <= 0 && sk <= 0) {
       // WebKit can keep showing the last picture when the clear lands inside a scroll update, so the empty
@@ -614,11 +614,15 @@
   // identical. So on a phone, once the breakup is over, a draw is skipped unless the picture would really change:
   // half a pixel of drift, or a twenty-fourth of a second of twinkle. Nothing on screen looks different. The
   // opening itself is never throttled, and desktop is untouched. (2026-12-11, the iPhone lag)
-  var lastPar = -1e9;
+  // (2026-12-11, second pass: the first version tested st.shatter > 0, but shatter is scrubbed to 1 and stays
+  // there, so the skip could never once fire. It now compares every value drawGL actually reads.)
+  var lastPar = -1e9, lastSig = '';
+  function sig() { return st.shatter + '|' + st.gather + '|' + st.release + '|' + st.stars + '|' + st.word + '|' + st.hush; }
   function sameAgain(now) {
-    if (!phone || st.shatter > 0 || clearAgain > 0 || st.stars <= 0) return false;
-    if (Math.abs(scrollY * .025 - lastPar) >= .5) return false;
-    return now - lastDraw < 41;
+    if (!phone || clearAgain > 0) return false;
+    if (sig() !== lastSig) return false;                         // the story moved: draw it
+    if (Math.abs(scrollY * .025 - lastPar) >= .5) return false;  // the drift would show: draw it
+    return now - lastDraw < 41;                                  // nothing left to change but the twinkle
   }
 
   function wake() {

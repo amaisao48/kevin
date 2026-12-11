@@ -53,6 +53,15 @@
   gsap.registerPlugin(ScrollTrigger);
   if (window.ScrambleTextPlugin) gsap.registerPlugin(ScrambleTextPlugin);
   ScrollTrigger.config({ ignoreMobileResize: true });
+  // THE PHONE LAG, FOUND 2026-12-11. With scrub:true ScrollTrigger sets the timeline straight from the scroll
+  // position, inside the scroll event. iOS scrolls in a separate process and reports positions late and in clumps,
+  // so every slow frame lands as a visible jump. A number instead makes GSAP ease the playhead toward the target
+  // on its own ticker, which hides that coarse sampling. The build of 2026-10-16 gave phones 0.4 on all four
+  // pinned sections (it used `scrub: lenis ? true : 0.4`, and Lenis was only ever made for pointer:fine) and it
+  // was smooth. The rebuild of 2026-12-10 dropped Lenis and left phones on raw scrub while desktop kept its
+  // smoothing at 0.16. Desktop is not changed here: desktop was never the problem.
+  var FINE = matchMedia('(pointer:fine)').matches;
+  var SCRUB = FINE ? true : 0.4;
   // the page's scroll position, read first thing in each scroll event while the layout is still clean (2026-12-10:
   // reading it inside the timeline's update forced a full layout on every frame of the opening)
   var scrollNow = window.scrollY;
@@ -596,7 +605,7 @@
     tl.fromTo('.c6', { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.3 }, 20.85);
     var stEl = $('#libStatus');
     var stAt = { v: 0 };   // the status line follows the playhead both ways
-    tl.fromTo(stAt, { v: 0 }, { v: 1, duration: 0.001, immediateRender: false, onUpdate: function () { stEl.textContent = stAt.v >= 1 ? 'âœ“ draft ready Â· waiting for Mike' : 'step 3 Â· writing the quote'; } }, 20.9);
+    tl.fromTo(stAt, { v: 0 }, { v: 1, duration: 0.001, immediateRender: false, onUpdate: function () { stEl.textContent = stAt.v >= 1 ? '✓ draft ready · waiting for Mike' : 'step 3 · writing the quote'; } }, 20.9);
     // 4. the stack: the chat tilts back and the layers come out from behind it
     var T = 21.4;
     order.forEach(function (el, i) {
@@ -661,7 +670,7 @@
     var prodEl = document.getElementById('product');
     stageTL = tl;
     tl.scrollTrigger = ScrollTrigger.create({
-      trigger: '#stage', start: 'top top', end: '+=' + Math.round(total * UNIT), pin: '.stage-in', scrub: matchMedia('(pointer:fine)').matches ? 0.16 : true,
+      trigger: '#stage', start: 'top top', end: '+=' + Math.round(total * UNIT), pin: '.stage-in', scrub: FINE ? 0.16 : 0.4,
       animation: tl, anticipatePin: 1,
       onLeave: function () { navPriceOn(true); nav.classList.remove('hide'); nav.inert = false; navTick(); if (brain) brain.stop(); if (mini) mini.stop(); },
       onEnterBack: function () { if (brain) brain.start(); navTick(); }
@@ -822,7 +831,7 @@
     });
     tl.to({}, { duration: 0.01 }, t);
     var st = ScrollTrigger.create({
-      id: 'screens', trigger: '.scr-pin', start: 'top top', end: '+=' + Math.round(t * window.innerHeight * 0.26), pin: '.scr-pin', scrub: true, animation: tl,
+      id: 'screens', trigger: '.scr-pin', start: 'top top', end: '+=' + Math.round(t * window.innerHeight * 0.26), pin: '.scr-pin', scrub: SCRUB, animation: tl,
       onToggle: function (self) { if (!liftMini) return; if (self.isActive) liftMini.start(); else liftMini.stop(); }
     });
     tl.eventCallback('onUpdate', function () {
@@ -858,7 +867,7 @@
     });
     tl.to({}, { duration: 0.25 }, t);
     var st = ScrollTrigger.create({
-      id: 'payoff', trigger: pin, start: 'top top', end: '+=' + Math.round(tl.duration() * window.innerHeight * 0.42), pin: pin, scrub: true, animation: tl
+      id: 'payoff', trigger: pin, start: 'top top', end: '+=' + Math.round(tl.duration() * window.innerHeight * 0.42), pin: pin, scrub: SCRUB, animation: tl
     });
     tl.eventCallback('onUpdate', function () { var i = Math.min(leads.length - 1, Math.floor((tl.time() + 0.01) / SEG)); num.textContent = '0' + (i + 1); });
     others.push(st);
@@ -933,7 +942,7 @@
     });
     tl.to({}, { duration: 0.3 }, t);
     var st = ScrollTrigger.create({
-      id: 'departments', trigger: '.dp-pin', start: 'top top', end: '+=' + Math.round(dps.length * window.innerHeight * 0.56), pin: '.dp-pin', scrub: true, animation: tl
+      id: 'departments', trigger: '.dp-pin', start: 'top top', end: '+=' + Math.round(dps.length * window.innerHeight * 0.56), pin: '.dp-pin', scrub: SCRUB, animation: tl
     });
     function mark() { var i = Math.min(dps.length - 1, Math.floor((tl.time() + 0.2) / 1.1)); idx.forEach(function (li, j) { li.classList.toggle('on', j === i); }); }
     tl.eventCallback('onUpdate', mark); mark();
@@ -1044,7 +1053,7 @@
   function showNode(n, i) {
     var f = $('#bvFile'), t = $('#bvText');
     if (!f) return;
-    f.textContent = (n.k === 'robot' ? 'robot Â· ' : n.k === 'gate' ? 'hook Â· ' : '') + (n.k === 'lane' ? n.id : n.k === 'file' ? n.id : n.l);
+    f.textContent = (n.k === 'robot' ? 'robot · ' : n.k === 'gate' ? 'hook · ' : '') + (n.k === 'lane' ? n.id : n.k === 'file' ? n.id : n.l);
     t.textContent = n.c;
     var li = $$('#bvSignals li'); li.forEach(function (x, j) { x.classList.toggle('on', j === i % li.length); });
   }
