@@ -53,6 +53,10 @@
   gsap.registerPlugin(ScrollTrigger);
   if (window.ScrambleTextPlugin) gsap.registerPlugin(ScrambleTextPlugin);
   ScrollTrigger.config({ ignoreMobileResize: true });
+  // the page's scroll position, read first thing in each scroll event while the layout is still clean (2026-12-10:
+  // reading it inside the timeline's update forced a full layout on every frame of the opening)
+  var scrollNow = window.scrollY;
+  window.addEventListener('scroll', function () { scrollNow = window.scrollY; }, { passive: true, capture: true });
   // Native scrolling keeps a wheel, touch gesture and keyboard at the same story position.
   var picker = $('#scenePicker');
   var sceneTimes = {};
@@ -239,8 +243,8 @@
 
     /* ---- the gray chat and its points ---- */
     var gchat = $('#gchat'), glog = $('#glog'), ctxEl = $('#ctx'), greset = $('#greset'), win1 = $('.gwin.one'), gflag = $('.gflag');
-    gchat.style.display = '';
-    gsap.set([gchat, glog, win1, greset, gflag], { clearProps: 'clipPath,transform,opacity,visibility' });
+    gsap.set([gchat, glog, win1, greset, gflag], { clearProps: 'clipPath,transform,opacity,visibility,pointerEvents,willChange' });
+    gchat.removeAttribute('aria-hidden');
     // the original page's chat: a real window size, centred (a touch low, so its caption sits above it)
     var gH = Math.round(Math.min(560, H * (phone ? 0.56 : 0.6))), gTop = Math.round((H - gH) / 2 + (phone ? 34 : 40));
     gsap.set(gchat, { left: '50%', x: 0, xPercent: -50, yPercent: 0, top: gTop, height: gH });
@@ -248,9 +252,10 @@
     var travel = Math.max(0, glog.offsetHeight + 54 + 70 - gH);
     var sr = sin.getBoundingClientRect(), gr = gchat.getBoundingClientRect();
     if (sky) {
-      sky.setChat(greset, { x: gr.left - sr.left, y: gr.top - sr.top, w: gr.width, h: gr.height }, W, H);
+      // the reset window is painted once, as it will look when it breaks (its own pieces carry it from then on)
+      sky.setChat({ x: gr.left - sr.left, y: gr.top - sr.top, w: gr.width, h: gr.height }, greset);
       sky.setLetters({ x: x0, y: base, fs: fs, len: len });
-      gsap.set(sky.st, { panelReady: 0, shatter: 0, gather: 0, release: 0, stars: 0, word: 1, hush: 0 });
+      gsap.set(sky.st, { shatter: 0, gather: 0, release: 0, stars: 0, word: 1, hush: 0 });
     }
 
     /* ---- HOME ---- */
@@ -323,7 +328,14 @@
     gsap.set($$('.beat'), { autoAlpha: 0, filter: 'blur(0px)', y: 0 });
     gsap.set('.b-boomer,.b-demo,.b-pc', { yPercent: -50 });   // these three sit in the middle of the screen
     gsap.set(B('b-q'), { autoAlpha: 1 });
-    gsap.set(gchat, { autoAlpha: 0 });
+    // the wipe's box leaves room for the window's shadow (a clip at the window's own edge cut the shadow square)
+    var gClip0 = 'inset(-90px -2000px -150px -2000px)', gClip1 = 'inset(-90px -2000px ' + (gH + 90) + 'px -2000px)';
+    // 2026-12-10: where the sky can draw the window's own pieces, it takes the whole window over on the first frame
+    // of the breakup (no wipe line); other browsers keep the wipe
+    var ownsChat = !!(sky && sky.ownsChat && sky.ownsChat());
+    // its own layer, so fading it and handing it to the sky never repaints its big soft shadow (2026-12-10: a 131 ms
+    // repaint on the first breakup frame without it)
+    gsap.set(gchat, ownsChat ? { autoAlpha: 0, willChange: 'opacity' } : { autoAlpha: 0, clipPath: gClip0 });
     gsap.set(glog, { y: 0 });
     gsap.set(greset, { autoAlpha: 0, xPercent: 130 });
     gsap.set(gflag, { autoAlpha: 0, xPercent: -50, rotation: -3, scale: 1 });
@@ -467,17 +479,28 @@
     tl.fromTo(win1, { x: 0, skewX: 0 }, { keyframes: { x: [0, -6, 5, -3, 0], skewX: [0, 2, -2, 1, 0] }, duration: 0.4 }, 5.2);
     beatOut('b-halluc', 5.85); beatIn('b-forget', 6.22);
     // the old chat is swiped away as the fresh one slides in: both stay solid objects (no see-through grey window on paper)
-    var swipeLeft = -(W + gr.width) / 2 - 140;  // Clear the old window and its shadow on wide displays.
-    tl.fromTo(win1, { x: 0, rotation: 0, scale: 1 }, { x: swipeLeft, rotation: -5, scale: 0.96, duration: 0.7, ease: 'power3.inOut', immediateRender: false }, 6.1);
+    // (2026-12-10: far enough to leave a wide screen too; it used to stop half on screen beside the new window)
+    var swipeLeft = -(W + gr.width) / 2 - 140;
+    tl.fromTo(win1, { x: 0, xPercent: 0, rotation: 0, scale: 1 }, { x: swipeLeft, xPercent: 0, rotation: -5, scale: 0.96, duration: 0.7, ease: 'power3.inOut' }, 6.1);
     tl.fromTo(gflag, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.2, immediateRender: false }, 6.05);
     tl.fromTo(greset, { xPercent: 130, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, duration: 0.7, ease: 'expo.out' }, 6.15);
-    if (sky) flip(sky.st, { panelReady: 0 }, { panelReady: 1 }, 6.86);
     beatOut('b-forget', 6.9); beatIn('b-demo', 8.05, 0.75);
     // the points from the shattered chat hang back behind the words so they never sit on top of them
     if (sky) { tl.fromTo(sky.st, { hush: 0 }, { hush: 1, duration: 0.5 }, 7.6); tl.fromTo(sky.st, { hush: 1 }, { hush: 0, duration: 0.4, immediateRender: false }, 9.85); }
-    // The renderer takes ownership of the entire panel on the first displaced frame.
+    // the chat window shatters into points, bottom rows first
     if (sky) tl.fromTo(sky.st, { shatter: 0 }, { shatter: 1, duration: 1.6 }, 7.2);
-    else tl.to(gchat, { autoAlpha: 0, duration: 0.88 }, 7.2);
+    // The sky draws the window from here on. The real window stays painted at 0.2% opacity (invisible, untappable)
+    // instead of being hidden: hiding it threw its painted picture away, and repainting its big soft shadow when the
+    // scroll came back cost a 300+ ms stall on phones (2026-12-10 measurement).
+    // Once the window is gone (the same moment the original hid it) it is hidden for real, so browsers that repaint
+    // the whole page every frame stop paying for its shadow (2026-12-10: 350 ms frames in WebKit without it).
+    if (ownsChat) {
+      flip(gchat, { opacity: 1, pointerEvents: 'auto', attr: { 'aria-hidden': 'false' } }, { opacity: 0.002, pointerEvents: 'none', attr: { 'aria-hidden': 'true' } }, 7.2);
+      flip(gchat, { visibility: 'visible' }, { visibility: 'hidden' }, 8.1);
+    } else {
+      tl.fromTo(gchat, { clipPath: gClip0 }, { clipPath: gClip1, duration: 0.88 }, 7.2);
+      flip(gchat, { autoAlpha: 1 }, { autoAlpha: 0 }, 8.1);
+    }
     beatOut('b-demo', 8.95, 0.25); beatIn('b-pc', 9.2, 0.55);
     beatOut('b-pc', 9.85, 0.25);
     // 2. KEVIN: the points fly together into the letters
@@ -647,7 +670,7 @@
       if (!stageST) return;
       // The paper cannot intersect the pin during the early scenes. Only measure near
       // the handoff, and collect both rectangles before changing any styles.
-      var nearPaper = stageST.end - window.scrollY < H * 2;
+      var nearPaper = stageST.end - scrollNow < H * 2;
       var pTop = nearPaper && prodEl ? prodEl.getBoundingClientRect().top : Infinity;
       var sr2 = pTop < H + 2 ? sin.getBoundingClientRect() : null;
       var t = tl.time();
@@ -672,7 +695,7 @@
       if ((sin.style.visibility === 'hidden') !== gone) sin.style.visibility = gone ? 'hidden' : '';
     };
     tl.eventCallback('onUpdate', function () {
-      if (sky) sky.render();
+      if (sky && sky.render) sky.render();
       var t = tl.time();
       navTick();
       // the two real recordings download only once HOME is near, so the first screen stays light
@@ -713,6 +736,7 @@
     if (!stageST) return;
     var y = stageST.start + (u / stageTL.duration()) * (stageST.end - stageST.start);
     window.scrollTo(0, y);
+    scrollNow = window.scrollY;
     ScrollTrigger.update();
     // Scene links seek immediately, even when wheel steps are being interpolated.
     var scrub = stageST.getTween();
@@ -722,6 +746,7 @@
     var o = others.filter(function (x) { return x.vars && x.vars.id === id; })[0];
     var y = o ? o.start + p * (o.end - o.start) : ($('#' + id).getBoundingClientRect().top + window.scrollY);
     window.scrollTo(0, y);
+    scrollNow = window.scrollY;
     ScrollTrigger.update();
   }
 
@@ -974,21 +999,23 @@
   function setupBar() {
     var bar = $('#abar'), prod = $('#product'), pr = $('#pricing'), fin = $('#final'); if (!bar || !prod || !pr || !fin) return;
     bar.hidden = false;
-    var on = null, raf = 0;
+    var on = null, raf = 0, sy = window.scrollY, vh = window.innerHeight, vw = window.innerWidth;
+    // the scroll position is read first thing in the scroll event, while the layout is clean (2026-12-10: read in
+    // the frame after the timeline's style changes it forced a full layout on every frame of the opening)
+    function measure() { sy = window.scrollY; vh = window.innerHeight; vw = window.innerWidth; }
     function check() {
       raf = 0;
-      var vh = window.innerHeight;
-      var nearSections = !stageST || stageST.end - window.scrollY < vh * 2;
+      var nearSections = !stageST || stageST.end - sy < vh * 2;
       var show = false;
-      if (window.innerWidth < 900 && nearSections && prod.getBoundingClientRect().top < vh * 0.75) {
+      if (vw < 900 && nearSections && prod.getBoundingClientRect().top < vh * 0.75) {
         var p = pr.getBoundingClientRect();
         show = !(p.top < vh - 60 && p.bottom > 60) && fin.getBoundingClientRect().top > vh - 40;
       }
       if (show === on) return; on = show;
       bar.classList.toggle('on', show); html.classList.toggle('abar-on', show);
     }
-    window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
-    window.addEventListener('resize', check);
+    window.addEventListener('scroll', function () { measure(); if (!raf) raf = requestAnimationFrame(check); }, { passive: true, capture: true });
+    window.addEventListener('resize', function () { measure(); check(); });
     check();
   }
   function setupTabs() {
