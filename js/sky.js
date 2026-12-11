@@ -259,6 +259,7 @@
 
   function drawGL(now) {
     var s = st.shatter, g = st.gather, re = st.release, sk = st.stars;
+    lastDraw = now; lastPar = scrollY * .025;   // what this frame is drawing, so a repeat of it can be skipped
     gl.viewport(0, 0, cv.width, cv.height);
     if (s <= 0 && sk <= 0) {
       // WebKit can keep showing the last picture when the clear lands inside a scroll update, so the empty
@@ -607,6 +608,19 @@
 
   function needed() { return hasPaint || clearAgain > 0 || st.shatter > 0 || st.stars > 0; }
 
+  // Past the opening the sky is a still star field. It only drifts with the page (scrollY * .025, so the stars
+  // move one pixel for every forty pixels scrolled) and twinkles on cycles of seven seconds and longer. Redrawing
+  // a whole screen of WebGL on every scroll frame costs a phone dearly, and nearly all of those frames come out
+  // identical. So on a phone, once the breakup is over, a draw is skipped unless the picture would really change:
+  // half a pixel of drift, or a twenty-fourth of a second of twinkle. Nothing on screen looks different. The
+  // opening itself is never throttled, and desktop is untouched. (2026-12-11, the iPhone lag)
+  var lastPar = -1e9;
+  function sameAgain(now) {
+    if (!phone || st.shatter > 0 || clearAgain > 0 || st.stars <= 0) return false;
+    if (Math.abs(scrollY * .025 - lastPar) >= .5) return false;
+    return now - lastDraw < 41;
+  }
+
   function wake() {
     if (framePending || document.hidden || !needed()) return;
     framePending = true;
@@ -619,7 +633,8 @@
     if (document.hidden) return;
     if (G) {
       // the timeline already drew this frame (render, below): this callback only keeps the twinkle going
-      if (performance.now() - lastDraw > 6) drawGL(performance.now());
+      var tw = performance.now();
+      if (tw - lastDraw > 6 && !sameAgain(tw)) drawGL(tw);
       if (needed()) wake();
       return;
     }
@@ -631,8 +646,8 @@
   function render() {
     if (!G) { wake(); return; }
     if (!needed()) return;
-    lastDraw = performance.now();
-    drawGL(lastDraw);
+    var rn = performance.now();
+    if (!sameAgain(rn)) drawGL(rn);
     wake();
   }
 

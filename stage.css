@@ -11,6 +11,14 @@
 /* the chat window: a plain, light chat app sitting on the page, with a real edge and a soft layered shadow */
 .gwin{background:#fff;border:1px solid #e3e1db;
   box-shadow:0 1px 1px rgba(20,20,20,.04),0 4px 10px -4px rgba(20,20,20,.08),0 24px 48px -18px rgba(20,20,20,.20),0 60px 110px -40px rgba(20,20,20,.22)}
+/* With the story running, the first window's shadow moves onto its own box behind it: same rect, same radius, same
+   four layers, so the picture is identical. The window clips its own rounded corners, so with the shadow on the
+   window a phone repaints the whole 110px blur on every frame the log scrolls inside it. On its own box it is
+   painted once and only slides with the swipe. The second window keeps its own: it never scrolls. (2026-12-11) */
+.gwin-sh{display:none}
+.js .gwin.one{box-shadow:none}
+.js .gwin-sh{display:block;position:absolute;inset:0;z-index:0;border-radius:22px;pointer-events:none;
+  box-shadow:0 1px 1px rgba(20,20,20,.04),0 4px 10px -4px rgba(20,20,20,.08),0 24px 48px -18px rgba(20,20,20,.20),0 60px 110px -40px rgba(20,20,20,.22)}
 .gwin-top{background:#fbfbfa;border-bottom-color:#eeede8;color:#141414}
 .gm{color:#1d1d1f}
 .gm.u{background:#efeff1;color:#141414}

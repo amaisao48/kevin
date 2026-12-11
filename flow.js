@@ -243,7 +243,9 @@
 
     /* ---- the gray chat and its points ---- */
     var gchat = $('#gchat'), glog = $('#glog'), ctxEl = $('#ctx'), greset = $('#greset'), win1 = $('.gwin.one'), gflag = $('.gflag');
-    gsap.set([gchat, glog, win1, greset, gflag], { clearProps: 'clipPath,transform,opacity,visibility,pointerEvents,willChange' });
+    // the window's shadow is its own box behind it (see stage.css), so every move of the window moves both
+    var win1sh = $('#gwinSh'), win1g = win1sh ? [win1, win1sh] : win1;
+    gsap.set([gchat, glog, greset, gflag].concat(win1g), { clearProps: 'clipPath,transform,opacity,visibility,pointerEvents,willChange' });
     gchat.removeAttribute('aria-hidden');
     // the original page's chat: a real window size, centred (a touch low, so its caption sits above it)
     var gH = Math.round(Math.min(560, H * (phone ? 0.56 : 0.6))), gTop = Math.round((H - gH) / 2 + (phone ? 34 : 40));
@@ -476,12 +478,12 @@
     tl.fromTo(gflag, { autoAlpha: 0, xPercent: -50, scale: 1.7, rotation: -11 }, { autoAlpha: 1, xPercent: -50, scale: 1, rotation: -3, duration: 0.22, ease: 'back.out(2.4)' }, 4.75);
     tl.fromTo('.gm.hal', { '--hal': 0 }, { '--hal': 1, duration: 0.2, stagger: 0.1 }, 4.85);
     if (window.ScrambleTextPlugin) tl.to('.gm.hal', { scrambleText: { text: '{original}', chars: '01#%&?!', revealDelay: 0, speed: 0.6 }, duration: 0.8 }, 4.75);
-    tl.fromTo(win1, { x: 0, skewX: 0 }, { keyframes: { x: [0, -6, 5, -3, 0], skewX: [0, 2, -2, 1, 0] }, duration: 0.4 }, 5.2);
+    tl.fromTo(win1g, { x: 0, skewX: 0 }, { keyframes: { x: [0, -6, 5, -3, 0], skewX: [0, 2, -2, 1, 0] }, duration: 0.4 }, 5.2);
     beatOut('b-halluc', 5.85); beatIn('b-forget', 6.22);
     // the old chat is swiped away as the fresh one slides in: both stay solid objects (no see-through grey window on paper)
     // (2026-12-10: far enough to leave a wide screen too; it used to stop half on screen beside the new window)
     var swipeLeft = -(W + gr.width) / 2 - 140;
-    tl.fromTo(win1, { x: 0, xPercent: 0, rotation: 0, scale: 1 }, { x: swipeLeft, xPercent: 0, rotation: -5, scale: 0.96, duration: 0.7, ease: 'power3.inOut' }, 6.1);
+    tl.fromTo(win1g, { x: 0, xPercent: 0, rotation: 0, scale: 1 }, { x: swipeLeft, xPercent: 0, rotation: -5, scale: 0.96, duration: 0.7, ease: 'power3.inOut' }, 6.1);
     tl.fromTo(gflag, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.2, immediateRender: false }, 6.05);
     tl.fromTo(greset, { xPercent: 130, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, duration: 0.7, ease: 'expo.out' }, 6.15);
     beatOut('b-forget', 6.9); beatIn('b-demo', 8.05, 0.75);

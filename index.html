@@ -32,7 +32,7 @@
   })();
 </script>
 <link rel="stylesheet" href="scheme.css?v=8befb2e52b">
-<link rel="stylesheet" href="stage.css?v=e1b71b9113">
+<link rel="stylesheet" href="stage.css?v=6d7d0147e3">
 <link rel="stylesheet" href="paper.css?v=2e82cd0f11">
 </head>
 <body>
@@ -108,6 +108,10 @@
     <!-- the original page's chat window (Anthony 2026-10-16: "the original one with the gray boxes, much more flowy,
          it looked real"): the log scrolls up as the context fills, it makes things up, a fresh empty chat slides in -->
     <div class="gchat" id="gchat" aria-label="A chat window that bloats, makes things up and forgets">
+      <!-- The window's shadow sits on its own box behind it, not on the window. The window clips its own rounded
+           corners, so while the log scrolls inside it a phone has to repaint the window and its 110px blur on every
+           frame. On its own box the shadow is painted once and only slides. (2026-12-11, the iPhone lag) -->
+      <div class="gwin-sh" id="gwinSh" aria-hidden="true"></div>
       <div class="gwin one">
         <div class="gwin-top"><span>New chat</span><span class="gctx">Context <span class="gmeter" aria-hidden="true"><i id="ctxBar"></i></span><b id="ctx">12%</b></span></div>
         <div class="gmsgs" id="glog">
@@ -767,8 +771,8 @@ if tool.startswith("send_") and not approved(call):
 <script src="vendor/ScrambleTextPlugin.min.js" defer></script>
 <script src="js/brain-data.js" defer></script>
 <script src="js/brain.js" defer></script>
-<script src="js/sky.js?v=30f46c243d" defer></script>
-<script src="flow.js?v=aa3b21c065" defer></script>
+<script src="js/sky.js?v=fbc60182fa" defer></script>
+<script src="flow.js?v=d736228bab" defer></script>
 <script src="paper.js" defer></script>
 </body>
 </html>
