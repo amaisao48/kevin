@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KEVIN: stop working out of chat windows</title>
-<meta name="description" content="I build an AI workspace around your business, install it with you and show you how to keep building on your own. You own the files. Anthony Maisano.">
+<meta name="description" content="I set up your AI workspace and custom dashboard with you. Use KEVIN to build your own CRM, run your front desk and shape the tools you use every day. Anthony Maisano.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:title" content="KEVIN">
-<meta property="og:description" content="I build an AI workspace around your business, install it with you and show you how to keep building on your own. You own the files. Anthony Maisano.">
+<meta property="og:description" content="I set up your AI workspace and custom dashboard with you. Use KEVIN to build your own CRM, run your front desk and shape the tools you use every day. Anthony Maisano.">
 <meta property="og:image" content="https://amaisao48.github.io/kevin/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="KEVIN">
-<meta name="twitter:description" content="I build an AI workspace around your business, install it with you and show you how to keep building on your own. You own the files. Anthony Maisano.">
+<meta name="twitter:description" content="I set up your AI workspace and custom dashboard with you. Use KEVIN to build your own CRM, run your front desk and shape the tools you use every day. Anthony Maisano.">
 <meta name="twitter:image" content="https://amaisao48.github.io/kevin/og.png">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -40,6 +40,10 @@
 }
 @media(max-width:360px) and (max-height:700px){
   .js #departments .dp-chart,.js #departments .dp-note{display:none}
+  .js #departments .dp-card{padding:12px 14px}
+  .js #departments .dp-card>p{font-size:14px;line-height:1.38}
+  .js #departments .dp-card .dp-sk{font-size:11px}
+  .js #departments .dp-index{top:140px;gap:4px 10px}
 }
 @media(max-width:460px){.pricing .ptable thead .amt{font-size:clamp(18px,6vw,27px);white-space:nowrap}}
 @media(min-width:820px){
@@ -77,7 +81,7 @@
   <nav aria-label="Sections">
     <a href="#payoff">What you get</a>
     <a href="#screens">Interfaces</a>
-    <a href="#departments">Departments</a>
+    <a href="#departments">Build ideas</a>
   </nav>
   <a class="btn btn-line nav-price" id="navPrice" href="#pricing">Pricing</a>
   <a class="btn btn-line nav-book" href="mailto:amaisao48@gmail.com?subject=KEVIN%20build">Book a build</a>
@@ -308,7 +312,7 @@
 
       <ol class="caps" id="caps" aria-label="KEVIN, layer by layer">
         <li class="cap" data-n="01"><p class="cap-n">// 01 Brain</p><h3>One set of instructions you own.</h3><p>Keep prices, rules and lessons in plain files. When a price changes, you update it in one place. The quoting instructions point there.</p></li>
-        <li class="cap" data-n="02"><p class="cap-n">// 02 Interface</p><h3>Your work on one screen.</h3><p>Ask for a draft in the Cockpit, see which files the AI used and approve the result. You can ask another model to check the work.</p></li>
+        <li class="cap" data-n="02"><p class="cap-n">// 02 Interface</p><h3>A dashboard you can change.</h3><p>Choose what you see when you open the Cockpit. Ask KEVIN to move overdue calls to the top, add a deal map or change the way you review a draft.</p></li>
         <li class="cap" data-n="03"><p class="cap-n">// 03 Models</p><h3>Choose the AI you work with.</h3><p>Start with Claude Code or Codex. We check compatibility together before adding another model.</p></li>
         <li class="cap" data-n="04"><p class="cap-n">// 04 Skills and robots</p><h3>The repeat work, on a timer.</h3><p>Quotes, follow-ups, invoice reminders and ad reports. Robots run the backup overnight and have your morning brief ready when you wake up.</p></li>
         <li class="cap" data-n="05"><p class="cap-n">// 05 Hooks</p><h3>You decide what goes out.</h3><p>Review each customer message or approve a specific standing reply. We test your approval rules together.</p></li>
@@ -325,7 +329,7 @@
 <section class="sec statement" id="product">
   <h2 class="st-h">Your business, built into <span class="y">a system you own.</span></h2>
   <div class="st-row">
-    <p class="lede">I'm Anthony. I built the app and the system that organizes your files. I install it with you, run your first real job beside you and show you how to add the next one yourself. When you need help during your support period, you work directly with me.</p>
+    <p class="lede">I'm Anthony. I built KEVIN, an AI terminal with a dashboard I customize for your business. I install it with you and help you run your first job. You describe a change in plain English. KEVIN writes the code, and I show you how to test it.</p>
     <div class="st-act">
       <div class="row-cta"><a class="btn btn-gold" href="mailto:amaisao48@gmail.com?subject=KEVIN%20build">Book a build</a><a class="btn btn-line" href="#pricing">See pricing</a></div>
       <p class="teaser">Builds start at $2,500.</p>
@@ -336,13 +340,13 @@
 <!-- ============ The payoff (2026-11-25): what you have when it's running ============ -->
 <section class="sec payoff" id="payoff" aria-labelledby="payoff-h">
   <div class="pay-head">
-    <h2 class="t-xl" id="payoff-h">Your week with KEVIN.</h2>
+    <h2 class="t-xl" id="payoff-h">What you can build with KEVIN.</h2>
   </div>
   <div class="pay-pin" id="payPin">
     <ol class="pay-leads">
-      <li class="pay pay-lead" data-n="1"><h3>Start with the leads you have.</h3><p>Use an export from your CRM to see which leads need a follow-up. If you want me to build a CRM around the way you sell, I quote that separately.</p></li>
-      <li class="pay pay-lead" data-n="2"><h3>Read the calls you missed.</h3><p>With a separate reception setup, callers can leave the details you need. You can review the summary and decide who to call back.</p></li>
-      <li class="pay pay-lead" data-n="3"><h3>Add the next job yourself.</h3><p>Show KEVIN a good follow-up and ask it to draft the next one from your notes. Check the result, adjust the wording and save the steps for next time.</p></li>
+      <li class="pay pay-lead" data-n="1"><h3>Build your own CRM.</h3><p>Tell KEVIN how a lead becomes a sale. Choose the fields and lay out your pipeline. Have KEVIN update each deal from your call notes. Ask it to flag stalled deals and draft the next follow-up. You own the code whether you build it with KEVIN or have me build it for you.</p></li>
+      <li class="pay pay-lead" data-n="2"><h3>Run your front desk.</h3><p>Build an AI receptionist around the calls you get. Connect your phone service, choose the questions and decide when a call comes straight to you. See the answers on your dashboard. I can set it up for you, too.</p></li>
+      <li class="pay pay-lead" data-n="3"><h3>Make the dashboard yours.</h3><p>Ask KEVIN, “Show me every deal waiting on a seller, with the last conversation beside it.” Try the view on a real deal. Change the layout, the filters or the rules whenever the way you work changes.</p></li>
     </ol>
     <div class="pay-prog" aria-hidden="true"><span class="pp-n" id="payNum">01</span><span class="pp-bars"><i></i><i></i><i></i></span><span class="pp-of">03</span></div>
   </div>
@@ -352,7 +356,7 @@
 <section class="sec screens" id="screens" aria-label="Real interfaces">
   <div class="scr-pin">
     <div class="scr-head">
-      <h2 class="t-l">Real interfaces.</h2>
+      <h2 class="t-l">Inside the Cockpit.</h2>
       <p class="scr-sub" id="scrSub">Liberty Cockpit, Baseline theme. Sample company.</p>
       <p class="scr-count" id="scrCount">1 / 3</p>
     </div>
@@ -395,56 +399,56 @@
 <!-- ============ Pricing ============ -->
 <section class="sec pricing" id="pricing">
   <h2 class="t-xl">Pricing.</h2>
-  <p class="lede">You keep the Cockpit and own the files I build for you. A department covers one business outcome, like turning property leads into a shortlist. We agree on the work and its price in writing before you pay.</p>
+  <p class="lede">Every plan gives you the same tools to build with. I customize your dashboard around your existing files and connected tools. We choose the views, filters and actions I'll set up. After handover, you can change them all and build your own apps.</p>
   <!-- Keep the opening, teaser and plan comparison on the same price schedule. -->
   <!-- One grid for every screen: the three plans side by side, then only the lines that differ. On phones the row name sits above its three values. -->
   <table class="ptable" role="table">
     <caption class="sr">Starter, Full and Partner compared</caption>
     <thead role="rowgroup"><tr role="row">
       <th scope="col" role="columnheader" class="ph-lab"><span class="sr">Plan</span></th>
-      <th scope="col" role="columnheader" class="ph"><span class="pn">Starter</span><span class="amt" data-plan="starter">$2,500</span><span class="when">Once. About 2 weeks.</span><span class="tag">I set up one department. You can build out the rest.</span><a class="btn btn-line" href="mailto:amaisao48@gmail.com?subject=KEVIN%20Starter">Book Starter</a></th>
+      <th scope="col" role="columnheader" class="ph"><span class="pn">Starter</span><span class="amt" data-plan="starter">$2,500</span><span class="when">Once. About 2 weeks.</span><span class="tag">I set up one department and show you how to add more.</span><a class="btn btn-line" href="mailto:amaisao48@gmail.com?subject=KEVIN%20Starter">Book Starter</a></th>
       <th scope="col" role="columnheader" class="ph"><span class="pn">Full</span><span class="amt" data-plan="full">$5,000</span><span class="when">Once. About 4 weeks.</span><span class="tag">We build up to 4 departments, with training calls.</span><a class="btn btn-gold" href="mailto:amaisao48@gmail.com?subject=KEVIN%20Full">Book Full</a></th>
-      <th scope="col" role="columnheader" class="ph"><span class="pn">Partner</span><span class="amt" data-plan="partner">$3,500</span><span class="when">Monthly. 3 months minimum ($10,500). Build included.</span><span class="tag">We meet weekly. I work through your list one job at a time.</span><a class="btn btn-line" href="mailto:amaisao48@gmail.com?subject=KEVIN%20Partner">Book Partner</a></th>
+      <th scope="col" role="columnheader" class="ph"><span class="pn">Partner</span><span class="amt" data-plan="partner">$3,500</span><span class="when">Monthly. 3 months minimum ($10,500). Agreed initial build included.</span><span class="tag">We meet weekly. I work through your list one job at a time.</span><a class="btn btn-line" href="mailto:amaisao48@gmail.com?subject=KEVIN%20Partner">Book Partner</a></th>
     </tr></thead>
     <tbody role="rowgroup">
       <tr class="grp" role="row"><th scope="colgroup" colspan="4" role="rowheader">What I build with you</th></tr>
       <tr role="row"><th scope="row" role="rowheader">Departments I set up with you</th><td role="cell">1 of your choice</td><td role="cell">Up to 4</td><td role="cell">One at a time</td></tr>
-      <tr role="row"><th scope="row" role="rowheader">Standard skills I build</th><td role="cell">5</td><td role="cell">Up to 12</td><td role="cell">One at a time</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Standard skills I build</th><td role="cell">5</td><td role="cell">Up to 12 total</td><td role="cell">One at a time</td></tr>
       <tr role="row"><th scope="row" role="rowheader">Scheduled jobs</th><td role="cell">Brief and backup</td><td role="cell">Up to 6 total</td><td role="cell">Agreed routines, one at a time</td></tr>
       <tr role="row"><th scope="row" role="rowheader">Dry run</th><td role="cell">3 days</td><td role="cell">7 days</td><td role="cell">Until agreed tests pass</td></tr>
       <tr role="row"><th scope="row" role="rowheader">Live calls with me</th><td role="cell">Handover call</td><td role="cell">Handover and 2 training calls</td><td role="cell">Weekly on Google Meet</td></tr>
-      <tr role="row"><th scope="row" role="rowheader">Help after handover</th><td role="cell">Fixes for 30 days</td><td role="cell">Fixes for 60 days</td><td role="cell">Unlimited requests, one at a time</td></tr>
-      <tr role="row"><th scope="row" role="rowheader">New models, tools and research</th><td role="cell" class="no">Yours to follow, or add care</td><td role="cell" class="no">Yours to follow, or add care</td><td role="cell">Monthly review and approved updates</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Help after handover</th><td role="cell">Fixes for 30 days</td><td role="cell">Fixes for 60 days</td><td role="cell">Unlimited standard requests, one at a time</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">New models, tools and research</th><td role="cell" class="no">Self-managed or add Care</td><td role="cell" class="no">Self-managed or add Care</td><td role="cell">Monthly review and approved updates</td></tr>
     </tbody>
   </table>
   <div class="terms scope-terms">
-    <h3>What counts as a standard skill?</h3>
-    <p>One repeatable job using your existing tools and information, with one result we can check together. For example, turn a property flyer into a brief using your criteria. We name each job, its source, format and volume before you pay.</p>
-    <p><strong>Custom software costs extra on every plan.</strong> I quote new apps, data collectors, custom connections, migrations and hosting separately. Approval comes first.</p>
+    <h3>What do you get in one department?</h3>
+    <p><strong>One department is a workspace for a part of your business, like acquisitions.</strong> Open the dashboard and see which deals need attention today. Pick a property to see the broker's notes, missing documents and deadlines from your deal files. KEVIN uses those records and your buying criteria to help you through due diligence.</p>
+    <p><strong>Starter includes five standard skills.</strong> For acquisitions, you might choose property briefs, criteria checks, deal comparisons, diligence reviews and broker follow-ups. Each skill does one repeatable job using your files or built-in connections. We agree on the sources, volume and tests before you pay.</p>
   </div>
   <div class="every">
     <h3>In every plan</h3>
     <ul>
       <li>A written list of jobs and tests</li>
-      <li>Your Cockpit, set up with me</li>
-      <li>Shared instructions your AI can read</li>
+      <li>Your AI terminal and custom dashboard</li>
+      <li>Linked files with your rules and history</li>
       <li>Agreed built-in connections your tools support</li>
-      <li>Your approval before customer messages go out</li>
+      <li>You set the approval rules for messages</li>
       <li>A check of your files and a test of each skill</li>
-      <li>Practice adding your own skills and routines</li>
-      <li>Your files and a video of the walkthrough</li>
+      <li>Hands-on practice changing your dashboard</li>
+      <li>Your files and a walkthrough video</li>
     </ul>
   </div>
   <div class="after">
   <div class="care">
     <h3>Care plan</h3>
-    <p>After handover, you can keep building on your own. If you want regular help, we meet on Google Meet for 30 minutes each month. Bring your questions. I update your file and skill trackers, check for useful changes and fix jobs that fail our agreed tests under the same conditions. If a provider changes its software, I check the impact and quote any rebuild first.<br><br>Pick one small change each month in a department we already set up together. I can add a skill or improve one. We use one ready source and an existing template for one draft. New departments, connections and scheduled jobs need a separate estimate. Unused work doesn't roll over. Cancel any month.</p>
+    <p>Care is optional after handover. We choose a start date and meet for 30 minutes each month on Google Meet. Bring your questions and show me what you're building. I update your file and skill trackers, review useful changes and fix work that fails our agreed tests under the same conditions.<br><br>Choose one small improvement each month in a department we set up together. I can add a skill or refine one. We use an existing template and one source you already have to produce a single draft. Unused improvements don't roll over. We handle new departments, connections, scheduled jobs and rebuilds after provider changes outside Care. Cancel any month.</p>
     <p class="care-amt"><span class="amt" data-plan="care">$600</span> a month</p>
   </div>
   <div class="terms">
-    <h3>Other costs</h3>
-    <p>You pay your AI and software providers directly. Care is optional after Starter or Full, or when you leave Partner.</p>
-    <p>We price voice, reception and private model setup separately. I confirm any extra cost before starting.</p>
+    <h3>Building it yourself or hiring me</h3>
+    <p>You can build your own software with KEVIN and host it on an account you control. You pay your AI, phone and hosting providers directly.</p>
+    <p>You can also hire me to build a new app, like a CRM or an AI receptionist. That work goes beyond customizing your dashboard and doesn’t count as a standard skill on any plan. We agree on the price first for new apps, data collectors, custom connections, migrations, hosting setup and voice add-ons.</p>
     <a class="build-details" href="#steps">See how the build works</a>
   </div>
   </div>
@@ -455,7 +459,7 @@
   <div class="th-strip">
     <div class="th-copy">
       <h2 class="th-h" id="themes-h">One cockpit.<br>Five looks.</h2>
-      <p class="lead">Pick a theme or have one built in your brand colors.</p>
+      <p class="lead">Start with a look you like. Change the colors, layout and controls to fit your work.</p>
       <ol class="swatches"><li class="sw" data-i="0" style="--bg:#0b0b0d;--pn:#1c1c1f;--ac:#d9a53a;--tx:#e8e6df"><button type="button" aria-label="Show the Baseline theme"><span class="chips"><i style="background:#0b0b0d"></i><i style="background:#1c1c1f"></i><i style="background:#d9a53a"></i><i style="background:#e8e6df"></i></span><b>Baseline</b></button></li><li class="sw" data-i="1" style="--bg:#060c14;--pn:#0f232a;--ac:#3cb4cc;--tx:#9cfcfc"><button type="button" aria-label="Show the Jarvis theme"><span class="chips"><i style="background:#060c14"></i><i style="background:#0f232a"></i><i style="background:#3cb4cc"></i><i style="background:#9cfcfc"></i></span><b>Jarvis</b></button></li><li class="sw" data-i="2" style="--bg:#040a06;--pn:#0c1911;--ac:#3ce484;--tx:#b8f5cc"><button type="button" aria-label="Show the Phosphor theme"><span class="chips"><i style="background:#040a06"></i><i style="background:#0c1911"></i><i style="background:#3ce484"></i><i style="background:#b8f5cc"></i></span><b>Phosphor</b></button></li><li class="sw" data-i="3" style="--bg:#12150c;--pn:#1e2316;--ac:#e4b46c;--tx:#b4fcb4"><button type="button" aria-label="Show the COD4 theme"><span class="chips"><i style="background:#12150c"></i><i style="background:#1e2316"></i><i style="background:#e4b46c"></i><i style="background:#b4fcb4"></i></span><b>COD4</b></button></li><li class="sw" data-i="4" style="--bg:#efefec;--pn:#dfddd6;--ac:#cc9c3c;--tx:#2a2a2a"><button type="button" aria-label="Show the Concrete theme"><span class="chips"><i style="background:#efefec"></i><i style="background:#dfddd6"></i><i style="background:#cc9c3c"></i><i style="background:#2a2a2a"></i></span><b>Concrete</b></button></li></ol>
     </div>
     <!-- Five 3200x1800 shots sit here at once. They are small files but a phone decodes each one to 22 MB of
@@ -494,24 +498,24 @@
 <section class="sec depts" id="departments">
   <div class="dp-pin">
     <div class="dp-head">
-      <h2 class="t-l">Where you can take it.</h2>
-      <p>A department is one area of work with a clear result. In acquisitions, that could mean turning property leads into a shortlist. These examples show where you can go next. I quote custom builds separately.</p>
+      <h2 class="t-l">What will you build next?</h2>
+      <p>Your files, dashboard and skills work together across the business. Start with the area you use most. Add the next one when you're ready, yourself or with my help.</p>
     </div>
     <ol class="dp-index" id="dpIndex" aria-hidden="true">
       <li>Trading desk</li><li>Lead engine</li><li>Custom CRM</li><li>Web and software studio</li><li>Video and images</li><li>Sales</li><li>Office</li><li>Security</li><li>Legal</li><li>Research</li><li>Customer reception</li><li>Voice</li>
     </ol>
     <div class="dp-list">
       <article class="dp" data-i="0"><div class="dp-card dp-card-chart"><h3>Trading desk</h3><p>It pulls market data, backtests a strategy on past prices, then paper trades it with fake money and grades it every day. Real money moves only on your yes, in your own broker account. I don't promise returns.</p><p class="dp-sk">market-data &middot; backtest &middot; paper-trader &middot; risk-limits</p><svg class="dp-chart" viewBox="0 0 300 90" aria-hidden="true"><path class="pl" d="M0 80 L20 76 L34 78 L52 70 L66 72 L84 63 L98 66 L116 58 L132 61 L150 52 L166 55 L182 46 L200 49 L216 40 L232 43 L250 33 L266 36 L284 24 L300 18"/></svg><p class="dp-note">Sample backtest line, paper money.</p></div></article>
-      <article class="dp" data-i="1"><div class="dp-card"><h3>Lead engine</h3><p>A separately priced collector can bring permitted records into one list, score leads by your rules and draft outreach for approval.</p><p class="dp-sk">list-builder &middot; lead-scoring &middot; owner-match &middot; outreach</p></div></article>
-      <article class="dp" data-i="2"><div class="dp-card"><h3>Custom CRM</h3><p>A separate build, priced around how you sell. Tags update as leads move and start your drip campaigns on their own. You own the code and can change any of it.</p><p class="dp-sk">pipeline &middot; auto-tags &middot; drip-campaigns &middot; lead-inbox</p></div></article>
-      <article class="dp" data-i="3"><div class="dp-card"><h3>Web and software studio</h3><p>You can use KEVIN to work on your own site or commission a separate build. This page came out of one. The domain and hosting stay in your name.</p><p class="dp-sk">design-stack &middot; web-design &middot; custom-apps &middot; publish</p></div></article>
+      <article class="dp" data-i="1"><div class="dp-card"><h3>Lead engine</h3><p>Build a search around the records you're allowed to use. Have KEVIN flag duplicate leads, rank the rest by your rules and show you why a lead made the cut.</p><p class="dp-sk">list-builder &middot; lead-scoring &middot; owner-match &middot; outreach</p></div></article>
+      <article class="dp" data-i="2"><div class="dp-card"><h3>Custom CRM</h3><p>Design a pipeline around the way you sell. Have KEVIN turn call notes into updates, spot deals without a next step and draft follow-ups for your approval.</p><p class="dp-sk">pipeline &middot; auto-tags &middot; drip-campaigns &middot; lead-inbox</p></div></article>
+      <article class="dp" data-i="3"><div class="dp-card"><h3>Web and software studio</h3><p>Build and test an app with KEVIN, then put it on a hosting account you control. I built this site that way. You decide when a change goes live.</p><p class="dp-sk">design-stack &middot; web-design &middot; custom-apps &middot; publish</p></div></article>
       <article class="dp" data-i="4"><div class="dp-card"><h3>Video and images</h3><p>It cuts long videos into captioned clips, edits reels and makes product photos and ad images.</p><p class="dp-sk">clip-finder &middot; captions &middot; reel-edit &middot; image-gen</p></div></article>
       <article class="dp" data-i="5"><div class="dp-card"><h3>Sales</h3><p>Quotes and proposals written from your price book, follow-ups until they answer, and a short summary of every deal.</p><p class="dp-sk">quote-from-notes &middot; proposal &middot; follow-up &middot; deal-summary</p></div></article>
       <article class="dp" data-i="6"><div class="dp-card"><h3>Office</h3><p>Invoices, payment reminders, the job schedule and the expense log. Your inbox stays sorted with replies drafted, and a morning brief is waiting when you sit down.</p><p class="dp-sk">invoice-reminder &middot; job-schedule &middot; file-organizer &middot; inbox-sort &middot; morning-brief</p></div></article>
       <article class="dp" data-i="7"><div class="dp-card"><h3>Security</h3><p>It audits your website, your code and your PC setup for weak spots, checks downloads before you run them and flags passwords left out in the open.</p><p class="dp-sk">code-audit &middot; secret-scan &middot; download-check &middot; dependency-check</p></div></article>
       <article class="dp" data-i="8"><div class="dp-card"><h3>Legal</h3><p>It reads contracts against your rules, flags the clauses that hurt you, tracks renewals and drafts NDAs and policies. A first pass for you and your attorney. It is not legal advice.</p><p class="dp-sk">contract-review &middot; nda-triage &middot; renewal-tracker &middot; policy-draft</p></div></article>
       <article class="dp" data-i="9"><div class="dp-card"><h3>Research</h3><p>Compare tools, check sources and turn a method you have permission to use into a test for your business.</p><p class="dp-sk">reverse-engineer &middot; watch-reel &middot; deep-research</p></div></article>
-      <article class="dp" data-i="10"><div class="dp-card"><h3>Customer reception</h3><p>An optional setup with its own quote. We agree on the questions callers hear, what gets recorded and when you take over.</p><p class="dp-sk">voice-intake &middot; call-summary &middot; text-back &middot; booking</p></div></article>
+      <article class="dp" data-i="10"><div class="dp-card"><h3>Customer reception</h3><p>Connect your phone and calendar so your AI receptionist can take messages and offer open times. You can set it up yourself or have me do it with you.</p><p class="dp-sk">voice-intake &middot; call-summary &middot; text-back &middot; booking</p></div></article>
       <article class="dp" data-i="11"><div class="dp-card"><h3>Voice <span class="tagq">Add-on</span></h3><p>Talk to it out loud at your desk and it talks back. Mine answers to "Hey Kevin." Add it once yours has run for 30 days.</p><p class="dp-sk">wake-word &middot; voice-reply</p></div></article>
     </div>
   </div>
@@ -526,7 +530,7 @@
 <!-- ============ The reel feature ============ -->
 <section class="sec reel" id="reel">
   <h2 class="t-xl">Show KEVIN the job you have in mind.</h2>
-  <p class="lede">Describe a task or share a recording you have permission to use. Ask KEVIN to walk you through a way to try it. If you want me to build it, we agree on the scope first.</p>
+  <p class="lede">Show KEVIN a recording you have permission to use. Pick the part that would help your business and ask for a working example you can try in your workspace.</p>
   <div class="film" id="film" role="img" aria-label="Frames from real KEVIN screens, read one by one"><span><img src="media/frames/f0.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:01</i></span><span><img src="media/frames/f1.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:02</i></span><span><img src="media/frames/f2.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:04</i></span><span><img src="media/frames/f3.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:06</i></span><span><img src="media/frames/f4.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:08</i></span><span><img src="media/frames/f5.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:09</i></span><span><img src="media/frames/f6.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:11</i></span><span><img src="media/frames/f7.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:13</i></span><span><img src="media/frames/f8.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:15</i></span><span><img src="media/frames/f9.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:16</i></span><span><img src="media/frames/f10.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:18</i></span><span><img src="media/frames/f11.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:20</i></span></div>
   <ol class="steps3">
     <li><p class="s-n">1</p><h3>Send the reel</h3><p>Drop the link in a chat: Instagram, TikTok, YouTube or your own screen recording.</p></li>
@@ -539,7 +543,7 @@
 <section class="sec studied" id="studied" aria-labelledby="studied-h">
   <div class="std-head">
     <h2 class="t-xl" id="studied-h">How it's built.</h2>
-    <p class="lede">I built a tool that turns our interview into a set of linked text files for your business. You work through the Cockpit in plain English. You can open the files whenever you want.</p>
+    <p class="lede">I built a tool that turns our interview into linked files. Your dashboard and AI use the same records, so you can trace a number on the screen back to the file it came from.</p>
   </div>
   <dl class="std-nums">
     <div><dt>workflows</dt><dd data-to="13">13</dd></div>
@@ -550,7 +554,7 @@
   <div class="std-grid">
     <article class="std"><h3>One set of instructions.</h3><p>The files use Markdown, a simple way to write headings and lists. They tell your AI what its job is, where the facts live and when to ask you. You can switch between supported models without teaching each one your business again.</p></article>
     <article class="std"><h3>How I check your setup.</h3><p>I grade the files against 26 practices. Can the AI find the current price sheet? What happens if two records disagree? I test a real example with you so you can see where it stops for your approval.</p></article>
-    <article class="std"><h3>I keep doing the research.</h3><p>Every week I look for better ways to organize the files and run the work. I test changes in my own businesses first. On Care and Partner, I review your setup monthly. I apply small updates you approve to the tools already in place. New connections get their own estimate.</p></article>
+    <article class="std"><h3>I keep doing the research.</h3><p>Every week I look for better ways to organize the files and run the work. I test changes in my own businesses first. On Care and Partner, I review your setup monthly. I apply small updates you approve to the tools already in place.</p></article>
   </div>
   <p class="std-fine">I study published work from OpenAI, Stripe and Vercel. None of these companies endorse KEVIN.</p>
 </section>
@@ -648,10 +652,10 @@ if tool.startswith("send_") and not approved(call):
   </div>
   <ol class="tl">
     <li><p class="tl-w">Week 1</p><h3>Interview</h3><p>Show me a recent job and where you lost time.</p></li>
-    <li><p class="tl-w">Week 1</p><h3>Blueprint</h3><p>Your shape, rules and first skills. You approve them before anything gets built.</p></li>
+    <li><p class="tl-w">Week 1</p><h3>Blueprint</h3><p>We choose the records, dashboard views, approval rules and jobs you want me to set up.</p></li>
     <li><p class="tl-w">Weeks 2 and 3</p><h3>Build</h3><p>I set up your workspace and test each job on examples you approve.</p></li>
     <li><p class="tl-w">Week 3 or 4</p><h3>Dry run</h3><p>KEVIN runs next to you. Drafts only, nothing leaves.</p></li>
-    <li><p class="tl-w">Handover</p><h3>Yours</h3><p>A recorded walkthrough and every custom file I built. You own them.</p></li>
+    <li><p class="tl-w">Handover</p><h3>Handover</h3><p>You run a job and change a dashboard view with me. You keep the Cockpit, your files and a video of the walkthrough.</p></li>
   </ol>
 </section>
 
@@ -689,23 +693,23 @@ if tool.startswith("send_") and not approved(call):
 <section class="sec faq" id="faq">
   <h2 class="t-xl">Questions.</h2>
   <div class="qa">
-    <details><summary>Do I need to know how to code?</summary><p>No. You ask in plain English. The walkthrough covers every button.</p></details>
+    <details><summary>Do I need to know how to code?</summary><p>No. Describe what you want in plain English. I'll show you how to test a change and check the result before you use it.</p></details>
     <details><summary>Which AI models can I use?</summary><p>I work with Claude Code and ChatGPT through Codex. We check your computer, accounts and the tools you want to use before we agree on the setup.</p></details>
-    <details><summary>Can I run a private model on my computer?</summary><p>We can check your hardware and what you want to run locally. I quote that setup separately.</p></details>
-    <details><summary>Can it replace my CRM?</summary><p>If your current CRM works well, I start there. We can use an export or an agreed built-in connection. Building a replacement or syncing new data automatically is a separate project, even on Partner.</p></details>
-    <details><summary>Why pay you for files I could build myself?</summary><p>You could. I did, and it cost hundreds of hours and a lot of nights at 2 AM to work out what actually holds up. You are paying to skip that part and to start with a system shaped around your business instead of getting there in month six. Everything I build is yours, in plain files, so you can carry on without me whenever you like.</p></details>
-    <details><summary>Will it send anything on its own?</summary><p>No. It drafts and waits. You approve each message before it goes out, or you approve one standing reply, like the missed-call text-back, and it sends only that.</p></details>
+    <details><summary>Can I run a private model on my computer?</summary><p>Yes, if your computer can handle the model you choose. We can check the hardware together and decide what you want to run locally.</p></details>
+    <details><summary>Can it replace my CRM?</summary><p>Yes. You can build your own CRM with KEVIN, choose where to host it and change any part of it. If you like your current CRM, start with its built-in connections or an export. I can also build a new one for you.</p></details>
+    <details><summary>What can I change after handover?</summary><p>You can change the dashboard, the instructions your AI follows and the software you build. For example, put your pipeline on a map, change what counts as a stalled deal and add a review step before anyone contacts a seller. You keep the files and can work with them directly.</p></details>
+    <details><summary>Will it send anything on its own?</summary><p>You approve drafts before they go out. You can give KEVIN standing instructions for specific situations, like replying to a missed call. With a phone service connected, you decide which calls your AI receptionist handles and when it hands off to you.</p></details>
     <details><summary>Who sees my data?</summary><p>I work with the files you authorize for setup and delete my working copy at handover. Your AI provider may process the prompts and files you use. We review account settings and backup access together. If you want me to troubleshoot later, you choose what to share.</p></details>
     <details><summary>What if something breaks?</summary><p>You work directly with me. I fix anything I built that stops passing our agreed tests under the same conditions. That's included for 30 days after Starter handover, 60 days after Full, and while you're on Care or Partner. If a provider changes its software or you want a different result, we agree on the next step and any cost first.</p></details>
-    <details><summary>What does unlimited mean on Partner?</summary><p>Send as many requests as you like. We agree on the initial build first. The queue includes standard skills and scheduled routines using your existing tools. I work on one approved job at a time in the order you choose. There's no fixed number of completions per week. Custom development still needs a separate quote. After the first three months you can pause, cancel or switch to Care each month. You keep the finished work. Partner support ends when the plan stops.</p></details>
-    <details><summary>Can I keep building without a monthly plan?</summary><p>Yes. I show you how to add your own skills and organize another department. Care covers a 30-minute monthly call, checks, fixes and one small skill or improvement in a department we already set up together. For example, I can turn your existing deal brief into a draft email. Setting up a new sales department is separate.</p></details>
+    <details><summary>What does unlimited mean on Partner?</summary><p>Send as many requests as you like. We agree on the initial build first. I work through standard skills and scheduled routines with your existing tools, one at a time in the order you choose. We review progress weekly. The number I finish depends on the work. After three months you can pause, cancel or switch to Care each month. You keep the finished work when support ends.</p></details>
+    <details><summary>Can I keep building without a monthly plan?</summary><p>Yes. You can add skills, set up another department and build software with your own AI account. Care is optional after Starter or Full. Choose it if you want a monthly check-in and help maintaining what we set up together.</p></details>
   </div>
 </section>
 
 <!-- ============ Final call ============ -->
 <section class="final" id="final">
   <h2 class="t-xl">Close the chat window.</h2>
-  <p class="lede">Tell me about one job you do every week. We'll look at an example together and work out what you'd like to do yourself and where you'd like my help.</p>
+  <p class="lede">Show me how you run one part of your business. We'll sketch the dashboard you'd want to open tomorrow and decide what to build first.</p>
   <a class="btn btn-gold btn-big" href="mailto:amaisao48@gmail.com?subject=KEVIN%20build">Book a build</a>
 </section>
 </main>
