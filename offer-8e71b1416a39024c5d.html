@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KEVIN offer: stop working out of chat windows</title>
+<meta name="description" content="I build an AI workspace around your business, install it with you and show you how to keep building on your own. You own the files. Anthony Maisano.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KEVIN">
+<meta property="og:description" content="I build an AI workspace around your business, install it with you and show you how to keep building on your own. You own the files. Anthony Maisano.">
+<meta property="og:image" content="https://amaisao48.github.io/kevin/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KEVIN">
+<meta name="twitter:description" content="I build an AI workspace around your business, install it with you and show you how to keep building on your own. You own the files. Anthony Maisano.">
+<meta name="twitter:image" content="https://amaisao48.github.io/kevin/og.png">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>
+  // Cinema is opt-in: without scripts, or with reduced motion, the page reads top to bottom as a still page.
+  (function () {
+    var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (/[?&]still\b/.test(location.search)) rm = true;
+    document.documentElement.className = rm ? 'still' : 'js';
+    // the page always opens on its first line: no restored scroll position halfway into the 3D scene (2026-10-16)
+    if (!rm && 'scrollRestoration' in history && !location.hash) { history.scrollRestoration = 'manual'; window.scrollTo(0, 0); }
+  })();
+</script>
+<link rel="stylesheet" href="scheme.css?v=8befb2e52b">
+<link rel="stylesheet" href="stage.css?v=6d7d0147e3">
+<link rel="stylesheet" href="paper.css?v=2e82cd0f11">
+<style>
+@media(max-width:360px){
+  .themes .sw b{font-size:11px;font-variation-settings:'wdth' 88}
+}
+@media(max-width:360px) and (max-height:700px){
+  .js #departments .dp-chart,.js #departments .dp-note{display:none}
+}
+@media(max-width:460px){.pricing .ptable thead .amt{font-size:clamp(18px,6vw,27px);white-space:nowrap}}
+@media(min-width:820px){
+  .pricing .terms.scope-terms{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 5%}
+  .pricing .scope-terms h3{grid-column:1/-1;margin:0}
+  .pricing .scope-terms p{margin:0;max-width:62ch;font-size:16px}
+}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<a class="skip" href="#product">Skip to the product</a>
+
+<header class="nav" id="nav">
+  <a class="nav-mark" href="#top" aria-label="KEVIN, back to top">KEVIN</a>
+  <label class="scene-picker" hidden>
+    <span aria-hidden="true">Scenes</span>
+    <select id="scenePicker" aria-label="Jump to a scene">
+      <option value="">Choose a scene</option>
+      <option value="opening">The opening</option>
+      <option value="chat">When chat loses the thread</option>
+      <option value="name">Meet KEVIN</option>
+      <option value="home">Your home screen</option>
+      <option value="work">A job in progress</option>
+      <optgroup label="Inside a build">
+        <option value="layer0">01. Brain</option>
+        <option value="layer1">02. Interface</option>
+        <option value="layer2">03. Models</option>
+        <option value="layer3">04. Skills and robots</option>
+        <option value="layer4">05. Hooks</option>
+      </optgroup>
+      <option value="product">After the walkthrough</option>
+    </select>
+  </label>
+  <nav aria-label="Sections">
+    <a href="#payoff">What you get</a>
+    <a href="#screens">Interfaces</a>
+    <a href="#departments">Departments</a>
+  </nav>
+  <a class="btn btn-line nav-price" id="navPrice" href="#pricing">Pricing</a>
+  <a class="btn btn-line nav-book" href="mailto:amaisao48@gmail.com?subject=KEVIN%20offer%20build">Book a build</a>
+</header>
+<!-- phones: the two actions in thumb reach once the story is over; it steps aside inside pricing and at the final call -->
+<div class="abar" id="abar" role="region" aria-label="Quick actions" hidden>
+  <a class="btn btn-gold" href="mailto:amaisao48@gmail.com?subject=KEVIN%20offer%20build">Book a build</a>
+  <a class="btn btn-line" href="#pricing">See pricing</a>
+</div>
+
+<main id="top">
+
+<!-- ============ THE STAGE: story, KEVIN, HOME, the chat, the stack (one pinned camera) ============ -->
+<section class="stage" id="stage" aria-label="The story of KEVIN">
+  <div class="stage-in">
+
+    <!-- KEVIN's world: the night opens out of the KEVIN word and stays until the paper is laid back over it.
+         The two lines are light twins of the ink lines below, so a line split by the edge reads on both sides. -->
+    <div class="kvnight-shade" id="nightShade" aria-hidden="true"></div>
+    <div class="kvnight" id="night" aria-hidden="true">
+      <canvas class="kvnight-sky" id="nightSky"></canvas>
+      <div class="kvnight-rim" id="nightRim"></div>
+      <p class="kv-built kv-n" id="kvBuiltN">So I built</p>
+      <p class="kv-line kv-n" id="kvLineN">A custom interface that any combination of AI models can plug into, and a brain they can read.</p>
+    </div>
+
+    <!-- 1. The opening story -->
+    <div class="story" id="story">
+      <div class="opening-copy">
+        <h1 class="beat b-q">Are you still working out of <span class="opening-accent">chat windows?</span></h1>
+        <p class="opening-offer">A custom AI system built around your business.<br><b>Builds start at $1,500.</b> You own every file.</p>
+      </div>
+      <p class="beat b-boomer">Every new chat needs the same backstory.</p>
+      <p class="beat b-bloat">Chat windows get bloated.</p>
+      <p class="beat b-halluc">Then they start making things up.</p>
+      <p class="beat b-forget">And none of your work carries over.</p>
+      <p class="beat b-demo">Chat windows are a demo.<br><span class="gold">Not the real product.</span></p>
+      <p class="beat b-pc">No native way to control your PC.<br>No way to do the work for you.</p>
+      <p class="scroll-cue" aria-hidden="true">Scroll or pick a scene <span>↓</span></p>
+    </div>
+
+    <!-- the original page's chat window (Anthony 2026-10-16: "the original one with the gray boxes, much more flowy,
+         it looked real"): the log scrolls up as the context fills, it makes things up, a fresh empty chat slides in -->
+    <div class="gchat" id="gchat" aria-label="A chat window that bloats, makes things up and forgets">
+      <!-- The window's shadow sits on its own box behind it, not on the window. The window clips its own rounded
+           corners, so while the log scrolls inside it a phone has to repaint the window and its 110px blur on every
+           frame. On its own box the shadow is painted once and only slides. (2026-12-11, the iPhone lag) -->
+      <div class="gwin-sh" id="gwinSh" aria-hidden="true"></div>
+      <div class="gwin one">
+        <div class="gwin-top"><span>New chat</span><span class="gctx">Context <span class="gmeter" aria-hidden="true"><i id="ctxBar"></i></span><b id="ctx">12%</b></span></div>
+        <div class="gmsgs" id="glog">
+          <div class="gm u">Write a follow-up to the Henderson lead</div>
+          <div class="gm">Of course! Here's a friendly follow-up you can send to Henderson...</div>
+          <div class="gm u">Use the price we agreed on earlier</div>
+          <div class="gm">Which price are you referring to?</div>
+          <div class="gm u">The one I gave you an hour ago</div>
+          <div class="gm">I'm sorry, I don't see a price earlier in our conversation.</div>
+          <div class="gm u">Pasting the price sheet again...</div>
+          <div class="gm">Thanks! Based on this sheet, the total would be $4,250.</div>
+          <div class="gm u">That's wrong. It's $3,180.</div>
+          <div class="gm">You're absolutely right, I apologize. $3,180.</div>
+          <div class="gm u">Now write the invoice reminder for Brennan</div>
+          <div class="gm">Sure! Who is Brennan?</div>
+          <div class="gm u">I told you this morning</div>
+          <div class="gm hal">Brennan is a valued client since 2019 who prefers Tuesday deliveries.</div>
+          <div class="gm hal">His invoice of $8,400 is due on February 31st.</div>
+          <div class="gm hal">I've also emailed him for you.</div>
+        </div>
+        <div class="gwin-in">Message the chat...</div>
+      </div>
+      <div class="gflag" aria-hidden="true">Hallucinating</div>
+      <div class="gwin two" id="greset" aria-hidden="true">
+        <div class="gwin-top"><span>New chat</span><span class="gctx">Context <span class="gmeter" aria-hidden="true"><i style="transform:scaleX(0)"></i></span><b>0%</b></span></div>
+        <p class="gempty">How can I help you today?</p>
+        <div class="gwin-in">Message the chat...</div>
+      </div>
+    </div>
+
+    <!-- 2. KEVIN -->
+    <div class="kv" id="kv">
+      <p class="kv-built" id="kvBuilt">So I built</p>
+      <p class="kv-word" id="kvWord" aria-label="KEVIN"><span>K</span><span>E</span><span>V</span><span class="kv-i">I</span><span>N</span></p>
+      <p class="kv-line" id="kvLine">A custom interface that any combination of AI models can plug into, and a brain they can read.</p>
+    </div>
+    <svg class="kv-clipdef" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs><clipPath id="kvClip" clipPathUnits="userSpaceOnUse"><text id="kvClipText" x="0" y="0">KEVIN</text></clipPath></defs>
+    </svg>
+
+    <!-- 3. HOME: the calm dashboard (sample data) -->
+    <div class="home" id="home" aria-label="KEVIN home screen, sample company Halvorsen Plumbing">
+      <div class="home-in" id="homeIn">
+        <div class="home-top"><span class="home-co">Halvorsen Plumbing</span><span class="home-clock" id="homeClock">Tue, Oct 13&nbsp;&nbsp;8:02 AM</span></div>
+        <div class="home-left">
+          <p class="home-hi">Good morning, Mike.</p>
+          <p class="home-kv">KEVIN</p>
+          <p class="home-brief" id="homeBrief">Dana Whitcomb's quote is drafted and waiting on your send. 14 jobs open, 1 callback to make. Next install is Thursday at 8 AM on Elm Court.</p>
+        </div>
+        <div class="home-ring" id="homeRing">
+          <div class="ring-mid">
+            <ol class="home-tabs" aria-label="Kevin's tabs"><li>Leads</li><li class="on">Quotes</li><li>Ads</li><li>Office</li></ol>
+            <p class="ring-ready">Kevin is ready in</p>
+            <p class="ring-tab">Quotes</p>
+            <a class="btn btn-gold home-go" id="homeGo" href="#chat">Go to chat <span aria-hidden="true">&#8594;</span></a>
+            <p class="ring-wait">The Birch Lane quote is waiting for your OK.</p>
+          </div>
+        </div>
+        <dl class="home-figs">
+          <div><dt>Collected</dt><dd class="fig" id="figCollected" data-to="46215" data-pre="$">$46,215</dd><p class="home-pay" id="homePay" aria-hidden="true">+$340 Riverside Cafe</p></div>
+          <div><dt>Booked, not paid yet</dt><dd class="fig" data-to="625" data-pre="$">$625</dd></div>
+          <div><dt>Open jobs</dt><dd class="fig" data-to="14">14</dd></div>
+          <div><dt>New leads this week</dt><dd class="fig" data-to="6">6</dd></div>
+        </dl>
+        <div class="home-foot"><span>7 of 7 systems connected</span><span>20 robots ran clean overnight</span><span>Next robot: nightly backup at 3:45 AM</span></div>
+      </div>
+      <p class="sample-tag">Sample data</p>
+    </div>
+
+    <svg class="cursor" id="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l15 9.2-6.4 1.3 3.8 7.2-2.7 1.4-3.8-7.2L4 18.4z"/></svg>
+
+    <!-- 4 + 5. The stack. Layer 02 is the one chat (Liberty Cockpit, coded from its spec) -->
+    <div class="stack" id="stack">
+      <div class="layers" id="layers">
+
+        <article class="layer ly-brain" id="lyBrain" data-n="01" aria-label="Layer 01, the brain">
+          <div class="brainview">
+            <!-- the REAL brain view, recorded from Liberty in 4K (sample data), not a redraw: accurate and sharp -->
+            <video class="bv-real" id="brainVid" data-d="media/ui/brain_d.mp4" data-m="media/ui/brain_m.mp4" data-pd="media/ui/brain_d.webp" data-pm="media/ui/brain_m.webp" muted playsinline preload="none" aria-label="The real Liberty brain view opening: files, lanes, reports, robots and hooks on a turning brain, sample data"></video>
+            <noscript><img class="bv-real" src="media/ui/brain_d.webp" width="1600" height="992" alt="The real Liberty brain view: files, lanes, reports, robots and hooks on a brain, sample data"></noscript>
+          </div>
+        </article>
+
+        <article class="layer ly-chat" id="lyChat" data-n="02" aria-label="Layer 02, the interface: Liberty Cockpit chat">
+          <div class="lib" id="chat">
+            <div class="lib-bar">
+              <span class="lib-name">LIBERTY <b>COCKPIT</b></span><span class="lib-est">EST. 1964</span>
+              <span class="lib-new">+ CLAUDE</span><span class="lib-new">+ WINDOW</span><span class="lib-new">+ TERMINAL</span><span class="lib-new">+ ASTRA</span>
+              <span class="lib-sp"></span>
+              <span class="lib-chip">Opus 5.5 &middot; HIGH</span><span class="lib-chip ok">&#9679; ENGINE</span><span class="lib-chip ok">ROBOTS ALL GREEN</span><span class="lib-chip">HOME</span><span class="lib-chip gold">IN ACTION &middot; 2</span><span class="lib-chip">BRAIN</span>
+            </div>
+            <div class="lib-tabs"><span class="lib-tab">QUOTES</span></div>
+            <aside class="lib-deck">
+              <p class="lib-h">COMMAND DECK</p>
+              <ul><li><b>/morning-brief</b> today at a glance</li><li><b>/missed-calls</b> who called</li><li><b>/new-job</b> log a job</li><li><b>/quote</b> build the quote</li><li><b>/schedule</b> book the crew</li><li><b>/follow-ups</b> chase open quotes</li><li><b>/invoice</b> bill a finished job</li><li><b>/reviews</b> ask happy customers</li><li><b>/money</b> what came in</li><li><b>/handoff</b> wrap up the day</li></ul>
+              <p class="lib-h">ROBOTS &middot; 6 OF 6</p>
+              <ul class="lib-robots"><li>Text-back<i>4:00p</i></li><li>lead inbox<i>4:10p</i></li><li>Follow-up nudge<i>7:15a</i></li><li>invoice reminders<i>8:00a</i></li><li>review asks<i>9:30a</i></li><li>nightly backup<i>3:45a</i></li></ul>
+            </aside>
+            <div class="lib-main">
+              <p class="lib-frame">QUOTES<span>EST. 1964</span></p>
+              <div class="lib-log" id="libLog">
+                <p class="lib-sys"><b>KEVIN</b><br>Kevin is live. Talk, hit a command on the left, or press Ctrl+B to watch the brain.</p>
+                <div class="lib-you c1"><p class="who">MIKE &middot; 6:02 PM</p><p class="body">Quote the Birch Lane job from yesterday's notes.</p></div>
+                <p class="who lib-kwho c2">KEVIN &middot; 6:02 PM</p>
+                <div class="lib-think c2"><p class="who">KEVIN'S THINKING</p><p class="tx" id="thinkTx">Mike wants the Birch Lane quote. Yesterday's job notes should be in the notes folder. I'll read them, have a helper check the price book for the heater and parts, then write the quote file and a short email to Dana.</p></div>
+                <div class="lib-mach">
+                  <div class="lib-tool c3"><p><b>Read</b> <u>notes\2026-10-11_birch-lane.txt</u></p><p class="out">&#9495; Notes from yesterday, Birch Lane (Dana Whitcomb):<br>- 50 gal gas water heater, 14 years old, leaking at the base<br>- Replace with 50 gal high-efficiency, new expansion tank<br>- Swap the shutoff valve, haul away the old unit</p></div>
+                  <div class="lib-agent c4"><p><span class="tag">PRICE-CHECK</span> check the price book for the heater and parts</p><p class="out"><b>Grep</b> &middot; 50 gal high-efficiency in price-book.csv<br>Price book: 50 gal high-efficiency gas heater, expansion tank, 3/4 in shutoff valve, haul-away fee. All in stock at the supply house. Labor at the standard half-day rate.</p></div>
+                  <div class="lib-diff c5"><p class="dh"><b>&#177; 2026-10-12_birch-lane.md</b> <span class="dpath">halvorsen-plumbing\quotes\</span> <span class="nf">NEW FILE</span><span class="dn">+14 -0</span></p>
+                    <p class="dl">+ # Quote: 14 Birch Lane</p><p class="dl">+ Customer: Dana Whitcomb</p><p class="dl">+ Remove leaking 50 gal gas water heater, haul away</p><p class="dl">+ Install 50 gal high-efficiency gas water heater</p><p class="dl">+ New thermal expansion tank and shutoff valve</p><p class="dl">+ Permit, venting check, test and clean-up</p><p class="dmore">+ 2 MORE LINES</p></div>
+                </div>
+                <p class="lib-answer c6"><b>Quote drafted. Email held for Mike's yes.</b> Total $2,480.00, saved to <u>quotes/2026-10-12_birch-lane.md</u>.</p>
+              </div>
+              <p class="lib-status"><span class="st" id="libStatus">step 3 &middot; writing the quote</span><span class="tm">41s &#8595; 2.3k tokens</span></p>
+              <div class="lib-input"><span class="ph">Talk to Kevin in QUOTES</span><span class="ib">MIC</span><span class="ib">VOICE OFF</span><span class="ib">ASK FIRST</span><span class="ib stop">STOP</span></div>
+            </div>
+            <aside class="lib-rail">
+              <p class="lib-h">WHO'S DOING WHAT &middot; 2</p>
+              <div class="lib-who on"><b>W1 QUOTES</b> <span>drafting the Birch Lane quote</span><i>now</i></div>
+              <div class="lib-who"><b>W1 SCHEDULE</b> <span>checked Thursday's crew</span><i>6 min ago</i></div>
+              <p class="lib-h">THE WIRE &middot; WHO IS TALKING</p>
+              <ul class="lib-wire"><li><i>4:14 PM</i><b>QUOTES</b> pulled yesterday's notes for Birch Lane</li><li><i>4:09 PM</i><b>SCHEDULE</b> Thursday 1 PM slot still open</li><li><i>4:02 PM</i><b>TEXT-BACK</b> sent the approved text-back to a new number</li></ul>
+              <!-- the REAL rail panel, recorded from Liberty (582 x 394 at device scale 2), not a redraw -->
+              <video class="lib-mini-real" id="miniVid" data-src="media/ui/minibrain.mp4" poster="media/ui/minibrain.webp" width="582" height="394" muted loop playsinline preload="none" aria-hidden="true"></video>
+            </aside>
+            <div class="lib-foot"><span>[Opus 5.5]</span><span>ctx 0%</span><span>5h 22%</span><span class="sp"></span><span>ENGINE claude-opus-5-5 &middot; 38 tools &middot; 24 commands</span><span>THEME &middot; BASELINE</span><span>BACKDROP &middot; STARS</span></div>
+          </div>
+          <!-- desktop: as the chat tilts back into the stack it becomes the REAL Liberty screen (4K capture, sample data) -->
+          <img class="lib-real" id="libReal" src="media/ui/liberty-answer.webp" width="2400" height="1350" loading="lazy" decoding="async" alt="The real Liberty Cockpit with the finished Birch Lane quote, sample data">
+        </article>
+
+        <article class="layer ly-models" id="lyModels" data-n="03" aria-label="Layer 03, the models: the real Liberty model picker">
+          <div class="pane pane-models">
+            <img class="picker" src="media/ui/picker.webp" width="1290" height="854" alt="The Liberty Cockpit launch card, Who runs this window: Fable 5.1, Opus 5.5 picked, Sonnet 5.5, Haiku 5.5, Astra and Kimi K3, with the effort row and START." decoding="async">
+          </div>
+        </article>
+
+        <article class="layer ly-skills" id="lySkills" data-n="04" aria-label="Layer 04, skills and robots">
+          <div class="pane pane-skills">
+            <p class="pane-h">Skills</p>
+            <ul class="runs">
+              <li><b>quote-from-notes</b><i>Today 7:14 AM</i><span>Quote drafted, $2,480</span></li>
+              <li><b>lead-reply</b><i>Today 6:32 AM</i><span>2 replies drafted</span></li>
+              <li><b>invoice-reminder</b><i>Today 7:05 AM</i><span>2 reminders drafted</span></li>
+              <li><b>ad-report</b><i>Mon 6:00 AM</i><span>Report written</span></li>
+            </ul>
+            <p class="pane-h">Robots, last night</p>
+            <div class="night" aria-label="Robot timeline from 1 AM to 7 AM">
+              <div class="night-axis"><span>1 AM</span><span>3 AM</span><span>5 AM</span><span>7 AM</span></div>
+              <div class="night-row" style="--x:45%"><b>nightly-backup</b><span>41 files saved</span></div>
+              <div class="night-row" style="--x:62%"><b>lead-check</b><span>3 new leads</span></div>
+              <div class="night-row" style="--x:92%"><b>morning-brief</b><span>brief written</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="layer ly-hooks" id="lyHooks" data-n="05" aria-label="Layer 05, hooks">
+          <div class="pane pane-hooks">
+            <p class="pane-file">.claude/settings.json</p>
+<pre class="code"><code>{
+  "hooks": {
+    "PreToolUse": [{
+      "matcher": "send_email|refund|delete",
+      "hooks": [{ "type": "command",
+        "command": "python hooks/locks.py" }]
+    }]
+  }
+}</code></pre>
+            <p class="pane-h">Live log</p>
+            <ul class="hlog">
+              <li><code>refund $240.00</code><b class="blk">BLOCKED</b></li>
+              <li><code>delete jobs/2025/</code><b class="blk">BLOCKED</b></li>
+              <li><code>send_email &#8594; Dana</code><b class="held">HELD</b></li>
+              <li><code>write drafts/quote.md</code><b>allowed</b></li>
+              <li><code>read PRICES.md</code><b>allowed</b></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <ol class="caps" id="caps" aria-label="KEVIN, layer by layer">
+        <li class="cap" data-n="01"><p class="cap-n">// 01 Brain</p><h3>One set of instructions you own.</h3><p>Keep prices, rules and lessons in plain files. When a price changes, you update it in one place. The quoting instructions point there.</p></li>
+        <li class="cap" data-n="02"><p class="cap-n">// 02 Interface</p><h3>Your work on one screen.</h3><p>Ask for a draft in the Cockpit, see which files the AI used and approve the result. You can ask another model to check the work.</p></li>
+        <li class="cap" data-n="03"><p class="cap-n">// 03 Models</p><h3>Choose the AI you work with.</h3><p>Start with Claude Code or Codex. We check compatibility together before adding another model.</p></li>
+        <li class="cap" data-n="04"><p class="cap-n">// 04 Skills and robots</p><h3>The repeat work, on a timer.</h3><p>Quotes, follow-ups, invoice reminders and ad reports. Robots run the backup overnight and have your morning brief ready when you wake up.</p></li>
+        <li class="cap" data-n="05"><p class="cap-n">// 05 Hooks</p><h3>You decide what goes out.</h3><p>Review each customer message or approve a specific standing reply. We test your approval rules together.</p></li>
+      </ol>
+      <p class="stack-title" id="stackTitle">KEVIN, layer by layer</p>
+    </div>
+    <!-- the dark scene settles back while the paper is laid over it -->
+    <div class="dusk" id="dusk" aria-hidden="true"></div>
+    <p class="stage-sample" id="stageSample">Sample company and sample data</p>
+  </div>
+</section>
+
+<!-- ============ What it is ============ -->
+<section class="sec statement" id="product">
+  <h2 class="st-h">Your business, built into <span class="y">a system you own.</span></h2>
+  <div class="st-row">
+    <p class="lede">I'm Anthony. I built the app and the system that organizes your files. I install it with you, run your first real job beside you and show you how to add the next one yourself. When you need help during your support period, you work directly with me.</p>
+    <div class="st-act">
+      <div class="row-cta"><a class="btn btn-gold" href="mailto:amaisao48@gmail.com?subject=KEVIN%20offer%20build">Book a build</a><a class="btn btn-line" href="#pricing">See pricing</a></div>
+      <p class="teaser">Builds start at $1,500.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ The payoff (2026-11-25): what you have when it's running ============ -->
+<section class="sec payoff" id="payoff" aria-labelledby="payoff-h">
+  <div class="pay-head">
+    <h2 class="t-xl" id="payoff-h">Your week with KEVIN.</h2>
+  </div>
+  <div class="pay-pin" id="payPin">
+    <ol class="pay-leads">
+      <li class="pay pay-lead" data-n="1"><h3>Start with the leads you have.</h3><p>Use an export from your CRM to see which leads need a follow-up. If you want me to build a CRM around the way you sell, I quote that separately.</p></li>
+      <li class="pay pay-lead" data-n="2"><h3>Read the calls you missed.</h3><p>With a separate reception setup, callers can leave the details you need. You can review the summary and decide who to call back.</p></li>
+      <li class="pay pay-lead" data-n="3"><h3>Add the next job yourself.</h3><p>Show KEVIN a good follow-up and ask it to draft the next one from your notes. Check the result, adjust the wording and save the steps for next time.</p></li>
+    </ol>
+    <div class="pay-prog" aria-hidden="true"><span class="pp-n" id="payNum">01</span><span class="pp-bars"><i></i><i></i><i></i></span><span class="pp-of">03</span></div>
+  </div>
+</section>
+
+<!-- ============ Real interfaces ============ -->
+<section class="sec screens" id="screens" aria-label="Real interfaces">
+  <div class="scr-pin">
+    <div class="scr-head">
+      <h2 class="t-l">Real interfaces.</h2>
+      <p class="scr-sub" id="scrSub">Liberty Cockpit, Baseline theme. Sample company.</p>
+      <p class="scr-count" id="scrCount">1 / 3</p>
+    </div>
+    <div class="scr-set" data-sub="Liberty Cockpit. Pick the engine and the effort for each tab." data-n="1 / 3">
+      <figure class="scr"><img src="media/ui/liberty-launch-s.webp" srcset="media/ui/liberty-launch-s-1280.webp 1280w, media/ui/liberty-launch-s.webp 1920w, media/ui/liberty-launch.webp 3840w" sizes="(min-width: 900px) 72vw, 96vw" width="3840" height="2160" loading="lazy" decoding="async" alt="Liberty Cockpit opening a new window: the launch card asks who runs this window."></figure>
+      <div class="lift lift-pick" style="--x:31.4%;--y:32.9%;--w:33.6%"><img class="lift-img" src="media/ui/picker.webp" width="1290" height="854" loading="eager" decoding="async" alt="">
+        <p class="lift-lab">Pick the engine and the effort for each tab</p></div>
+    </div>
+    <div class="scr-set" data-sub="Liberty Cockpit, Baseline theme. Sample company." data-n="1 / 3">
+      <figure class="scr"><img src="media/ui/liberty-chat-s.webp" srcset="media/ui/liberty-chat-s-1280.webp 1280w, media/ui/liberty-chat-s.webp 1920w, media/ui/liberty-chat.webp 3840w" sizes="(min-width: 900px) 72vw, 96vw" width="3840" height="2160" loading="lazy" decoding="async" alt="Liberty Cockpit mid-turn: Kevin's thinking, a Read card, a PRICE-CHECK helper agent and the new quote file as a green diff."></figure>
+      <div class="lift" style="--x:13.9%;--y:25.9%;--w:45.8%"><img class="lift-img" src="media/ui/lift-thinking.webp" width="1759" height="118" loading="lazy" decoding="async" alt="">
+        <div class="pc" aria-hidden="true"><p class="who">KEVIN'S THINKING</p><p>Mike wants the Birch Lane quote. Yesterday's job notes should be in the notes folder. I'll read them, have a helper check the price book for the heater and parts, then write the quote file and a short email to Dana.</p></div>
+        <p class="lift-lab">You ask. Kevin thinks out loud.</p></div>
+      <div class="lift" style="--x:14.6%;--y:42.6%;--w:45.3%"><img class="lift-img" src="media/ui/lift-pricecheck.webp" width="1740" height="200" loading="lazy" decoding="async" alt="">
+        <div class="pc pc-agent" aria-hidden="true"><p><span class="tag">PRICE-CHECK</span> check the price book for the heater and parts</p><p class="out"><b>Grep</b> &middot; 50 gal high-efficiency in price-book.csv<br>Price book: 50 gal high-efficiency gas heater, expansion tank, 3/4 in shutoff valve, haul-away fee. All in stock at the supply house.</p></div>
+        <p class="lift-lab">A helper agent checks the price book</p></div>
+      <div class="lift" style="--x:14.6%;--y:51.9%;--w:45.3%"><img class="lift-img" src="media/ui/lift-diff.webp" width="1740" height="380" loading="lazy" decoding="async" alt="">
+        <div class="pc pc-diff" aria-hidden="true"><p class="dh">&#177; 2026-10-12_birch-lane.md <span class="nf">NEW FILE</span></p><p>+ # Quote: 14 Birch Lane</p><p>+ Customer: Dana Whitcomb</p><p>+ Install 50 gal high-efficiency gas water heater</p><p>+ New thermal expansion tank and shutoff valve</p><p>+ Permit, venting check, test and clean-up</p></div>
+        <p class="lift-lab">The quote, written line by line</p></div>
+    </div>
+    <div class="scr-set" data-sub="Liberty Cockpit. It asks before it sends anything." data-n="1 / 3">
+      <figure class="scr"><img src="media/ui/liberty-perm-s.webp" srcset="media/ui/liberty-perm-s-1280.webp 1280w, media/ui/liberty-perm-s.webp 1920w, media/ui/liberty-perm.webp 3840w" sizes="(min-width: 900px) 72vw, 96vw" width="3840" height="2160" loading="lazy" decoding="async" alt="The real permission check card for an email to Dana, with Allow once and No buttons; the rest of the app is dimmed."></figure>
+      <p class="scr-note">It asks before it sends anything.</p>
+    </div>
+    <div class="scr-set" data-sub="Money Engine Desk. The same engine in my own trading and sales desk." data-n="2 / 3">
+      <figure class="scr"><img src="media/ui/desk-chat-s.webp" srcset="media/ui/desk-chat-s-1280.webp 1280w, media/ui/desk-chat-s.webp 1920w, media/ui/desk-chat.webp 3840w" sizes="(min-width: 900px) 72vw, 96vw" width="3840" height="2160" loading="lazy" decoding="async" alt="Money Engine Desk in its Mission skin: thinking, a plan, two Read cards and a helper agent, with rooms and pings on the right."></figure>
+    </div>
+    <div class="scr-set" data-sub="Game Lab, PS2 menu theme. A real Claude Code terminal." data-n="3 / 3">
+      <figure class="scr"><img src="media/ui/gamelab-s.webp" srcset="media/ui/gamelab-s-1280.webp 1280w, media/ui/gamelab-s.webp 1920w, media/ui/gamelab.webp 3840w" sizes="(min-width: 900px) 72vw, 96vw" width="3840" height="2160" loading="lazy" decoding="async" alt="Game Lab in the PS2 menu theme: a Claude Code session reading STATUS.md and catching up in plain English, with quick moves and tools."></figure>
+      <div class="lift" style="--x:13.3%;--y:40.2%;--w:31.2%"><img class="lift-img" src="media/ui/lift-gl-catchup.webp" width="1200" height="312" loading="lazy" decoding="async" alt="">
+        <div class="pc pc-term" aria-hidden="true"><p>&#9679; Here is where the lab stands.</p><p><b>Cave Runner</b> runs in the browser now. Level 1 and 2 play clean at 60 fps, level 3 drops frames when the lava sprites stack.</p></div>
+        <p class="lift-lab">It catches you up in plain English</p></div>
+      <div class="lift" style="--x:13.3%;--y:54.6%;--w:21.7%"><img class="lift-img" src="media/ui/lift-gl-todos.webp" width="836" height="183" loading="lazy" decoding="async" alt="">
+        <div class="pc pc-term" aria-hidden="true"><p>&#9679; Update Todos</p><p>&#9745; Read the lab status</p><p>&#9632; Profile level 3 of Cave Runner</p><p>&#9744; Match the Star Courier sound routine</p></div>
+        <p class="lift-lab">One-click moves for repeat jobs</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Pricing ============ -->
+<section class="sec pricing" id="pricing">
+  <h2 class="t-xl">Your pricing.</h2>
+  <p class="lede">You keep the Cockpit and own the files I build for you. A department covers one business outcome, like turning property leads into a shortlist. We agree on the work and its price in writing before you pay.</p>
+  <!-- Keep the opening, teaser and plan comparison on the same price schedule. -->
+  <!-- One grid for every screen: the three plans side by side, then only the lines that differ. On phones the row name sits above its three values. -->
+  <table class="ptable" role="table">
+    <caption class="sr">Starter, Full and Partner compared</caption>
+    <thead role="rowgroup"><tr role="row">
+      <th scope="col" role="columnheader" class="ph-lab"><span class="sr">Plan</span></th>
+      <th scope="col" role="columnheader" class="ph"><span class="pn">Starter</span><span class="amt" data-plan="starter">$1,500</span><span class="when">Once. About 2 weeks.</span><span class="tag">I set up one department. You can build out the rest.</span><a class="btn btn-line" href="mailto:amaisao48@gmail.com?subject=KEVIN%20offer%20Starter">Book Starter</a></th>
+      <th scope="col" role="columnheader" class="ph"><span class="pn">Full</span><span class="amt" data-plan="full">$3,500</span><span class="when">Once. About 4 weeks.</span><span class="tag">We build up to 4 departments, with training calls.</span><a class="btn btn-gold" href="mailto:amaisao48@gmail.com?subject=KEVIN%20offer%20Full">Book Full</a></th>
+      <th scope="col" role="columnheader" class="ph"><span class="pn">Partner</span><span class="amt" data-plan="partner">$2,500</span><span class="when">Monthly. 3 months minimum ($7,500). Build included.</span><span class="tag">We meet weekly. I work through your list one job at a time.</span><a class="btn btn-line" href="mailto:amaisao48@gmail.com?subject=KEVIN%20offer%20Partner">Book Partner</a></th>
+    </tr></thead>
+    <tbody role="rowgroup">
+      <tr class="grp" role="row"><th scope="colgroup" colspan="4" role="rowheader">What I build with you</th></tr>
+      <tr role="row"><th scope="row" role="rowheader">Departments I set up with you</th><td role="cell">1 of your choice</td><td role="cell">Up to 4</td><td role="cell">One at a time</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Standard skills I build</th><td role="cell">5</td><td role="cell">Up to 12</td><td role="cell">One at a time</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Scheduled jobs</th><td role="cell">Brief and backup</td><td role="cell">Up to 6 total</td><td role="cell">Agreed routines, one at a time</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Dry run</th><td role="cell">3 days</td><td role="cell">7 days</td><td role="cell">Until agreed tests pass</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Live calls with me</th><td role="cell">Handover call</td><td role="cell">Handover and 2 training calls</td><td role="cell">Weekly on Google Meet</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Help after handover</th><td role="cell">Fixes for 30 days</td><td role="cell">Fixes for 60 days</td><td role="cell">Unlimited requests, one at a time</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">New models, tools and research</th><td role="cell" class="no">Yours to follow, or add care</td><td role="cell" class="no">Yours to follow, or add care</td><td role="cell">Monthly review and approved updates</td></tr>
+    </tbody>
+  </table>
+  <div class="terms scope-terms">
+    <h3>What counts as a standard skill?</h3>
+    <p>One repeatable job using your existing tools and information, with one result we can check together. For example, turn a property flyer into a brief using your criteria. We name each job, its source, format and volume before you pay.</p>
+    <p><strong>Custom software costs extra on every plan.</strong> I quote new apps, data collectors, custom connections, migrations and hosting separately. Approval comes first.</p>
+  </div>
+  <div class="every">
+    <h3>In every plan</h3>
+    <ul>
+      <li>A written list of jobs and tests</li>
+      <li>Your Cockpit, set up with me</li>
+      <li>Shared instructions your AI can read</li>
+      <li>Agreed built-in connections your tools support</li>
+      <li>Your approval before customer messages go out</li>
+      <li>A check of your files and a test of each skill</li>
+      <li>Practice adding your own skills and routines</li>
+      <li>Your files and a video of the walkthrough</li>
+    </ul>
+  </div>
+  <div class="after">
+  <div class="care">
+    <h3>Care plan</h3>
+    <p>After handover, you can keep building on your own. If you want regular help, we meet on Google Meet for 30 minutes each month. Bring your questions. I update your file and skill trackers, check for useful changes and fix jobs that fail our agreed tests under the same conditions. If a provider changes its software, I check the impact and quote any rebuild first.<br><br>Pick one small change each month in a department we already set up together. I can add a skill or improve one. We use one ready source and an existing template for one draft. New departments, connections and scheduled jobs need a separate estimate. Unused work doesn't roll over. Cancel any month.</p>
+    <p class="care-amt"><span class="amt" data-plan="care">$600</span> a month</p>
+  </div>
+  <div class="terms">
+    <h3>Other costs</h3>
+    <p>You pay your AI and software providers directly. Care is optional after Starter or Full, or when you leave Partner.</p>
+    <p>We price voice, reception and private model setup separately. I confirm any extra cost before starting.</p>
+    <a class="build-details" href="#steps">See how the build works</a>
+  </div>
+  </div>
+</section>
+
+<!-- ============ Themes: a compact strip under the real interfaces (A2) ============ -->
+<section class="sec themes" id="themes" aria-labelledby="themes-h">
+  <div class="th-strip">
+    <div class="th-copy">
+      <h2 class="th-h" id="themes-h">One cockpit.<br>Five looks.</h2>
+      <p class="lead">Pick a theme or have one built in your brand colors.</p>
+      <ol class="swatches"><li class="sw" data-i="0" style="--bg:#0b0b0d;--pn:#1c1c1f;--ac:#d9a53a;--tx:#e8e6df"><button type="button" aria-label="Show the Baseline theme"><span class="chips"><i style="background:#0b0b0d"></i><i style="background:#1c1c1f"></i><i style="background:#d9a53a"></i><i style="background:#e8e6df"></i></span><b>Baseline</b></button></li><li class="sw" data-i="1" style="--bg:#060c14;--pn:#0f232a;--ac:#3cb4cc;--tx:#9cfcfc"><button type="button" aria-label="Show the Jarvis theme"><span class="chips"><i style="background:#060c14"></i><i style="background:#0f232a"></i><i style="background:#3cb4cc"></i><i style="background:#9cfcfc"></i></span><b>Jarvis</b></button></li><li class="sw" data-i="2" style="--bg:#040a06;--pn:#0c1911;--ac:#3ce484;--tx:#b8f5cc"><button type="button" aria-label="Show the Phosphor theme"><span class="chips"><i style="background:#040a06"></i><i style="background:#0c1911"></i><i style="background:#3ce484"></i><i style="background:#b8f5cc"></i></span><b>Phosphor</b></button></li><li class="sw" data-i="3" style="--bg:#12150c;--pn:#1e2316;--ac:#e4b46c;--tx:#b4fcb4"><button type="button" aria-label="Show the COD4 theme"><span class="chips"><i style="background:#12150c"></i><i style="background:#1e2316"></i><i style="background:#e4b46c"></i><i style="background:#b4fcb4"></i></span><b>COD4</b></button></li><li class="sw" data-i="4" style="--bg:#efefec;--pn:#dfddd6;--ac:#cc9c3c;--tx:#2a2a2a"><button type="button" aria-label="Show the Concrete theme"><span class="chips"><i style="background:#efefec"></i><i style="background:#dfddd6"></i><i style="background:#cc9c3c"></i><i style="background:#2a2a2a"></i></span><b>Concrete</b></button></li></ol>
+    </div>
+    <!-- Five 3200x1800 shots sit here at once. They are small files but a phone decodes each one to 22 MB of
+         memory to show it 350px wide, 110 MB for the set, which is what made the page crawl on an iPhone. The
+         1280 copies are 3.5 MB each and cannot be told apart at this size. Desktop still picks the full ones.
+         (2026-12-11, the iPhone lag) -->
+    <div class="th-frame"><img class="th-shot" data-i="0" src="media/ui/theme-baseline-full.webp" srcset="media/ui/theme-baseline-1280.webp 1280w, media/ui/theme-baseline-full.webp 3200w" sizes="(min-width:900px) 72vw, 90vw" alt="Liberty Cockpit in the Baseline theme" width="3200" height="1800" loading="lazy" decoding="async"><img class="th-shot" data-i="1" src="media/ui/theme-jarvis-full.webp" srcset="media/ui/theme-jarvis-1280.webp 1280w, media/ui/theme-jarvis-full.webp 3200w" sizes="(min-width:900px) 72vw, 90vw" alt="Liberty Cockpit in the Jarvis theme" width="3200" height="1800" loading="lazy" decoding="async"><img class="th-shot" data-i="2" src="media/ui/theme-phosphor-full.webp" srcset="media/ui/theme-phosphor-1280.webp 1280w, media/ui/theme-phosphor-full.webp 3200w" sizes="(min-width:900px) 72vw, 90vw" alt="Liberty Cockpit in the Phosphor theme" width="3200" height="1800" loading="lazy" decoding="async"><img class="th-shot" data-i="3" src="media/ui/theme-cod4-2-full.webp" srcset="media/ui/theme-cod4-2-1280.webp 1280w, media/ui/theme-cod4-2-full.webp 3200w" sizes="(min-width:900px) 72vw, 90vw" alt="Liberty Cockpit in the COD4 theme" width="3200" height="1800" loading="lazy" decoding="async"><img class="th-shot" data-i="4" src="media/ui/theme-concrete-full.webp" srcset="media/ui/theme-concrete-1280.webp 1280w, media/ui/theme-concrete-full.webp 3200w" sizes="(min-width:900px) 72vw, 90vw" alt="Liberty Cockpit in the Concrete theme" width="3200" height="1800" loading="lazy" decoding="async"><span class="th-name" aria-hidden="true">Baseline</span></div>
+  </div>
+</section>
+
+<!-- ============ Built in KEVIN (see-through gold) ============ -->
+<section class="built" id="built">
+  <div class="built-in">
+    <h2 class="t-xl">This page was built in KEVIN.</h2>
+    <p>I used KEVIN to design and code the page you're reading.</p>
+  </div>
+</section>
+
+<!-- ============ A full marketing team ============ -->
+<section class="sec mkt" id="marketing">
+  <div class="paper-intro">
+    <h2 class="t-xl">I replaced a whole marketing department.</h2>
+    <p class="lede">At my family's flooring company, marketing went first. I still approve what goes out.</p>
+  </div>
+  <dl class="mkt-list">
+    <div><dt>Ads and landing pages</dt><dd>New images and copy to test against our best ad, with a matching page for each offer.</dd></div>
+    <div><dt>Posts and short video</dt><dd>A week of posts from real jobs, plus captioned clips for Reels, TikTok and Shorts. I approve the schedule.</dd></div>
+    <div><dt>Replies and follow-ups</dt><dd>Drafts for new reviews and leads, follow-ups as leads move, and seasonal emails to past customers.</dd></div>
+    <div><dt>Copy review</dt><dd>KEVIN checks emails, proposals and PDFs for wording and file details that give away an AI draft.</dd></div>
+    <div><dt>Reporting</dt><dd>Spend, leads and cost per lead on Monday. At month end I see what worked and what to test next.</dd></div>
+  </dl>
+</section>
+
+
+<!-- ============ It runs whole departments ============ -->
+<section class="sec depts" id="departments">
+  <div class="dp-pin">
+    <div class="dp-head">
+      <h2 class="t-l">Where you can take it.</h2>
+      <p>A department is one area of work with a clear result. In acquisitions, that could mean turning property leads into a shortlist. These examples show where you can go next. I quote custom builds separately.</p>
+    </div>
+    <ol class="dp-index" id="dpIndex" aria-hidden="true">
+      <li>Trading desk</li><li>Lead engine</li><li>Custom CRM</li><li>Web and software studio</li><li>Video and images</li><li>Sales</li><li>Office</li><li>Security</li><li>Legal</li><li>Research</li><li>Customer reception</li><li>Voice</li>
+    </ol>
+    <div class="dp-list">
+      <article class="dp" data-i="0"><div class="dp-card dp-card-chart"><h3>Trading desk</h3><p>It pulls market data, backtests a strategy on past prices, then paper trades it with fake money and grades it every day. Real money moves only on your yes, in your own broker account. I don't promise returns.</p><p class="dp-sk">market-data &middot; backtest &middot; paper-trader &middot; risk-limits</p><svg class="dp-chart" viewBox="0 0 300 90" aria-hidden="true"><path class="pl" d="M0 80 L20 76 L34 78 L52 70 L66 72 L84 63 L98 66 L116 58 L132 61 L150 52 L166 55 L182 46 L200 49 L216 40 L232 43 L250 33 L266 36 L284 24 L300 18"/></svg><p class="dp-note">Sample backtest line, paper money.</p></div></article>
+      <article class="dp" data-i="1"><div class="dp-card"><h3>Lead engine</h3><p>A separately priced collector can bring permitted records into one list, score leads by your rules and draft outreach for approval.</p><p class="dp-sk">list-builder &middot; lead-scoring &middot; owner-match &middot; outreach</p></div></article>
+      <article class="dp" data-i="2"><div class="dp-card"><h3>Custom CRM</h3><p>A separate build, priced around how you sell. Tags update as leads move and start your drip campaigns on their own. You own the code and can change any of it.</p><p class="dp-sk">pipeline &middot; auto-tags &middot; drip-campaigns &middot; lead-inbox</p></div></article>
+      <article class="dp" data-i="3"><div class="dp-card"><h3>Web and software studio</h3><p>You can use KEVIN to work on your own site or commission a separate build. This page came out of one. The domain and hosting stay in your name.</p><p class="dp-sk">design-stack &middot; web-design &middot; custom-apps &middot; publish</p></div></article>
+      <article class="dp" data-i="4"><div class="dp-card"><h3>Video and images</h3><p>It cuts long videos into captioned clips, edits reels and makes product photos and ad images.</p><p class="dp-sk">clip-finder &middot; captions &middot; reel-edit &middot; image-gen</p></div></article>
+      <article class="dp" data-i="5"><div class="dp-card"><h3>Sales</h3><p>Quotes and proposals written from your price book, follow-ups until they answer, and a short summary of every deal.</p><p class="dp-sk">quote-from-notes &middot; proposal &middot; follow-up &middot; deal-summary</p></div></article>
+      <article class="dp" data-i="6"><div class="dp-card"><h3>Office</h3><p>Invoices, payment reminders, the job schedule and the expense log. Your inbox stays sorted with replies drafted, and a morning brief is waiting when you sit down.</p><p class="dp-sk">invoice-reminder &middot; job-schedule &middot; file-organizer &middot; inbox-sort &middot; morning-brief</p></div></article>
+      <article class="dp" data-i="7"><div class="dp-card"><h3>Security</h3><p>It audits your website, your code and your PC setup for weak spots, checks downloads before you run them and flags passwords left out in the open.</p><p class="dp-sk">code-audit &middot; secret-scan &middot; download-check &middot; dependency-check</p></div></article>
+      <article class="dp" data-i="8"><div class="dp-card"><h3>Legal</h3><p>It reads contracts against your rules, flags the clauses that hurt you, tracks renewals and drafts NDAs and policies. A first pass for you and your attorney. It is not legal advice.</p><p class="dp-sk">contract-review &middot; nda-triage &middot; renewal-tracker &middot; policy-draft</p></div></article>
+      <article class="dp" data-i="9"><div class="dp-card"><h3>Research</h3><p>Compare tools, check sources and turn a method you have permission to use into a test for your business.</p><p class="dp-sk">reverse-engineer &middot; watch-reel &middot; deep-research</p></div></article>
+      <article class="dp" data-i="10"><div class="dp-card"><h3>Customer reception</h3><p>An optional setup with its own quote. We agree on the questions callers hear, what gets recorded and when you take over.</p><p class="dp-sk">voice-intake &middot; call-summary &middot; text-back &middot; booking</p></div></article>
+      <article class="dp" data-i="11"><div class="dp-card"><h3>Voice <span class="tagq">Add-on</span></h3><p>Talk to it out loud at your desk and it talks back. Mine answers to "Hey Kevin." Add it once yours has run for 30 days.</p><p class="dp-sk">wake-word &middot; voice-reply</p></div></article>
+    </div>
+  </div>
+  <div class="wall" id="wall">
+    <ul class="wall-grid" id="wallGrid">
+      <li>Quotes from job notes</li><li>Invoice reminders</li><li>Review asks</li><li>Ad spend reports</li><li>Morning briefs</li><li>Content calendars</li><li>Investor updates</li><li>Permit deadlines</li><li>Bid comparisons</li><li>Showing follow-ups</li><li>Market briefs</li><li>Supplier price checks</li><li>Crew schedules</li><li>Proposal decks</li><li>Website changes</li><li>Video edits</li><li>Spreadsheet cleanup</li><li>Listing descriptions</li>
+    </ul>
+    <p class="wall-line">If the work repeats and lives on a computer, it can become a skill.</p>
+  </div>
+</section>
+
+<!-- ============ The reel feature ============ -->
+<section class="sec reel" id="reel">
+  <h2 class="t-xl">Show KEVIN the job you have in mind.</h2>
+  <p class="lede">Describe a task or share a recording you have permission to use. Ask KEVIN to walk you through a way to try it. If you want me to build it, we agree on the scope first.</p>
+  <div class="film" id="film" role="img" aria-label="Frames from real KEVIN screens, read one by one"><span><img src="media/frames/f0.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:01</i></span><span><img src="media/frames/f1.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:02</i></span><span><img src="media/frames/f2.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:04</i></span><span><img src="media/frames/f3.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:06</i></span><span><img src="media/frames/f4.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:08</i></span><span><img src="media/frames/f5.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:09</i></span><span><img src="media/frames/f6.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:11</i></span><span><img src="media/frames/f7.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:13</i></span><span><img src="media/frames/f8.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:15</i></span><span><img src="media/frames/f9.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:16</i></span><span><img src="media/frames/f10.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:18</i></span><span><img src="media/frames/f11.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>0:20</i></span></div>
+  <ol class="steps3">
+    <li><p class="s-n">1</p><h3>Send the reel</h3><p>Drop the link in a chat: Instagram, TikTok, YouTube or your own screen recording.</p></li>
+    <li><p class="s-n">2</p><h3>Read the footage</h3><p>It pulls the frames and the transcript, then reads both.</p></li>
+    <li><p class="s-n">3</p><h3>Try it on a sample</h3><p>Check the result on a familiar job before you put it to work.</p></li>
+  </ol>
+</section>
+
+<!-- ============ Built on studied practice (2026-11-25) ============ -->
+<section class="sec studied" id="studied" aria-labelledby="studied-h">
+  <div class="std-head">
+    <h2 class="t-xl" id="studied-h">How it's built.</h2>
+    <p class="lede">I built a tool that turns our interview into a set of linked text files for your business. You work through the Cockpit in plain English. You can open the files whenever you want.</p>
+  </div>
+  <dl class="std-nums">
+    <div><dt>workflows</dt><dd data-to="13">13</dd></div>
+    <div><dt>graded practices</dt><dd data-to="26">26</dd></div>
+    <div><dt>catalogued patterns</dt><dd data-to="66">66</dd></div>
+    <div><dt>systems graded</dt><dd data-to="19">19</dd></div>
+  </dl>
+  <div class="std-grid">
+    <article class="std"><h3>One set of instructions.</h3><p>The files use Markdown, a simple way to write headings and lists. They tell your AI what its job is, where the facts live and when to ask you. You can switch between supported models without teaching each one your business again.</p></article>
+    <article class="std"><h3>How I check your setup.</h3><p>I grade the files against 26 practices. Can the AI find the current price sheet? What happens if two records disagree? I test a real example with you so you can see where it stops for your approval.</p></article>
+    <article class="std"><h3>I keep doing the research.</h3><p>Every week I look for better ways to organize the files and run the work. I test changes in my own businesses first. On Care and Partner, I review your setup monthly. I apply small updates you approve to the tools already in place. New connections get their own estimate.</p></article>
+  </div>
+  <p class="std-fine">I study published work from OpenAI, Stripe and Vercel. None of these companies endorse KEVIN.</p>
+</section>
+
+<!-- ============ Open the folder ============ -->
+<section class="sec files" id="files" aria-label="Open the folder and the skill library">
+  <h2 class="t-xl">Open the folder.</h2>
+  <p class="lede">Here are sample files from a plumbing business. Start with the instructions, then open the skill to see where the AI looks for a price.</p>
+  <div class="ide">
+    <div class="ide-tabs" role="tablist" aria-label="Files">
+      <button role="tab" id="ft0" aria-controls="fp0" aria-selected="true">CLAUDE.md</button>
+      <button role="tab" id="ft1" aria-controls="fp1" aria-selected="false" tabindex="-1">LESSONS.md</button>
+      <button role="tab" id="ft2" aria-controls="fp2" aria-selected="false" tabindex="-1">SKILL.md</button>
+      <button role="tab" id="ft3" aria-controls="fp3" aria-selected="false" tabindex="-1">settings.json</button>
+      <button role="tab" id="ft4" aria-controls="fp4" aria-selected="false" tabindex="-1">locks.py</button>
+    </div>
+    <div class="ide-body">
+      <div class="fpane" role="tabpanel" id="fp0" aria-labelledby="ft0"><p class="fwhy">The starting instructions for Claude. They point to the right files for each job.</p>
+<pre><code><span class="h"># HALVORSEN PLUMBING: operating system</span>
+You run the office for Halvorsen Plumbing. Read this first, every session.
+
+<span class="h">## On startup</span>
+1. Read brain/00_STATUS.md, then the brain file for today's job.
+2. Read the newest 10 lines of brain/LESSONS.md.
+
+<span class="h">## Laws</span>
+1. Nothing reaches a customer without Mike's yes.
+2. Prices come from brain/PRICES.md. Never invent one.
+3. Every lesson goes in brain/LESSONS.md the day it happens.
+
+<span class="h">## Voice</span>
+Plain English. Short sentences. Sign texts "Mike, Halvorsen Plumbing".</code></pre></div>
+      <div class="fpane" role="tabpanel" id="fp1" aria-labelledby="ft1"><p class="fwhy">The memory. Each correction becomes a dated line, and the newest lessons get read at the start of every session.</p>
+<pre><code><span class="h"># LESSONS (newest last)</span>
+- 2026-10-03: Water heater quotes need the permit line.
+  Added to quote-from-notes.
+- 2026-10-09: Brennan pays on the 15th. Reminders wait
+  until the 16th.
+- 2026-10-12: Dana prefers texts after 5 PM.
+  lead-reply now checks LEADS.md for a contact preference.</code></pre></div>
+      <div class="fpane" role="tabpanel" id="fp2" aria-labelledby="ft2"><p class="fwhy">A skill. One repeat job, written as steps the AI follows. Skills get rewritten when a lesson shows a better way.</p>
+<pre><code>---
+name: quote-from-notes
+description: Turn a job's notes and photos into a priced
+  quote draft. Use when Mike says "quote" plus a job name.
+---
+1. Read jobs/&lt;job&gt;/notes.md and any photos.
+2. Price every line from brain/PRICES.md. Flag anything
+   with no price.
+3. Add permit and haul-away when the job replaces equipment.
+4. Save the draft to drafts/quotes/. Never send it.
+5. Show Mike the total and the lines he should check.</code></pre></div>
+      <div class="fpane" role="tabpanel" id="fp3" aria-labelledby="ft3"><p class="fwhy">A hook. This tells KEVIN to run a check before the AI sends, refunds or deletes anything.</p>
+<pre><code>{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "send_email|send_text|refund|delete_file",
+        "hooks": [
+          { "type": "command", "command": "python hooks/locks.py" }
+        ]
+      }
+    ]
+  }
+}</code></pre></div>
+      <div class="fpane" role="tabpanel" id="fp4" aria-labelledby="ft4"><p class="fwhy">The lock itself. Plain code. When it exits with code 2, the action stops and the AI gets told why.</p>
+<pre><code>"""Runs before the AI acts. Exit code 2 stops the action."""
+import json, sys
+from approvals import approved
+
+call = json.load(sys.stdin)
+tool = call["tool_name"]
+
+if tool in ("refund", "delete_file"):
+    print("Money moves and deletions are locked.", file=sys.stderr)
+    sys.exit(2)
+
+if tool.startswith("send_") and not approved(call):
+    print("Held: customer messages wait for Mike's yes.", file=sys.stderr)
+    sys.exit(2)</code></pre></div>
+    </div>
+  </div>
+  <div class="skills" id="skills">
+  <h2 class="t-xl">Skills are the part that keeps growing.</h2>
+  <p class="lede">Say you already use KEVIN to draft quotes. You can ask it to help you turn a finished quote into a follow-up draft. Show it one you like, test the next one together and keep the steps that worked. I'll show you how during handover.</p>
+  </div>
+</section>
+
+
+<!-- ============ Interview to handover ============ -->
+<section class="sec timeline" id="steps">
+  <div class="paper-intro">
+    <h2 class="t-xl">Interview to handover.</h2>
+    <p class="lede">This is the Full build. Starter follows the same steps in about 2 weeks. With Partner, I stay on after handover.</p>
+  </div>
+  <ol class="tl">
+    <li><p class="tl-w">Week 1</p><h3>Interview</h3><p>Show me a recent job and where you lost time.</p></li>
+    <li><p class="tl-w">Week 1</p><h3>Blueprint</h3><p>Your shape, rules and first skills. You approve them before anything gets built.</p></li>
+    <li><p class="tl-w">Weeks 2 and 3</p><h3>Build</h3><p>I set up your workspace and test each job on examples you approve.</p></li>
+    <li><p class="tl-w">Week 3 or 4</p><h3>Dry run</h3><p>KEVIN runs next to you. Drafts only, nothing leaves.</p></li>
+    <li><p class="tl-w">Handover</p><h3>Yours</h3><p>A recorded walkthrough and every custom file I built. You own them.</p></li>
+  </ol>
+</section>
+
+<!-- ============ Founder ============ -->
+<section class="letter" id="founder" aria-labelledby="founder-h">
+  <article class="sheet" id="sheet">
+    <h2 class="sheet-h" id="founder-h">Why I built KEVIN.</h2>
+    <div class="sheet-body">
+      <p>I started by copying my entire screen and pasting it into Claude. That stunk.</p>
+      <p>I started keeping instructions in plain text files so I could pick up where I left off. Then I built the Cockpit so I could see the work, check the files and make decisions from one screen.</p>
+      <p>That took hundreds of hours: red eyes at 2 am, obstacles to get past and some nervous nights.</p>
+      <p>I run my family's flooring company on it: leads, quotes, follow-ups, ad reports and the nightly backup. I also run a paper trading desk and the lead map for a commercial brokerage on it. It replaced a whole marketing department for me.</p>
+      <p>My brother Phil was my first client. He texted me this:</p>
+      <figure class="txt">
+        <blockquote><p>FYI- I think I'm almost done building the most insane real estate sales system with the set up you gave me. I think I'm about to fly by everyone in the next 3-6 months, I'll show you</p></blockquote>
+        <figcaption>Phil Maisano, real estate</figcaption>
+      </figure>
+      <p>I built a custom trading terminal for my good friend Timmy and taught him how these AI systems work. His text:</p>
+      <figure class="txt">
+        <blockquote id="timmyShort"><p>Bahaha it's late brother ... We getting money I'm bout to go live with real accounts when I get back.</p></blockquote>
+
+<figcaption>Timmy, custom trading terminal</figcaption>
+      </figure>
+      <p>I'm not a software salesperson. I've seen how much demand is out there, and I'm confident this system can help a lot of people get a serious edge in the AI game.</p>
+      <p>I build yours from the same parts, and you own every file.</p>
+    </div>
+    <footer class="sign">
+      <img src="media/headshot_square.jpg" srcset="media/headshot_square-256.webp 256w, media/headshot_square.jpg 800w" sizes="64px" width="400" height="400" loading="lazy" decoding="async" alt="Anthony Maisano">
+      <div><p class="sign-name">Anthony Maisano</p><p class="sign-line">I build every KEVIN myself.</p></div>
+    </footer>
+  </article>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec faq" id="faq">
+  <h2 class="t-xl">Questions.</h2>
+  <div class="qa">
+    <details><summary>Do I need to know how to code?</summary><p>No. You ask in plain English. The walkthrough covers every button.</p></details>
+    <details><summary>Which AI models can I use?</summary><p>I work with Claude Code and ChatGPT through Codex. We check your computer, accounts and the tools you want to use before we agree on the setup.</p></details>
+    <details><summary>Can I run a private model on my computer?</summary><p>We can check your hardware and what you want to run locally. I quote that setup separately.</p></details>
+    <details><summary>Can it replace my CRM?</summary><p>If your current CRM works well, I start there. We can use an export or an agreed built-in connection. Building a replacement or syncing new data automatically is a separate project, even on Partner.</p></details>
+    <details><summary>Why pay you for files I could build myself?</summary><p>You could. I did, and it cost hundreds of hours and a lot of nights at 2 AM to work out what actually holds up. You are paying to skip that part and to start with a system shaped around your business instead of getting there in month six. Everything I build is yours, in plain files, so you can carry on without me whenever you like.</p></details>
+    <details><summary>Will it send anything on its own?</summary><p>No. It drafts and waits. You approve each message before it goes out, or you approve one standing reply, like the missed-call text-back, and it sends only that.</p></details>
+    <details><summary>Who sees my data?</summary><p>I work with the files you authorize for setup and delete my working copy at handover. Your AI provider may process the prompts and files you use. We review account settings and backup access together. If you want me to troubleshoot later, you choose what to share.</p></details>
+    <details><summary>What if something breaks?</summary><p>You work directly with me. I fix anything I built that stops passing our agreed tests under the same conditions. That's included for 30 days after Starter handover, 60 days after Full, and while you're on Care or Partner. If a provider changes its software or you want a different result, we agree on the next step and any cost first.</p></details>
+    <details><summary>What does unlimited mean on Partner?</summary><p>Send as many requests as you like. We agree on the initial build first. The queue includes standard skills and scheduled routines using your existing tools. I work on one approved job at a time in the order you choose. There's no fixed number of completions per week. Custom development still needs a separate quote. After the first three months you can pause, cancel or switch to Care each month. You keep the finished work. Partner support ends when the plan stops.</p></details>
+    <details><summary>Can I keep building without a monthly plan?</summary><p>Yes. I show you how to add your own skills and organize another department. Care covers a 30-minute monthly call, checks, fixes and one small skill or improvement in a department we already set up together. For example, I can turn your existing deal brief into a draft email. Setting up a new sales department is separate.</p></details>
+  </div>
+</section>
+
+<!-- ============ Final call ============ -->
+<section class="final" id="final">
+  <h2 class="t-xl">Close the chat window.</h2>
+  <p class="lede">Tell me about one job you do every week. We'll look at an example together and work out what you'd like to do yourself and where you'd like my help.</p>
+  <a class="btn btn-gold btn-big" href="mailto:amaisao48@gmail.com?subject=KEVIN%20offer%20build">Book a build</a>
+</section>
+</main>
+
+<footer class="foot">
+  <p>KEVIN, built by Anthony Maisano. You own the files. <a class="foot-link" href="privacy-8e71b1416a39024c5d.html">Privacy</a></p>
+  <p class="foot-word" aria-hidden="true">KEVIN</p>
+</footer>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/ScrambleTextPlugin.min.js" defer></script>
+<script src="js/brain-data.js" defer></script>
+<script src="js/brain.js" defer></script>
+<script src="js/sky.js?v=f21d639c4c" defer></script>
+<script src="flow.js?v=cbf6f3baf1" defer></script>
+<script src="paper.js" defer></script>
+</body>
+</html>
