@@ -75,6 +75,8 @@ html:not(.js) .payoff .pay-lead{padding:34px 0 30px}
 
 /* ---------- the letter: a real sheet, the two texts set inside it ---------- */
 .sheet .sign{border-top:0;padding-top:8px}
+.sheet .sign img{width:clamp(72px,22vw,112px);height:auto;aspect-ratio:1;flex:none}
+@media(max-width:359px){.sheet .sign{gap:10px}.sheet .sign-name{font-size:16px}}
 .sheet .txt{margin:-2px 0 1.5em;padding:2px 0 2px 16px;border-left:2px solid var(--gold);max-width:34em}
 .sheet .txt blockquote{margin:0;font-size:16px;line-height:1.5;font-weight:450;color:#2b2a26}
 .sheet-body .txt blockquote p{margin:0;font-size:inherit;line-height:inherit}
