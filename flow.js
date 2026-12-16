@@ -7,17 +7,6 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   /* ---------- works in every mode ---------- */
-  // the big KEVIN at the foot of the page: sized to the width of the screen, centred (2026-10-16: it ran off the right)
-  function fitFoot() {
-    var f = document.querySelector('.foot-word'); if (!f) return;
-    f.style.fontSize = '100px';
-    var r = document.createRange(); r.selectNodeContents(f);
-    var w = r.getBoundingClientRect().width, avail = f.clientWidth * 0.94;
-    if (w > 0) f.style.fontSize = (100 * avail / w) + 'px';
-  }
-  fitFoot();
-  if (document.fonts) document.fonts.ready.then(fitFoot);
-  window.addEventListener('resize', fitFoot);
   buildTicks();
   setupTabs();
   setupIdeas();
@@ -950,18 +939,8 @@
     }));
     var builtTw = gsap.fromTo('#built', { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.inOut', scrollTrigger: { trigger: '#built', start: 'top 92%', end: 'top 40%', scrub: true } });
     others.push(builtTw.scrollTrigger);
-    // studied practice (2026-11-25): the four figures roll up like HOME's as they come on screen, both ways.
-    // The real numbers are written in the page; this only counts up to them.
-    $$('.std-nums dd[data-to]').forEach(function (d) {
-      var to = +d.getAttribute('data-to');
-      var paint = function (self) { d.textContent = self.progress >= 0.999 ? String(to) : String(Math.round(to * self.progress)); };
-      others.push(ScrollTrigger.create({
-        trigger: '.std-nums', start: 'top 90%', end: 'top 60%', scrub: true,
-        onUpdate: paint, onRefresh: paint,
-        onLeave: function () { d.textContent = String(to); }
-      }));
-    });
-    var fw = gsap.fromTo('.foot-word', { yPercent: 40 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.foot', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+    // Finish the wordmark before the final pixel, even on fractional viewport heights.
+    var fw = gsap.fromTo('.foot-word', { yPercent: 40 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.foot', start: 'top bottom', end: 'bottom bottom+=10', scrub: true } });
     others.push(fw.scrollTrigger);
   }
 
