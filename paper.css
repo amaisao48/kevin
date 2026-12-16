@@ -224,3 +224,4 @@ html:not(.js) .payoff .pay-lead{padding:34px 0 30px}
 .foot p:first-child{padding-inline:var(--pad)}
 .foot .foot-word{display:block;width:100%;height:18.5vw;margin:clamp(20px,3vw,52px) 0 0;color:var(--ink)}
 @media(max-width:700px){.foot .foot-word{height:23vw}}
+@media(min-width:900px){#steps h2{font-size:min(4.75vw,64px)}}
