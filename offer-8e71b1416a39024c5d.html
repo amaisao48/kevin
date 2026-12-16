@@ -27,8 +27,12 @@
     var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (/[?&]still\b/.test(location.search)) rm = true;
     document.documentElement.className = rm ? 'still' : 'js';
+    // Shared offer links used to open at pricing. Clear that jump only on entry.
+    if (location.hash === '#pricing') {
+      history.replaceState(history.state, '', location.pathname + location.search);
+    }
     // the page always opens on its first line: no restored scroll position halfway into the 3D scene (2026-10-16)
-    if (!rm && 'scrollRestoration' in history && !location.hash) { history.scrollRestoration = 'manual'; window.scrollTo(0, 0); }
+    if ('scrollRestoration' in history && !location.hash) { history.scrollRestoration = 'manual'; window.scrollTo(0, 0); }
   })();
 </script>
 <link rel="stylesheet" href="scheme.css?v=8befb2e52b">
