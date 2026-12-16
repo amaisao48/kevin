@@ -20,6 +20,7 @@
   window.addEventListener('resize', fitFoot);
   buildTicks();
   setupTabs();
+  setupIdeas();
   var brain = null, mini = null, liftMini = null;
   if (window.KVBrainView) {
     // layer 01 is the real brain recording: plays when the layer comes forward, holds its last frame after
@@ -122,8 +123,8 @@
     clearTimeout(rT);
     rT = setTimeout(function () {
       var w = window.innerWidth, h = window.innerHeight;
-      // the pinned stage ignores small height changes (a phone's toolbar sliding); the departments re-measure on any
-      if (Math.abs(w - lastW) < 2 && Math.abs(h - lastH) < 160) { if (lastW) layoutDepts(); return; }
+      // the pinned stage ignores small height changes (a phone's toolbar sliding)
+      if (Math.abs(w - lastW) < 2 && Math.abs(h - lastH) < 160) return;
       var keep = stageST ? (window.scrollY - stageST.start) / Math.max(1, stageST.end - stageST.start) : 0;
       buildAll();
       if (stageST && keep > 0 && keep < 1) window.scrollTo(0, stageST.start + keep * (stageST.end - stageST.start));
@@ -143,7 +144,6 @@
     buildPayoff();
     buildScreens();
     buildThemesScroll();
-    buildDepts();
     buildSmall();
     ScrollTrigger.refresh();
   }
@@ -775,7 +775,7 @@
       var opens = i === 0 && $('.lift-pick', s);
       if (opens) { tl.fromTo(s, { autoAlpha: 1, y: 0 }, { autoAlpha: 1, y: 0, duration: 0.01 }, 0); t += 0.05; }
       else { tl.fromTo(s, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out' }, t); t += 0.6; }
-      var note = $('.scr-note', s);
+      var note = $('.lift-permission', s) ? null : $('.scr-note', s);
       if (note && phone) { tl.fromTo(s, { y: 0 }, { y: -G, duration: 0.4 }, t); t += 0.9; tl.fromTo(s, { y: -G }, { y: 0, duration: 0.3 }, t); }
       else if (note) t += 0.8;
       $$('.lift', s).forEach(function (l) {
@@ -785,8 +785,11 @@
           // and shrinks into place, so it is never blown up.
           var sw = s.offsetWidth, sh = s.offsetHeight, px = parseFloat(l.style.getPropertyValue('--x')) / 100,
             py = parseFloat(l.style.getPropertyValue('--y')) / 100, pw = parseFloat(l.style.getPropertyValue('--w')) / 100;
-          var rw = sw * pw, rh = rw * 854 / 1290, dpr = Math.min(3, window.devicePixelRatio || 1);
-          var S = Math.max(1, Math.min(window.innerWidth * (phone ? 0.94 : 0.84) / rw, window.innerHeight * (phone ? 0.5 : 0.62) / rh, 1290 / (rw * dpr)));
+          var permission = l.classList.contains('lift-permission');
+          var rw = sw * pw, rh = rw * (permission ? 636 / 1044 : 854 / 1290);
+          var dpr = Math.min(3, window.devicePixelRatio || 1);
+          var nativeWidth = permission ? 1044 : 1290;
+          var S = Math.max(1, Math.min(window.innerWidth * (phone ? 0.94 : 0.84) / rw, window.innerHeight * (phone ? 0.5 : 0.62) / rh, nativeWidth / (rw * dpr)));
           gsap.set(l, { position: 'absolute', left: sw / 2 - rw * S / 2, top: sh / 2 - rh * S / 2, width: rw * S, right: 'auto', margin: 0, transformOrigin: '50% 50%' });
           var tx = sw * px + rw / 2 - sw / 2, ty = sh * py + rh / 2 - sh / 2;
           tl.fromTo(l, { autoAlpha: 1, x: 0, y: 0, scale: 1 }, { autoAlpha: 1, x: 0, y: 0, scale: 1, duration: 0.01 }, 0);
@@ -896,58 +899,47 @@
     }));
   }
 
-  /* =================== DEPARTMENTS =================== */
-  function layoutDepts() {
-    var pin = $('.dp-pin'), dps = $$('.dp'), cards = $$('.dp-card'), idxEl = $('#dpIndex');
-    // the visible screen, not the pin's own box (a pinned scene keeps its old height when a phone toolbar slides in)
-    var W = pin.clientWidth, H = Math.min(pin.clientHeight, window.innerHeight), wide = W >= 900;
-    $('#departments').classList.toggle('dp-short', H < 560);   // a phone on its side: a compact card
-    var pad = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pad')) || 20;
-    var aL = wide ? pad + 220 : pad, aR = W - pad, aW = aR - aL;
-    // measure with everything laid out, then put each department back the way the timeline had it
-    var was = dps.map(function (d) { return [d.style.opacity, d.style.visibility]; });
-    gsap.set(dps, { autoAlpha: 1 });
-    // the cards: one width, one height (the tallest), one place
-    var cw = wide ? Math.min(760, aW) : aW;
-    cards.forEach(function (c) { c.style.left = (aL + (aW - cw) / 2) + 'px'; c.style.right = 'auto'; c.style.width = cw + 'px'; c.style.minHeight = ''; c.style.top = '0px'; });
-    var ch = 0; cards.forEach(function (c) { ch = Math.max(ch, c.offsetHeight); });
-    var heading = wide ? $('.dp-head', pin) : idxEl;
-    var belowHeading = heading.getBoundingClientRect().bottom - pin.getBoundingClientRect().top + 16;
-    var cTop = Math.max(belowHeading, belowHeading + (H - belowHeading - ch) * .42);
-    cards.forEach(function (card) {
-      // phones: each card is as tall as its words, so a short department is not a tall empty box (2026-11-26)
-      card.style.minHeight = wide ? ch + 'px' : '';
-      card.style.top = cTop + 'px';
+  // One chooser in the page flow, with a native picker on small screens.
+  // If scripts are unavailable, the same examples remain readable as a list.
+  function setupIdeas() {
+    var root = $('#departments'), list = $('#ideaIndex'), menu = $('#ideaChoice');
+    var examples = $$('.idea', root), active = 0;
+    var buttons = examples.map(function (example, i) {
+      var title = $('h3', example).firstChild.textContent.trim();
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = title;
+      button.setAttribute('aria-controls', example.id);
+      button.addEventListener('click', function () { select(i); });
+      list.appendChild(button);
+      menu.add(new Option(title, String(i)));
+      return button;
     });
-    dps.forEach(function (d, i) { d.style.opacity = was[i][0]; d.style.visibility = was[i][1]; });
+    function select(i) {
+      active = (i + examples.length) % examples.length;
+      examples.forEach(function (el, j) {
+        el.hidden = j !== active;
+        buttons[j].setAttribute('aria-pressed', String(j === active));
+      });
+      menu.selectedIndex = active;
+      $('#ideaCount').textContent = (active + 1) + ' / ' + examples.length;
+    }
+    menu.addEventListener('change', function () { select(menu.selectedIndex); });
+    $('#ideaPrev').addEventListener('click', function () { select(active - 1); });
+    $('#ideaNext').addEventListener('click', function () { select(active + 1); });
+    list.addEventListener('keydown', function (e) {
+      var pos = buttons.indexOf(e.target);
+      if (pos < 0) return;
+      var keys = {ArrowLeft:pos - 1, ArrowRight:pos + 1, ArrowUp:pos - 2, ArrowDown:pos + 2, Home:0, End:buttons.length - 1};
+      if (!Object.prototype.hasOwnProperty.call(keys, e.key)) return;
+      e.preventDefault();
+      select(keys[e.key]);
+      buttons[active].focus();
+    });
+    select(0);
+    root.classList.add('interactive');
   }
 
-  function buildDepts() {
-    var sec = $('#departments'), dps = $$('.dp', sec), idx = $$('#dpIndex li');
-    layoutDepts();
-    gsap.set(dps, { autoAlpha: 0 });
-    var tl = gsap.timeline({ defaults: { ease: 'none' } }), t = 0;
-    dps.forEach(function (d, i) {
-      var card = $('.dp-card', d);
-      if (i === 0) {
-        // the first department is already in place when the section arrives (the menu link lands on it, not on an empty scene)
-        gsap.set(d, { autoAlpha: 1 }); gsap.set(card, { y: 0, autoAlpha: 1 });
-        t += 0.8; tl.fromTo(d, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.2 }, t); t += 0.1;
-        return;
-      }
-      tl.fromTo(d, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15 }, t);
-      tl.fromTo(card, { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.4, ease: 'power2.out' }, t + 0.2);
-      t += 1.0;
-      if (i < dps.length - 1) { tl.fromTo(d, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.2 }, t); t += 0.1; }
-    });
-    tl.to({}, { duration: 0.3 }, t);
-    var st = ScrollTrigger.create({
-      id: 'departments', trigger: '.dp-pin', start: 'top top', end: '+=' + Math.round(dps.length * window.innerHeight * 0.56), pin: '.dp-pin', scrub: SCRUB, animation: tl
-    });
-    function mark() { var i = Math.min(dps.length - 1, Math.floor((tl.time() + 0.2) / 1.1)); idx.forEach(function (li, j) { li.classList.toggle('on', j === i); }); }
-    tl.eventCallback('onUpdate', mark); mark();
-    others.push(st);
-  }
 
   /* =================== SMALL SCENES =================== */
   function buildSmall() {

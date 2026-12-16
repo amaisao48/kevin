@@ -1,0 +1,60 @@
+/* A close-up of the actual email prompt sits directly over its screenshot. */
+.lift-permission{display:none}
+.js .scr-set .lift-permission{display:block;aspect-ratio:1044/636;overflow:hidden;background:#100e0f}
+.js .lift-permission img{position:absolute;width:367.8161%;max-width:none;height:auto;top:50%;left:50%;transform:translate(-50%,-50%)}
+.js .scr-set:has(.lift-permission) .scr-note{display:none}
+.ideas{padding-block:clamp(46px,6vw,88px)}
+.ideas h2{max-width:none;font-size:clamp(34px,5.6vw,84px);line-height:1.04;letter-spacing:-.052em;text-wrap:balance}
+.ideas .lede{margin:14px 0 30px;max-width:66ch}
+.idea-index,.idea-tap,.idea-turn{display:none}
+.ideas .idea{border-top:1px solid var(--line2);padding-block:22px}
+.ideas .idea[hidden]{display:none}
+.idea h3{font:780 clamp(27px,3.3vw,47px)/1.1 var(--sans);letter-spacing:-.04em;text-wrap:balance}
+.idea h3 .tagq{vertical-align:middle;letter-spacing:0}
+.idea p{font:450 clamp(16px,1.25vw,19px)/1.48 var(--sans);color:var(--secondary);margin-top:14px;text-wrap:pretty}
+.idea blockquote{margin:24px 0 0;padding-left:16px;border-left:3px solid var(--gold);font:580 clamp(17px,1.52vw,22px)/1.36 var(--sans);letter-spacing:-.015em;text-wrap:pretty}
+.idea blockquote span{display:block;color:var(--mute);font-size:14px;margin-bottom:6px;letter-spacing:0}
+.idea-desk{min-width:0}
+.interactive .idea-desk{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(28px,5vw,88px);align-items:start}
+.interactive .idea-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.idea-index button{display:flex;align-items:center;justify-content:space-between;gap:5px;background:transparent;color:var(--secondary);text-align:left;border:0;border-top:1px solid var(--line2);padding:12px 4px;min-height:55px;font:580 clamp(16px,1.25vw,20px)/1.22 var(--sans);cursor:pointer}
+.idea-index button[aria-pressed=true]{box-shadow:inset 0 2px var(--gold);border-color:var(--gold);color:#b22f0b}
+.idea-index button[aria-pressed=true]::after{content:"";width:10px;height:10px;flex:none;margin-right:4px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
+.idea-index button:hover,.idea-turn button:hover{color:#ad2907;background:var(--paper)}
+.ideas :is(button,select):focus-visible{outline:3px solid #165bb0;outline-offset:2px}
+.interactive .idea-read{background:var(--paper);border-top:3px solid var(--gold);padding:clamp(18px,2.75vw,40px);align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.interactive .idea{padding:0;border:0}
+.interactive .idea-turn{display:flex;align-items:center;gap:10px;margin-top:22px;padding-top:10px;border-top:1px solid var(--line2);color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums}
+.idea-turn span{margin-right:auto}
+.idea-turn button{display:grid;place-items:center;min-width:44px;height:44px;border:1px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer}
+.idea-turn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+@media(min-width:940px){.interactive .idea-read{min-height:385px}}
+@media(max-width:939px){
+  .interactive .idea-desk{display:block}
+  .interactive .idea-index{display:none}
+  .interactive .idea-tap{display:block;width:100%;height:52px;border:1px solid var(--line2);color:var(--ink);font:600 17px/1.25 var(--sans);background:var(--bg);padding:0 12px;border-radius:0}
+  .ideas .lede{margin:12px 0 20px;font-size:16px}
+  .interactive .idea-read{padding:20px}
+  .idea-turn button{background:white}
+}
+@media(prefers-reduced-motion:no-preference){
+  .interactive .idea:not([hidden]){animation:idea-in .22s ease-out}
+  @keyframes idea-in{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+}
+.sheet-body .mission{margin:1.3em 0 .45em;font:760 clamp(24px,2.3vw,31px)/1.15 var(--sans);letter-spacing:-.03em}
+
+/* Keep the longer founder letter within narrow viewports during its entrance. */
+@media(max-width:600px){
+  .js .sheet.pl-wait:not(.pl-in):not(.pl-now){transform:translate3d(0,48px,0)}
+  .interactive .idea h3{font-size:24px}
+}
+.idea h3 .tagq{background:none;padding:0;margin-left:4px;color:var(--mute);font-size:15px;mix-blend-mode:normal}
+
+@media(max-width:899px){
+  html:not(.js) .scr-set:has(.lift-permission) .scr{overflow:hidden}
+  html:not(.js) .scr-set:has(.lift-permission) .scr img{transform:scale(3.38)}
+}
+
+.interactive .idea-pages{display:grid;min-width:0}
+.interactive .idea{grid-area:1/1}
+.interactive .idea[hidden]{display:block;visibility:hidden;pointer-events:none}
