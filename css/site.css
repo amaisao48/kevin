@@ -954,12 +954,6 @@ html:not(.js) .cap p:last-child{font-size:15.5px}
 @media (max-width:899px){.studied .std{padding:18px 0}.std>p:last-child{font-size:16px}}
 
 /* ---------- A2 round 2b ---------- */
-/* still page on a phone: layer 02 is the real Cockpit screenshot of the finished turn. The coded chat showed the same
-   Birch Lane turn that Real interfaces shows again with readable close-ups, so the phone reads it once. */
-@media (max-width:759px){
-  html:not(.js) .ly-chat .lib{display:none}
-  html:not(.js) .ly-chat .lib-real{display:block;width:100%;height:auto}
-}
 @media (max-width:899px){.sec{padding-top:34px;padding-bottom:34px}}
 .statement{padding-bottom:clamp(20px,4vh,48px)}
 html:not(.js) .beat{margin-bottom:.42em}

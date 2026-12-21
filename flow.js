@@ -462,8 +462,7 @@
     tl.fromTo('#homePay', { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: -14, duration: 0.3 }, 16.6);
     tl.fromTo(cP, { v: 46215 }, { v: 46555, duration: 0.6, ease: 'power2.out', immediateRender: false, onUpdate: function () { if (this.progress() > 0) col.textContent = '$' + Math.round(cP.v).toLocaleString('en-US'); } }, 16.7);
     tl.fromTo('#homePay', { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.3 }, 17.5);
-    // the camera pushes in on Go to chat, the cursor arrives and clicks
-    tl.fromTo(homeIn, { scale: 1, transformOrigin: bx + 'px ' + by + 'px' }, { scale: phone ? 1.55 : 1.7, transformOrigin: bx + 'px ' + by + 'px', duration: 1.0, ease: 'power2.inOut' }, 17.5);
+    // the cursor arrives and clicks (the zoom is retired 2026-12-21: it cut the dashboard's words at every size)
     tl.fromTo(cursor, { autoAlpha: 0, x: W * 0.86, y: H * 0.96 }, { autoAlpha: 1, x: bvx + 6, y: bvy + 4, duration: 0.8, ease: 'power2.out' }, 17.8);
     tl.fromTo(go, { scale: 1 }, { scale: 0.94, duration: 0.08 }, 18.62);
     tl.fromTo(cursor, { scale: 1 }, { scale: 0.86, duration: 0.08 }, 18.62);
@@ -477,6 +476,8 @@
     tl.fromTo('.c4', { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.3 }, 19.75);
     tl.fromTo('.c5', { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.3 }, 20.1);
     tl.fromTo('.lib-diff .dl', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.1, stagger: 0.08 }, 20.2);
+    // small screens: the finished steps fold away so the request, the total and the question fit together
+    if (innerWidth < 900 || innerHeight < 800) tl.to('.c2,.c3,.lib-diff .dl,.lib-diff .dmore', { height: 0, margin: 0, padding: 0, autoAlpha: 0, overflow: 'hidden', duration: 0.2 }, 20.75);
     tl.fromTo('.c6', { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.3 }, 20.85);
     var stEl = $('#libStatus');
     var stAt = { v: 0 };   // the status line follows the playhead both ways

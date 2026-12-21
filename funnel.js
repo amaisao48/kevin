@@ -16,7 +16,7 @@
   };
   var form = $('yrForm'), ws = $('ws');
   if (form && ws) {
-    form.hidden = false; $('wsAct').hidden = false;
+    form.hidden = false; $('wsAct').hidden = false; $('yrHow').hidden = false;
     var lum = function (h) {
       var c = [1, 3, 5].map(function (i) { var v = parseInt(h.substr(i, 2), 16) / 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
       return .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
@@ -117,3 +117,9 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(ok, no); else no();
   });
 })();
+/* a field reached by keyboard must not hide under the top bar */
+document.addEventListener('focusin', function (e) {
+  var f = e.target.closest && e.target.closest('.fld'), n = document.getElementById('nav');
+  if (!f || !n) return;
+  setTimeout(function () { var gap = f.getBoundingClientRect().top - n.getBoundingClientRect().bottom - 16; if (gap < 0) scrollBy(0, gap); }, 30);
+});

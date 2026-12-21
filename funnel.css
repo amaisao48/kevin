@@ -12,7 +12,7 @@ html:not(.js) .story{padding-top:96px}html:not(.js) .opening-copy{display:grid;g
 .nav-book{background:var(--gold)}
 
 /* the approval card at the end of the story */
-.lib-ask{border:1px solid #ff6b3d;padding:12px;font:500 13px/1.5 Montserrat,var(--sans);color:#d6d6da;background:#17100d}
+.lib-ask{border:1px solid #ff6b3d;padding:12px;font:500 13px/1.5 var(--sans);color:#d6d6da;background:#17100d}
 .lib-ask b{color:#fff}
 .lib-ask-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
 .lib-ask-b span{border:1px solid rgba(255,255,255,.3);padding:8px 12px;font-weight:600;font-size:12.5px;line-height:1;color:#fff;border-radius:3px}
@@ -163,3 +163,17 @@ main section[id]{scroll-margin-top:52px}
 @media(max-width:360px){.js .lib{padding-bottom:126px}}
 /* the KEVIN word lies over the opening while it is still invisible: it must never catch a tap */
 .js .kv,.js .kv-fly,.js .stage-say,.js .stage-sample{pointer-events:none}
+/* the demo reads top to bottom: Mike's request, what it did, the quote, the question */
+.lib,.lib-answer,.lib .lib-wire li{font-family:var(--sans)}
+.js .lib-log{justify-content:flex-start}
+.lib-log{gap:12px}
+.lib-you .body{font:600 17px/1.4 var(--sans)}.lib-you .body::before{content:none}
+.lib-did{font:450 15px/1.4 var(--sans);color:#c9c9cd}.lib-did b{color:#fff}
+.lib-answer{font-size:15px}.lib-ask{font-size:15px}.lib-ask-b span{font-size:14px}
+.lib-mach{padding-left:0;border-left:0}.lib-diff{font-size:12.5px}
+/* the specks belong to the story; the page after it is clean paper */
+html.js.kv-ready:not(.kv-stage) #sky{visibility:hidden}
+.fld input,.fld textarea{scroll-margin-top:120px}#lJob{scroll-margin-top:190px}
+@media(max-width:899px){.lib-diff .dpath,.lib-diff .dn{display:none}}
+@media(max-height:700px){.lib-log{gap:7px}.lib-diff .dl:nth-of-type(n+6),.lib-diff .dmore{display:none}}
+@media(max-width:899px){.js .lib-status,.a-path{display:none}.lib-ask-b{flex-wrap:nowrap}.lib-ask-b span{padding-inline:10px;white-space:nowrap}}

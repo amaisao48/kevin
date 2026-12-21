@@ -20,7 +20,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=9a0aec4ee5">
 <script>
   // Cinema is opt-in: without scripts, or with reduced motion, the page reads top to bottom as a still page.
   (function () {
@@ -30,12 +30,12 @@
     if (location.hash === '#pricing') history.replaceState(history.state, '', location.pathname + location.search);
     document.documentElement.className = rm ? 'still' : 'js';
     // the page always opens on its first line: no restored scroll position halfway into the 3D scene (2026-10-16)
-    if (!rm && 'scrollRestoration' in history && !location.hash) { history.scrollRestoration = 'manual'; window.scrollTo(0, 0); }
+    if (!rm && 'scrollRestoration' in history && !location.hash) { history.scrollRestoration = 'manual'; window.scrollTo(0, 0); addEventListener('load', function () { setTimeout(function () { history.scrollRestoration = 'auto'; }, 400); }); }
   })();
 </script>
-<link rel="stylesheet" href="scheme.css?v=8befb2e52b">
+<link rel="stylesheet" href="scheme.css?v=f116a840d6">
 <link rel="stylesheet" href="stage.css?v=9302a8b6fd">
-<link rel="stylesheet" href="funnel.css?v=a7f1f89fad">
+<link rel="stylesheet" href="funnel.css?v=6122ffa7be">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -161,7 +161,7 @@
         </dl>
         <div class="home-foot"><span>7 of 7 systems connected</span><span>6 of 6 scheduled jobs ran overnight</span><span>Next: review asks at 9:30 AM</span></div>
       </div>
-      <p class="sample-tag">Sample data</p>
+      <p class="sample-tag">Sample of a Full build</p>
     </div>
 
     <svg class="cursor" id="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l15 9.2-6.4 1.3 3.8 7.2-2.7 1.4-3.8-7.2L4 18.4z"/></svg>
@@ -188,21 +188,19 @@
             <div class="lib-main">
               <p class="lib-frame">QUOTES</p>
               <div class="lib-log" id="libLog">
-                <p class="lib-sys"><b>KEVIN</b><br>Kevin is live. Talk, hit a command on the left, or press HOME for your dashboard.</p>
                 <div class="lib-you c1"><p class="who">MIKE &middot; 6:02 PM</p><p class="body">Quote the Birch Lane job from yesterday's notes.</p></div>
-                <p class="who lib-kwho c2">KEVIN &middot; 6:02 PM</p>
-                <div class="lib-think c2"><p class="who">WHAT IT'S DOING</p><p class="tx" id="thinkTx">Mike wants the Birch Lane quote. Yesterday's job notes should be in the notes folder. I'll read them, have a helper check the price book for the heater and parts, then write the quote file and a short email to Dana.</p></div>
+                <p class="lib-did c2"><b>Read</b> yesterday's job notes for Birch Lane</p>
+                <p class="lib-did c3"><b>Checked</b> the price book for the heater, the tank, the valve and the haul-away fee</p>
+                <p class="lib-did c4"><b>Wrote</b> a new quote</p>
                 <div class="lib-mach">
-                  <div class="lib-tool c3"><p><b>Read</b> <u>notes\2026-10-11_birch-lane.txt</u></p><p class="out">&#9495; Notes from yesterday, Birch Lane (Dana Whitcomb):<br>- 50 gal gas water heater, 14 years old, leaking at the base<br>- Replace with 50 gal high-efficiency, new expansion tank<br>- Swap the shutoff valve, haul away the old unit</p></div>
-                  <div class="lib-agent c4"><p><span class="tag">PRICE-CHECK</span> check the price book for the heater and parts</p><p class="out"><b>Grep</b> &middot; 50 gal high-efficiency in price-book.csv<br>Price book: 50 gal high-efficiency gas heater, expansion tank, 3/4 in shutoff valve, haul-away fee. All in stock at the supply house. Labor at the standard half-day rate.</p></div>
                   <div class="lib-diff c5"><p class="dh"><b>&#177; 2026-10-12_birch-lane.md</b> <span class="dpath">halvorsen-plumbing\quotes\</span> <span class="nf">NEW FILE</span><span class="dn">+14 -0</span></p>
                     <p class="dl">+ # Quote: 14 Birch Lane</p><p class="dl">+ Customer: Dana Whitcomb</p><p class="dl">+ Remove leaking 50 gal gas water heater, haul away</p><p class="dl">+ Install 50 gal high-efficiency gas water heater</p><p class="dl">+ New thermal expansion tank and shutoff valve</p><p class="dl">+ Permit, venting check, test and clean-up</p><p class="dmore">+ 2 MORE LINES</p></div>
                 </div>
-                <p class="lib-answer c6"><b>Quote drafted. Email held for Mike's yes.</b> Total $2,480.00, saved to <u>quotes/2026-10-12_birch-lane.md</u>.</p>
-                <div class="lib-ask c7"><p><b>Send this quote to Dana?</b> It waits here until Mike decides.</p><p class="lib-ask-b"><span class="yes">Send it</span><span>Change something</span><span>Not yet</span></p></div>
+                <p class="lib-answer c6"><b>Quote drafted. Email held for Mike's yes.</b> Total $2,480.00<span class="a-path">, saved to <u>quotes/2026-10-12_birch-lane.md</u></span>.</p>
+                <div class="lib-ask c7"><p><b>Send this quote to Dana?</b> It waits here until Mike decides.</p><p class="lib-ask-b"><span class="yes">Send it</span><span>Change it</span><span>Not yet</span></p></div>
               </div>
               <p class="lib-status"><span class="st" id="libStatus">step 3 &middot; writing the quote</span><span class="tm">41s &#8595; 2.3k tokens</span></p>
-              <div class="lib-input"><span class="ph">Talk to Kevin in QUOTES</span><span class="ib">MIC</span><span class="ib">ASK FIRST</span><span class="ib stop">STOP</span></div>
+              <div class="lib-input"><span class="ph">Talk to Kevin in QUOTES</span><span class="ib">ASK FIRST</span><span class="ib stop">STOP</span></div>
             </div>
             <aside class="lib-rail">
               <p class="lib-h">WHO'S DOING WHAT &middot; 2</p>
@@ -221,7 +219,7 @@
     <!-- the dark scene settles back while the paper is laid over it -->
     <div class="dusk" id="dusk" aria-hidden="true"></div>
     <p class="stage-say" id="stageSay">It asks before it sends, unless you've approved a standing reply.</p>
-    <p class="stage-sample" id="stageSample">Sample company and sample data</p>
+    <p class="stage-sample" id="stageSample">Sample company, shown with a Full build</p>
   </div>
 </section>
 
@@ -229,7 +227,7 @@
 <section class="fsec yours" id="product" aria-labelledby="yours-h">
   <div class="yr-ask">
     <h2 class="fh" id="yours-h">Put your company's name on it.</h2>
-    <p class="fl">Pick your kind of work, choose a color and type your business name. This is a sample of what you'd open in the morning.</p>
+    <p class="fl"><span id="yrHow" hidden>Pick your kind of work, choose a color and type your business name. </span>This is a sample of what you'd open in the morning.</p>
     <form class="yr-form" id="yrForm" hidden>
       <fieldset class="opts"><legend>Your kind of work</legend>
         <label><input type="radio" name="yrJob" value="trades" checked><span>Plumbing or HVAC</span></label>
@@ -279,7 +277,7 @@
     <h2 class="fh" id="founder-h">I built this for my own business first.</h2>
     <p>I'm Anthony. I built KEVIN to run my flooring business. Every time I opened a new AI chat, I had to explain the business all over again. So I wrote down how we work, linked it to our job records and had the AI read that first. Now when I ask for a follow-up, it picks up where the last conversation left off. Marketing was the first job I gave it. I still approve what goes out.</p>
     <p>I'll set one up around the way you work, test it with you on a real job and show you how to change it. I build every KEVIN myself, so the person you email is the person who does the work.</p>
-    <p>My brother Phil was my first client. He texted me this:</p>
+    <p>My brother Phil was the first person I set up with KEVIN. He texted me this:</p>
     <figure class="ptxt"><blockquote>FYI- I think I'm almost done building the most insane real estate sales system with the set up you gave me. I think I'm about to fly by everyone in the next 3-6 months, I'll show you</blockquote><figcaption>Phil Maisano, my brother, real estate</figcaption></figure>
   </div>
 </section>
@@ -325,7 +323,7 @@
   <div class="extras">
     <div><h3>In every plan</h3><p>Your workspace and dashboard, your rules and history in linked files, connections your tools already support, a test for each skill, and a walkthrough video you keep.</p></div>
     <div><h3>Care, <span class="amt-s" data-plan="care">$600</span> a month</h3><p>Optional after Starter or Full. We meet for 30 minutes each month. I fix what I built if it stops passing our tests, and I make one small improvement in a department we set up. Unused improvements don't roll over. New departments, connections and scheduled jobs are quoted separately. Cancel any month.</p></div>
-    <div><h3>Quoted separately</h3><p>A CRM built from scratch, an AI receptionist, collecting data from websites, custom connections, moving old records, hosting and voice. You get the price before I start.</p></div>
+    <div><h3>Quoted separately</h3><p>A CRM built from scratch, an AI receptionist, collecting data from websites, custom connections, moving old records, hosting, and voice once you've used KEVIN for 30 days. You get the price before I start.</p></div>
   </div>
 </section>
 
@@ -394,7 +392,7 @@
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/ScrambleTextPlugin.min.js" defer></script>
 <script src="js/sky.js?v=0fad429d64" defer></script>
-<script src="flow.js?v=d91acda89a" defer></script>
-<script src="funnel.js?v=842f19fbda" defer></script>
+<script src="flow.js?v=230da054ad" defer></script>
+<script src="funnel.js?v=f6fbf6fd6d" defer></script>
 </body>
 </html>
