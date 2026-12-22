@@ -905,9 +905,7 @@ html:not(.js) .dp-chart{max-width:360px}
 /* ---------- A2 round 2: tighter phone page (the still phone page was only 9% shorter than A1 after round 1) ---------- */
 @media (max-width:899px){.sec{padding-top:38px;padding-bottom:38px}}
 /* still page: the coded chat layer is a window onto the turn, newest lines at the bottom (it was 1200px tall on a phone) */
-html:not(.js) .ly-chat .lib{height:600px;min-height:0}
-html:not(.js) .ly-chat .lib-log{justify-content:flex-end;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 60px);mask-image:linear-gradient(to bottom,transparent,#000 60px)}
-@media (min-width:900px){html:not(.js) .ly-chat .lib{height:620px}}
+html:not(.js) .ly-chat .lib{height:auto;min-height:0}
 html:not(.js) .cap h3{font-size:clamp(23px,3vw,40px)}
 html:not(.js) .cap p:last-child{font-size:15.5px}
 /* what it is: the five facts read as one tight list on a phone */
