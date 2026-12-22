@@ -194,7 +194,7 @@ function keep(){
  try{localStorage.setItem(KEY,JSON.stringify({s,page}));canKeep=true}catch{canKeep=false}
  kept()
 }
-function kept(){$('kept').textContent=canKeep?'Your answers stay in this browser on this device while you work, so you can stop and come back. I only get them when you email me the file.':'This browser won’t hold your answers if you close the page. Finish in one sitting, then save your file on the last page.'}
+function kept(){$('kept').textContent=canKeep?'Your answers stay in this browser on this device while you work, so you can stop and come back. I don’t get them until you send them to me.':'This browser won’t hold your answers if you close the page. Finish in one sitting, then save your file on the last page.'}
 function restore(){
  try{
   const raw=localStorage.getItem(KEY);if(!raw)return false
