@@ -79,7 +79,7 @@
         <h1 class="beat b-q">Give your business <span class="opening-accent">its own AI.</span></h1>
         <p class="opening-offer">It reads your prices, your rules and your job history before it starts. It drafts your quotes, follow-ups and invoice reminders, then waits for your OK before anything goes out.</p>
         <p class="opening-act"><a class="btn btn-gold" href="#start">Start with one job</a><a class="btn btn-line" href="#pricing">See prices</a></p>
-        <p class="opening-price"><b>Builds start at $1,500.</b> You keep your files and everything I build for you.</p>
+        <p class="opening-price"><b>Builds start at $1,500.</b> Your company's name on it, your files, your own Claude account.</p>
       </div>
       <p class="beat b-boomer">Still working out of chat windows?</p>
       <p class="beat b-bloat">Chat windows get bloated.</p>
@@ -334,6 +334,7 @@
     <details><summary>Is the AI trained on my business?</summary><p>I teach it your business through files. We write down your prices, your rules, how you like things said and the mistakes you've corrected, and the AI reads those files before it works. The model underneath is the same Claude other people use. I never train a model on your data. You can open any file, see what the AI was told and change it yourself.</p></details>
     <details><summary>Does my information leave my computer?</summary><p>Your files stay in a folder on your computer and in the backup you choose. When you ask for something, your request and the parts of your files the AI reads go to your AI provider under your account. We check the privacy settings together before any real files go in, and we list anything that should stay out.</p><p>I work only with the files you authorize. While I build, some may pass through my own AI accounts too. At delivery I delete my working copy of your files. I keep our emails, the agreement, the job list, test results, and my billing and time records.</p></details>
     <details><summary>Can I run a private AI on my own computer?</summary><p>For private chat, if your computer is strong enough. A model on your own computer can answer questions and help with a draft, and that chat stays on your computer. I've tested one on my own PC. Today it can't open your files or run your jobs, so that work goes through Claude or ChatGPT. Bring your computer's details to our call and we'll decide whether it's worth adding.</p></details>
+    <details><summary>Can it still get things wrong?</summary><p>Yes. Any AI can misread a file or make something up. So we test each job on your real examples first, it's told to leave a blank when a price is missing, and drafts wait for your OK.</p></details>
     <details><summary>Will it send anything on its own?</summary><p>You approve drafts before they go out. You can also approve a standing reply for a specific situation, like answering a missed call, and take that back whenever you want.</p></details>
     <details><summary>Which AI does it use?</summary><p>Claude runs inside your workspace. ChatGPT can work from the same files through its Codex app. If you switch, we test your jobs again before you rely on them.</p></details>
     <details><summary>What else will I pay for?</summary><p>Your own AI account, billed to you by that company. If you add a phone service or hosting, you pay those companies directly too. We go over those costs before you agree to a plan.</p></details>
@@ -366,7 +367,7 @@
       <div class="two"><div class="fld"><label for="lMail">Your email</label><input id="lMail" name="email" type="email" maxlength="120" autocomplete="email" autocapitalize="off" spellcheck="false" inputmode="email" required aria-describedby="lMailE"><p class="err" id="lMailE"></p></div>
       <div class="fld"><label for="lFrom">How did you hear about me? <span>(optional)</span></label><input id="lFrom" name="heard" type="text" maxlength="80" autocomplete="off"></div></div>
       <p class="lead-plan" id="leadPlan" hidden></p>
-      <button class="btn btn-gold" type="submit">Write my message</button>
+      <button class="btn btn-gold" type="submit">Write my message</button><p class="hint">This writes an email for you to check and send yourself.</p>
     </form>
     <div class="ready" id="ready" tabindex="-1" role="region" aria-labelledby="ready-h" hidden>
       <h3 id="ready-h">Your message is ready. It hasn't been sent yet.</h3>
