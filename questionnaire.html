@@ -65,6 +65,8 @@ textarea{min-height:112px;resize:vertical}
 .seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .seg label:has(:checked){background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
 .seg.bad label{border:2px solid var(--hot)}
+.days{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:12px}.days select{width:84px}
+.job .days .lab+*{margin-top:0}
 .mins input{max-width:150px}
 .ticks{display:grid;column-gap:24px}
 .sum{margin:44px 0 40px;font-size:clamp(24px,6.4vw,34px);line-height:1.12;font-weight:800;font-stretch:112%;letter-spacing:-.03em;max-width:22ch;text-wrap:balance}
@@ -151,7 +153,7 @@ const Q={
  result:{label:'What does a finished one look like?',help:'Say what’s in it and what you check before it goes out. A sentence or two is plenty.',long:1,max:1000,err:'Tell me what’s in a finished one. One sentence will do.'},
  slip:{label:'What happens when this job runs late or goes wrong?',help:'Think of the last time. If nothing changed, what would it keep costing you?',long:1,max:1000,opt:1},
  sample:{label:'Could you show me one finished example with the private details removed?',one:[['yes','Yes'],['check','I’d need to check'],['no','No']]},
- actions:{label:'KEVIN writes drafts and you send them. Do you want any of these as well?',help:'Ticking a box isn’t permission. Some of these need a separate price or your written approval, and I’ll tell you which.',many:[['send','Send some messages without me checking each one'],['calls','Answer phone calls'],['records','Change records inside a program we use'],['collect','Collect information from other websites'],['pay','Take or make payments'],['drafts','No, drafts are what I want']],alone:'drafts'},
+ actions:{label:'KEVIN writes drafts for your approval. Do you also need any of these?',help:'Ticking a box isn’t permission. Some of these need a separate price or your written approval, and I’ll tell you which.',many:[['send','Send some messages without me checking each one'],['calls','Answer phone calls'],['records','Change records inside a program we use'],['collect','Collect information from other websites'],['pay','Take or make payments'],['drafts','No, drafts are what I want']],alone:'drafts'},
  limits:{label:'Is there anything it should never touch?',max:200,opt:1},
  data:{label:'Does any of this work involve the following?',help:'This doesn’t rule you out. It tells me what to keep away from the AI.',many:[['health','Health or patient records'],['money','Card, bank or Social Security numbers'],['legal','Legal files held for a client'],['applications','Rental, credit or job applications'],['children','Information about children'],['contract','A contract that limits where files can go'],['none','None of these'],['unsure','Not sure']],alone:'none'},
  where:{label:'Where can your information be processed?',help:'The AI reads parts of your files through your own Claude or ChatGPT account. A private model on your own computer is possible when the computer can handle it. For now that’s chat only, and we’d test it together first.',one:[['account','My own Claude or ChatGPT account is fine'],['local','Some of it has to stay on our own computer'],['help','I’d like help deciding']]},
@@ -186,7 +188,7 @@ const LAST=PAGES.length
 
 /* ---------- state ---------- */
 let uid=0, s, page=0, canKeep=true, removed=null
-const newJob=()=>({id:++uid,job:'',part:'',other:'',n:'',per:'',min:'',timer:false,later:false})
+const newJob=()=>({id:++uid,job:'',part:'',other:'',n:'',per:'',days:'5',min:'',timer:false,later:false})
 function fresh(){const o={jobs:[newJob(),newJob(),newJob()],first:null};for(const k in Q)o[k]=Q[k].many?[]:'';return o}
 function keep(){
  try{localStorage.setItem(KEY,JSON.stringify({s,page}));canKeep=true}catch{canKeep=false}
@@ -198,7 +200,7 @@ function restore(){
   const raw=localStorage.getItem(KEY);if(!raw)return false
   const d=JSON.parse(raw),o=fresh()
   if(!d||!d.s||!Array.isArray(d.s.jobs))return false
-  o.jobs=d.s.jobs.slice(0,MAX).map(j=>{const n=newJob();for(const k of ['job','part','other','n','per','min'])if(typeof j[k]==='string')n[k]=j[k];n.timer=j.timer===true;n.later=j.later===true;if(j.id===d.s.first)o.first=n.id;return n})
+  o.jobs=d.s.jobs.slice(0,MAX).map(j=>{const n=newJob();for(const k of ['job','part','other','n','per','min'])if(typeof j[k]==='string')n[k]=j[k];if(/^[1-7]$/.test(j.days))n.days=j.days;n.timer=j.timer===true;n.later=j.later===true;if(j.id===d.s.first)o.first=n.id;return n})
   while(o.jobs.length<3)o.jobs.push(newJob())
   for(const k in Q){const v=d.s[k];if(Q[k].many){if(Array.isArray(v))o[k]=v.filter(x=>Q[k].many.some(c=>c[0]===x))}else if(typeof v==='string'&&(!Q[k].one||!v||Q[k].one.some(c=>c[0]===v)))o[k]=v}
   s=o;page=Number.isInteger(d.page)?Math.min(Math.max(d.page,0),LAST):0
@@ -217,9 +219,10 @@ function num(t){t=line(t);if(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t))t=t.replace(/,
 const blank=j=>!line(j.job)&&!j.part&&!line(j.n)&&!line(j.min)&&!j.per&&!j.timer&&!j.later
 const named=()=>s.jobs.filter(j=>line(j.job))
 const partOf=j=>j.part==='*'?line(j.other):j.part
-const PER={day:5,week:1,month:12/52}
+/* Times a week. A daily job runs five days unless they say otherwise. */
+const perWeek=j=>num(j.n)*(j.per==='day'?Number(j.days):j.per==='week'?1:12/52)
 const minutes=j=>{const m=num(j.min);return m?Math.ceil(m):null}
-const weekly=j=>{const n=num(j.n),m=minutes(j);return n&&m&&j.per?n*PER[j.per]*m:null}
+const weekly=j=>{const n=num(j.n),m=minutes(j);return n&&m&&j.per?perWeek(j)*m:null}
 const startable=()=>{const a=named(),now=a.filter(j=>!j.later);return now.length?now:a}
 const firstJob=()=>{const a=startable();return a.find(j=>j.id===s.first)||a[0]}
 const shown=k=>!Q[k].when||Q[k].when(s)
@@ -322,11 +325,13 @@ function jobBlock(j,i){
  const other=text('other','Which part?','')
  other.hidden=j.part!=='*'
  part.onchange=()=>{j.part=part.value;other.hidden=j.part!=='*';touched();if(j.part==='*')$(id+'other').focus()}
- const seg=el('div',{class:'seg','data-err':id+'n'},...[['day','a day'],['week','a week'],['month','a month']].map(([v,t])=>{const r=el('input',{type:'radio',name:id+'per',value:v,id:id+v,'aria-describedby':'e-'+id+'n'});r.checked=j.per===v;r.onchange=()=>{j.per=v;touched()};return el('label',{for:r.id},r,el('span',{text:t}))}))
+ const seg=el('div',{class:'seg','data-err':id+'n'},...[['day','a day'],['week','a week'],['month','a month']].map(([v,t])=>{const r=el('input',{type:'radio',name:id+'per',value:v,id:id+v,'aria-describedby':'e-'+id+'n'});r.checked=j.per===v;r.onchange=()=>{j.per=v;days.hidden=v!=='day';touched()};return el('label',{for:r.id},r,el('span',{text:t}))}))
+ const many=el('select',{id:id+'days'},...[1,2,3,4,5,6,7].map(d=>el('option',{value:d,text:d})));many.value=j.days;many.onchange=()=>{j.days=many.value;touched()}
+ const days=el('div',{class:'days'},el('label',{class:'lab',for:id+'days',text:'How many days a week?'}),many);days.hidden=j.per!=='day'
  const tick=(key,t)=>{const c=el('input',{type:'checkbox',id:id+key});c.checked=j[key];c.onchange=()=>{j[key]=c.checked;touched()};return el('label',{class:'tick',for:c.id},c,el('span',{text:t}))}
  more.append(
   el('div',{},el('label',{class:'lab',for:id+'part',text:'Part of the business'}),part,errBox(id+'part'),other),
-  el('div',{role:'group','aria-labelledby':id+'o'},el('span',{class:'lab',id:id+'o',text:'How often'}),el('div',{class:'often'},text('n','','',{inputmode:'decimal','aria-label':'How many times'}),seg),errBox(id+'n')),
+  el('div',{role:'group','aria-labelledby':id+'o'},el('span',{class:'lab',id:id+'o',text:'How often'}),el('div',{class:'often'},text('n','','',{inputmode:'decimal','aria-label':'How many times'}),seg),errBox(id+'n'),days),
   text('min','Minutes each time','mins',{inputmode:'decimal'}),
   el('div',{class:'ticks wide'},tick('timer','Should this start by itself at a set time?'),tick('later','This one can wait')))
  more.hidden=!line(j.job)&&blank(j)
@@ -360,7 +365,7 @@ function total(){
 }
 function jobPage(){
  return [
-  el('div',{role:'group','aria-labelledby':'jobsq','aria-describedby':'jobsh',class:'q'},el('h2',{id:'jobsq',text:'What do you or your team do over and over?'}),el('p',{class:'help',id:'jobsh',text:'List three to eight jobs. Start with the one you’d most like off your plate.'}),
+  el('div',{role:'group','aria-labelledby':'jobsq','aria-describedby':'jobsh',class:'q'},el('h2',{id:'jobsq',text:'What do you or your team do over and over?'}),el('p',{class:'help',id:'jobsh',text:'Start with the job you’d most like off your plate. Add up to twelve.'}),
    el('div',{class:'jobs',id:'jobs'}),el('p',{id:'undo',role:'status'}),
    el('button',{type:'button',class:'b',id:'add',style:'margin-top:14px',text:'Add another job',onclick:()=>{const j=newJob();s.jobs.push(j);jobs();keep();$('j'+j.id+'job').focus()}}),
    el('p',{class:'help',id:'full',hidden:true,text:'Twelve is the most this page holds. Tell me about the rest on our call.'})),
@@ -408,7 +413,7 @@ function flag(p){
 $('back').onclick=()=>go(Math.max(0,page-1))
 
 /* ---------- last page ---------- */
-const amount=j=>{const n=num(j.n),m=minutes(j);return [n&&j.per?n+(n===1?' time a ':' times a ')+j.per:'',m?plural(m,'minute')+' each':''].filter(Boolean).join(', ')}
+const amount=j=>{const n=num(j.n),m=minutes(j);return [n&&j.per?n+(n===1?' time a ':' times a ')+j.per+(j.per==='day'?', '+plural(Number(j.days),'day')+' a week':''):'',m?plural(m,'minute')+' each':''].filter(Boolean).join(', ')}
 function review(){
  const box=$('review'),gaps=PAGES.map((_,p)=>Object.keys(checkPage(p)).length)
  const groups=PAGES.map((p,i)=>{
@@ -432,7 +437,7 @@ function exportBox(){
    share?btn('share','Share my answers',true,async()=>{try{await navigator.share({files:[file],title:'KEVIN answers'});say.replaceChildren('If you picked your email app, check that it’s addressed to ',mine(),' and finish it there.')}catch(e){say.textContent=e&&e.name==='AbortError'?'You closed the share menu, so nothing was shared.':'Sharing didn’t work on this phone. Use Save my answers or Copy my answers.'}}):null,
    btn('save','Save my answers',!share,()=>{const u=URL.createObjectURL(new Blob([packet()],{type:'text/plain;charset=utf-8'})),l=el('a',{href:u,download:name});document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);say.replaceChildren('Look in your downloads for '+name+'. Attach it to an email to ',mine(),'. If nothing downloaded, use Copy my answers.')}),
    btn('copy','Copy my answers',false,async()=>{const t=packet();try{await navigator.clipboard.writeText(t);say.replaceChildren('Copied. Paste all of it into an email to ',mine(),'.')}catch{const a=el('textarea',{id:'manual',readonly:true,rows:6});a.value=t;say.replaceChildren(el('label',{for:'manual',text:'Your browser blocked copying. Select all of this text, copy it and paste it into an email to '+ADDRESS+'.'}),a);a.focus();a.select()}})),
-  say,el('p',{class:'help',text:'The file looks like code if you open it. My planning page reads it that way.'}))
+  say,el('p',{class:'help',text:'The file looks like code if you open it. You don’t need to change anything, just attach it to your email.'}))
 }
 
 /* ---------- the file ---------- */
@@ -445,10 +450,10 @@ const noWeb=t=>line(t).replace(/^https?:\/\//i,'').replace(/^www\./i,'').replace
 function packet(){
  const f=firstJob(),list=named(),part=partOf(f),has=k=>s.actions.includes(k)
  const v={version:2,made:today(),website:noWeb(s.site),
-  jobs:list.map(j=>({job:line(j.job),part:partOf(j),often:num(j.n)||null,per:j.per||null,minutes:minutes(j),timer:j.timer,later:j.later&&j.id!==f.id})),firstJob:list.indexOf(f)}
+  jobs:list.map(j=>({job:line(j.job),part:partOf(j),often:num(j.n)||null,per:j.per||null,days:j.per==='day'?Number(j.days):null,minutes:minutes(j),timer:j.timer,later:j.later&&j.id!==f.id})),firstJob:list.indexOf(f)}
  for(const k in Q)if(!['who','org','site','mail','sector'].includes(k))v[k]=Q[k].many?s[k]:Q[k].one?(shown(k)&&s[k]||null):shown(k)?(Q[k].long?clean(s[k]):line(s[k])):''
  /* old keys */
- const count=num(f.n)*PER[f.per],each=minutes(f),whole=f.per!=='month'&&Number.isInteger(count)
+ const count=perWeek(f),each=minutes(f),whole=f.per!=='month'&&Number.isInteger(count)
  const sureInput=v.inputs.some(x=>['email','file','paper'].includes(x)||['download','screen'].includes(x)&&v.export!=='none')
  const others=list.filter(j=>j!==f).map(j=>[line(j.job),amount(j),j.later?'can wait':''].filter(Boolean).join(', '))
  const timers=list.filter(j=>j.timer).map(j=>line(j.job))
