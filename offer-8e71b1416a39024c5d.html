@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KEVIN: give your business its own AI</title>
-<meta name="description" content="I set up an AI workspace around how your business works and show you how to run it. Quotes, follow-ups and reports come to you as drafts to approve. Anthony Maisano.">
+<title>KEVIN: your business, its own AI</title>
+<meta name="description" content="Full-context brain files, tailored to you. Claude, ChatGPT and any other model, in one place. Built by Anthony Maisano.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Give your business its own AI">
-<meta property="og:description" content="I set up an AI workspace around how your business works and show you how to run it. Quotes, follow-ups and reports come to you as drafts to approve. Anthony Maisano.">
-<meta property="og:image" content="https://amaisao48.github.io/kevin/og-2.png">
+<meta property="og:title" content="Your business. Its own AI.">
+<meta property="og:description" content="Full-context brain files, tailored to you. Claude, ChatGPT and any other model, in one place. Built by Anthony Maisano.">
+<meta property="og:image" content="https://amaisao48.github.io/kevin/og-4.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Give your business its own AI">
-<meta name="twitter:description" content="I set up an AI workspace around how your business works and show you how to run it. Quotes, follow-ups and reports come to you as drafts to approve. Anthony Maisano.">
-<meta name="twitter:image" content="https://amaisao48.github.io/kevin/og-2.png">
+<meta name="twitter:title" content="Your business. Its own AI.">
+<meta name="twitter:description" content="Full-context brain files, tailored to you. Claude, ChatGPT and any other model, in one place. Built by Anthony Maisano.">
+<meta name="twitter:image" content="https://amaisao48.github.io/kevin/og-4.png">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,17 +29,18 @@
     // Shared links used to open at pricing. Clear that jump only on entry.
     if (location.hash === '#pricing') history.replaceState(history.state, '', location.pathname + location.search);
     document.documentElement.className = rm ? 'still' : 'js';
+    // the opening shows one filled button, so the menu's own copy waits until it has scrolled away (flow.js)
+    if (!location.hash) document.documentElement.classList.add('at-open');
     // the page always opens on its first line: no restored scroll position halfway into the 3D scene (2026-10-16)
     if (!rm && 'scrollRestoration' in history && !location.hash) { history.scrollRestoration = 'manual'; window.scrollTo(0, 0); addEventListener('load', function () { setTimeout(function () { history.scrollRestoration = 'auto'; }, 400); }); }
   })();
 </script>
 <link rel="stylesheet" href="scheme.css?v=f116a840d6">
-<link rel="stylesheet" href="stage.css?v=9302a8b6fd">
-<link rel="stylesheet" href="funnel.css?v=6122ffa7be">
+<link rel="stylesheet" href="funnel.css?v=ac8f39ade0">
+<link rel="stylesheet" href="own.css?v=c4c0abf5b8">
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas>
-<a class="skip" href="#product">Skip the story</a>
+<a class="skip" href="#product">Skip to the sample screen</a>
 
 <header class="nav" id="nav">
   <a class="nav-mark" href="#top" aria-label="KEVIN, back to top">KEVIN</a>
@@ -51,7 +52,7 @@
   <a class="btn btn-line nav-price" id="navPrice" href="#pricing">Prices</a>
   <a class="btn btn-gold nav-book" href="#start">Start with one job</a>
 </header>
-<!-- phones: the two actions in thumb reach once the story is over; it steps aside inside pricing and at the final call -->
+<!-- phones: the two actions in thumb reach once the sample is passed; it steps aside inside pricing and at the final call -->
 <div class="abar" id="abar" role="region" aria-label="Quick actions" hidden>
   <a class="btn btn-gold" href="#start">Start with one job</a>
   <a class="btn btn-line" href="#pricing">See prices</a>
@@ -59,226 +60,125 @@
 
 <main id="top">
 
-<!-- ============ THE STAGE: story, KEVIN, HOME, the chat, the stack (one pinned camera) ============ -->
-<section class="stage" id="stage" aria-label="The story of KEVIN">
-  <div class="stage-in">
+<!-- ============ The visitor's own first screen. data-name marks every spot that takes the typed name (always as text);
+     data-end is the full stop after it in the headline. Until a name is typed each spot shows its own plain words. ============ -->
+<div class="mine" id="mine">
+  <div class="flood" id="flood" aria-hidden="true"></div>
 
-    <!-- KEVIN's world: the night opens out of the KEVIN word and stays until the paper is laid back over it.
-         The two lines are light twins of the ink lines below, so a line split by the edge reads on both sides. -->
-    <div class="kvnight-shade" id="nightShade" aria-hidden="true"></div>
-    <div class="kvnight" id="night" aria-hidden="true">
-      <canvas class="kvnight-sky" id="nightSky"></canvas>
-      <div class="kvnight-rim" id="nightRim"></div>
-      <p class="kv-built kv-n" id="kvBuiltN">So I built</p>
-      <p class="kv-line kv-n" id="kvLineN">Your own AI workspace, taught how your business works.</p>
-    </div>
-
-    <!-- 1. The opening story -->
-    <div class="story" id="story">
-      <div class="opening-copy">
-        <h1 class="beat b-q">Give your business <span class="opening-accent">its own AI.</span></h1>
-        <p class="opening-offer">It reads your prices, your rules and your job history before it starts. It drafts your quotes, follow-ups and invoice reminders, and you check each one before it goes out.</p>
-        <p class="opening-act"><a class="btn btn-gold" href="#start">Start with one job</a><a class="btn btn-line" href="#pricing">See prices</a></p>
-        <p class="opening-price"><b>Builds start at $1,500.</b> Your company's name on it, your files, your own Claude account.</p>
-      </div>
-      <p class="beat b-boomer">Still working out of chat windows?</p>
-      <p class="beat b-bloat">Chat windows get bloated.</p>
-      <p class="beat b-halluc">Then they start making things up.</p>
-      <p class="beat b-forget">So you open a new one and explain it all again.</p>
-      <p class="scroll-cue" aria-hidden="true">Scroll to see why <span>↓</span></p>
-    </div>
-
-    <!-- the original page's chat window (Anthony 2026-10-16: "the original one with the gray boxes, much more flowy,
-         it looked real"): the log scrolls up as the context fills, it makes things up, a fresh empty chat slides in -->
-    <div class="gchat" id="gchat" aria-label="A sample chat window that fills up and starts making things up">
-      <!-- The window's shadow sits on its own box behind it, not on the window. The window clips its own rounded
-           corners, so while the log scrolls inside it a phone has to repaint the window and its 110px blur on every
-           frame. On its own box the shadow is painted once and only slides. (2026-12-11, the iPhone lag) -->
-      <div class="gwin-sh" id="gwinSh" aria-hidden="true"></div>
-      <div class="gwin one">
-        <div class="gwin-top"><span>New chat</span><span class="gctx">Context <span class="gmeter" aria-hidden="true"><i id="ctxBar"></i></span><b id="ctx">12%</b></span></div>
-        <div class="gmsgs" id="glog">
-          <div class="gm u">Write a follow-up to the Henderson lead</div>
-          <div class="gm">Of course! Here's a friendly follow-up you can send to Henderson...</div>
-          <div class="gm u">Use the price we agreed on earlier</div>
-          <div class="gm">Which price are you referring to?</div>
-          <div class="gm u">The one I gave you an hour ago</div>
-          <div class="gm">I'm sorry, I don't see a price earlier in our conversation.</div>
-          <div class="gm u">Pasting the price sheet again...</div>
-          <div class="gm">Thanks! Based on this sheet, the total would be $4,250.</div>
-          <div class="gm u">That's wrong. It's $3,180.</div>
-          <div class="gm">You're absolutely right, I apologize. $3,180.</div>
-          <div class="gm u">Now write the invoice reminder for Brennan</div>
-          <div class="gm">Sure! Who is Brennan?</div>
-          <div class="gm u">I told you this morning</div>
-          <div class="gm hal">Brennan is a valued client since 2019 who prefers Tuesday deliveries.</div>
-          <div class="gm hal">His invoice of $8,400 is due on February 31st.</div>
-          <div class="gm hal">I've also emailed him for you.</div>
-        </div>
-        <div class="gwin-in">Message the chat...</div>
-      </div>
-      <div class="gflag" aria-hidden="true">Hallucinating</div>
-      <div class="gwin two" id="greset" aria-hidden="true">
-        <div class="gwin-top"><span>New chat</span><span class="gctx">Context <span class="gmeter" aria-hidden="true"><i style="transform:scaleX(0)"></i></span><b>0%</b></span></div>
-        <p class="gempty">How can I help you today?</p>
-        <div class="gwin-in">Message the chat...</div>
-      </div>
-    </div>
-
-    <!-- 2. KEVIN -->
-    <div class="kv" id="kv">
-      <p class="kv-built" id="kvBuilt">So I built</p>
-      <p class="kv-word" id="kvWord" aria-label="KEVIN"><span>K</span><span>E</span><span>V</span><span class="kv-i">I</span><span>N</span></p>
-      <p class="kv-line" id="kvLine">Your own AI workspace, taught how your business works.</p>
-    </div>
-    <svg class="kv-clipdef" width="0" height="0" aria-hidden="true" focusable="false">
-      <defs><clipPath id="kvClip" clipPathUnits="userSpaceOnUse"><text id="kvClipText" x="0" y="0">KEVIN</text></clipPath></defs>
-    </svg>
-
-    <!-- 3. HOME: the calm dashboard (sample data) -->
-    <div class="home" id="home" aria-label="KEVIN home screen, sample company Halvorsen Plumbing">
-      <div class="home-in" id="homeIn">
-        <div class="home-top"><span class="home-co">Halvorsen Plumbing</span><span class="home-clock" id="homeClock">Tue, Oct 13&nbsp;&nbsp;8:02 AM</span></div>
-        <div class="home-left">
-          <p class="home-hi">Good morning, Mike.</p>
-          <p class="home-kv">KEVIN</p>
-          <p class="home-brief" id="homeBrief">Dana Whitcomb's quote is drafted and waiting on your send. 14 jobs open, 1 callback to make. Next install is Thursday at 8 AM on Elm Court.</p>
-        </div>
-        <div class="home-ring" id="homeRing">
-          <div class="ring-mid">
-            <ol class="home-tabs" aria-label="Kevin's tabs"><li>Leads</li><li class="on">Quotes</li><li>Ads</li><li>Office</li></ol>
-            <p class="ring-ready">Kevin is ready in</p>
-            <p class="ring-tab">Quotes</p>
-            <a class="btn btn-gold home-go" id="homeGo" href="#chat">Open the quote</a>
-            <p class="ring-wait">The Birch Lane quote is waiting for your OK.</p>
-          </div>
-        </div>
-        <dl class="home-figs">
-          <div><dt>Collected</dt><dd class="fig" id="figCollected" data-to="46215" data-pre="$">$46,215</dd><p class="home-pay" id="homePay" aria-hidden="true">+$340 Riverside Cafe</p></div>
-          <div><dt>Booked, not paid yet</dt><dd class="fig" data-to="625" data-pre="$">$625</dd></div>
-          <div><dt>Open jobs</dt><dd class="fig" data-to="14">14</dd></div>
-          <div><dt>New leads this week</dt><dd class="fig" data-to="6">6</dd></div>
-        </dl>
-        <div class="home-foot"><span>7 of 7 systems connected</span><span>6 of 6 scheduled jobs ran overnight</span><span>Next: review asks at 9:30 AM</span></div>
-      </div>
-      <p class="sample-tag">Sample of a Full build</p>
-    </div>
-
-    <svg class="cursor" id="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l15 9.2-6.4 1.3 3.8 7.2-2.7 1.4-3.8-7.2L4 18.4z"/></svg>
-
-    <!-- 4. The job: one full-screen chat, sample company -->
-    <div class="stack" id="stack">
-      <div class="layers" id="layers">
-
-        <article class="layer ly-chat" id="lyChat" aria-label="A sample job: Mike asks for a quote and approves the draft">
-          <div class="lib" id="chat">
-            <div class="lib-bar">
-              <span class="lib-name">HALVORSEN <b>PLUMBING</b></span>
-              <span class="lib-new">+ NEW CHAT</span>
-              <span class="lib-sp"></span>
-              <span class="lib-chip">CLAUDE</span><span class="lib-chip ok">&#9679; ENGINE</span><span class="lib-chip ok">6 OF 6 JOBS RAN</span><span class="lib-chip">HOME</span><span class="lib-chip gold">IN ACTION &middot; 2</span><span class="lib-chip">FILES</span>
-            </div>
-            <div class="lib-tabs"><span class="lib-tab">QUOTES</span></div>
-            <aside class="lib-deck">
-              <p class="lib-h">COMMAND DECK</p>
-              <ul><li><b>/morning-brief</b> today at a glance</li><li><b>/missed-calls</b> who called</li><li><b>/new-job</b> log a job</li><li><b>/quote</b> build the quote</li><li><b>/schedule</b> book the crew</li><li><b>/follow-ups</b> chase open quotes</li><li><b>/invoice</b> bill a finished job</li><li><b>/reviews</b> ask happy customers</li><li><b>/money</b> what came in</li><li><b>/handoff</b> wrap up the day</li></ul>
-              <p class="lib-h">SCHEDULED JOBS</p>
-              <ul class="lib-robots"><li>Text-back<i>4:00p</i></li><li>lead inbox<i>4:10p</i></li><li>Follow-up nudge<i>7:15a</i></li><li>invoice reminders<i>8:00a</i></li><li>review asks<i>9:30a</i></li><li>nightly backup<i>3:45a</i></li></ul>
-            </aside>
-            <div class="lib-main">
-              <p class="lib-frame">QUOTES</p>
-              <div class="lib-log" id="libLog">
-                <div class="lib-you c1"><p class="who">MIKE &middot; 6:02 PM</p><p class="body">Quote the Birch Lane job from yesterday's notes.</p></div>
-                <p class="lib-did c2"><b>Read</b> yesterday's job notes for Birch Lane</p>
-                <p class="lib-did c3"><b>Checked</b> the price book for the heater, the tank, the valve and the haul-away fee</p>
-                <p class="lib-did c4"><b>Wrote</b> a new quote</p>
-                <div class="lib-mach">
-                  <div class="lib-diff c5"><p class="dh"><b>&#177; 2026-10-12_birch-lane.md</b> <span class="dpath">halvorsen-plumbing\quotes\</span> <span class="nf">NEW FILE</span><span class="dn">+14 -0</span></p>
-                    <p class="dl">+ # Quote: 14 Birch Lane</p><p class="dl">+ Customer: Dana Whitcomb</p><p class="dl">+ Remove leaking 50 gal gas water heater, haul away</p><p class="dl">+ Install 50 gal high-efficiency gas water heater</p><p class="dl">+ New thermal expansion tank and shutoff valve</p><p class="dl">+ Permit, venting check, test and clean-up</p><p class="dmore">+ 2 MORE LINES</p></div>
-                </div>
-                <p class="lib-answer c6"><b>Quote drafted. Email held for Mike's yes.</b> Total $2,480.00<span class="a-path">, saved to <u>quotes/2026-10-12_birch-lane.md</u></span>.</p>
-                <div class="lib-ask c7"><p><b>Send this quote to Dana?</b> It waits here until Mike decides.</p><p class="lib-ask-b"><span class="yes">Send it</span><span>Change it</span><span>Not yet</span></p></div>
-              </div>
-              <p class="lib-status"><span class="st" id="libStatus">&#10003; draft ready &middot; waiting for Mike</span><span class="tm">41s &#8595; 2.3k tokens</span></p>
-              <div class="lib-input"><span class="ph">Talk to Kevin in QUOTES</span><span class="ib">ASK FIRST</span><span class="ib stop">STOP</span></div>
-            </div>
-            <aside class="lib-rail">
-              <p class="lib-h">WHO'S DOING WHAT &middot; 2</p>
-              <div class="lib-who on"><b>W1 QUOTES</b> <span>drafting the Birch Lane quote</span><i>now</i></div>
-              <div class="lib-who"><b>W1 SCHEDULE</b> <span>checked Thursday's crew</span><i>6 min ago</i></div>
-              <p class="lib-h">THE WIRE &middot; WHO IS TALKING</p>
-              <ul class="lib-wire"><li><i>4:14 PM</i><b>QUOTES</b> pulled yesterday's notes for Birch Lane</li><li><i>4:09 PM</i><b>SCHEDULE</b> Thursday 1 PM slot still open</li><li><i>4:02 PM</i><b>TEXT-BACK</b> sent the approved text-back to a new number</li></ul>
-            </aside>
-            <div class="lib-foot"><span>HALVORSEN PLUMBING</span><span class="sp"></span><span>FILES ON THIS COMPUTER</span><span>LAST BACKUP 3:45 AM</span></div>
-          </div>
-        </article>
-
-      </div>
-
-    </div>
-    <!-- the dark scene settles back while the paper is laid over it -->
-    <div class="dusk" id="dusk" aria-hidden="true"></div>
-    <p class="stage-say" id="stageSay">It asks before it sends, unless you've approved a standing reply.</p>
-    <p class="stage-sample" id="stageSample">Sample company, shown with a Full build</p>
-  </div>
-</section>
-
-<!-- ============ See yours: the visitor's own name on the workspace ============ -->
-<section class="fsec yours" id="product" aria-labelledby="yours-h">
-  <div class="yr-ask">
-    <h2 class="fh" id="yours-h">Put your company's name on it.</h2>
-    <p class="fl"><span id="yrHow" hidden>Pick your kind of work, choose a color and type your business name. </span>This is a sample of what you'd open in the morning.</p>
-    <form class="yr-form" id="yrForm" hidden>
-      <fieldset class="opts"><legend>Your kind of work</legend>
-        <label><input type="radio" name="yrJob" value="trades" checked><span>Plumbing or HVAC</span></label>
-        <label><input type="radio" name="yrJob" value="cre"><span>Commercial real estate</span></label>
-        <label><input type="radio" name="yrJob" value="office"><span>Running the office</span></label>
-      </fieldset>
-      <fieldset class="cols"><legend>Your color</legend>
+  <section class="open" aria-labelledby="open-h">
+    <h1 id="open-h"><span class="fit fit-h"><bdi data-name="Your business" data-end=".">Your business.</bdi></span> <span class="h-own">Its own AI.</span></h1>
+    <div class="open-do">
+      <p class="open-say"><span>Full-context brain files, tailored to you.</span> <span>Claude, ChatGPT and any other model, in one place.</span></p>
+      <form class="open-form" id="yrForm" autocomplete="on">
+        <label for="yrName">Type your business name</label>
+        <input id="yrName" name="yrName" type="text" maxlength="60" autocomplete="organization" autocorrect="off" spellcheck="false" enterkeyhint="go">
+        <button class="btn btn-gold" type="submit">Show me mine</button>
+      </form>
+      <a class="btn btn-gold open-plain" href="#start">Start with one job</a>
+      <div class="cols" id="cols" role="group" aria-labelledby="colsL"><p id="colsL">Your color</p>
         <label style="--c:#D5360A"><input type="radio" name="yrCol" value="#D5360A" checked><span class="sr">Orange red</span></label>
         <label style="--c:#12355B"><input type="radio" name="yrCol" value="#12355B"><span class="sr">Navy</span></label>
         <label style="--c:#1F5B3A"><input type="radio" name="yrCol" value="#1F5B3A"><span class="sr">Green</span></label>
         <label style="--c:#F2B705"><input type="radio" name="yrCol" value="#F2B705"><span class="sr">Yellow</span></label>
         <label style="--c:#1B1B1B"><input type="radio" name="yrCol" value="#1B1B1B"><span class="sr">Black</span></label>
-        <label class="own"><input type="color" id="yrOwn" value="#7A1F3D"><span>Pick my own</span></label>
-      </fieldset>
-      <div class="fld">
-        <label for="yrName">Your business name</label>
-        <input id="yrName" name="yrName" type="text" maxlength="40" autocomplete="organization" autocorrect="off" spellcheck="false" enterkeyhint="done">
+        <label class="own"><input type="color" id="yrOwn" value="#7A1F3D"><span>Other</span></label>
       </div>
-    </form>
-  </div>
-  <div class="ws" id="ws" role="group" aria-label="Sample workspace">
-    <div class="ws-plate"><p class="ws-name" id="wsName">Your Company</p></div>
-    <div class="ws-in">
-      <p class="ws-hi"><span>Good morning. One draft needs your OK.</span> <span class="ws-sample">Sample</span></p>
-      <h3 id="wsTitle">Quote for 14 Birch Lane</h3>
-      <p id="wsBody">Replace a leaking 50 gallon gas water heater. New expansion tank and shutoff valve. Haul away the old unit.</p>
-      <dl>
-        <div><dt>What it read</dt><dd id="wsRead">Yesterday's job notes and your price book</dd></div>
-        <div><dt>What it wants you to check</dt><dd id="wsFlag">The venting kit has no price in your book, so that line is blank.</dd></div>
-      </dl>
-      <div class="ws-act" id="wsAct" hidden><button type="button" id="wsYes">Approve it</button><button type="button" id="wsNo">Change something</button></div>
-      <p class="ws-out" id="wsOut" role="status"></p>
+      <p class="open-price">I build every one myself. <a href="#pricing">Builds start at $1,500.</a></p>
+    </div>
+  </section>
+
+  <section class="desk" id="product" aria-labelledby="desk-h">
+    <h2 class="sr" id="desk-h">A sample morning screen</h2>
+    <div class="win" id="win" tabindex="-1">
+      <div class="win-bar"><p><b>Claude</b> and <b>ChatGPT</b> on one job</p><p>Sample</p></div>
+      <div class="win-in">
+        <div class="win-hi">
+          <p class="fit fit-w"><bdi data-name="Your business">Your business</bdi></p>
+          <p class="hi">Good morning. <span id="wsHi">Your quote is ready.</span></p>
+          <button class="hi-put" id="putName" type="button" hidden>Put my name on this</button>
+          <fieldset class="kind" id="kind" hidden><legend>See it for your kind of work</legend>
+            <label><input type="radio" name="yrJob" value="trades" checked><span>Trades</span></label>
+            <label><input type="radio" name="yrJob" value="cre"><span>Real estate</span></label>
+            <label><input type="radio" name="yrJob" value="office"><span>Office</span></label>
+          </fieldset>
+        </div>
+        <div class="job" id="job">
+          <div class="lanes">
+            <div><h3>Claude</h3><ul id="wsA"><li style="--i:0">Read the job notes</li><li style="--i:1">Looked up prices</li><li style="--i:2">Wrote the quote</li></ul></div>
+            <div><h3>ChatGPT</h3><ul id="wsB"><li style="--i:3">Opened the same files</li><li style="--i:4">Checked every line</li><li style="--i:5">Found a blank price</li></ul></div>
+          </div>
+          <div class="paper">
+            <p class="paper-top fit"><bdi data-name="Your business">Your business</bdi></p>
+            <div class="paper-in">
+              <h3 id="wsTitle">Quote for 14 Birch Lane</h3>
+              <ul id="wsLines"><li><span>Labor, two people for one day</span> <small>Price book</small></li><li><span>Cleanup and haul-away, on its own line</span> <small>How you quote</small></li><li><span>Side gate access, same as last visit</span> <small>Past jobs</small></li></ul>
+              <p class="flag" id="wsFlag">Delivery fee: no price in your files, so this line is blank.</p>
+            </div>
+          </div>
+          <div class="ws-act"><button type="button" id="wsYes" hidden>Looks good</button><button type="button" id="wsNo" hidden>Change something</button><a class="ws-build" id="wsBuild" href="#start">Start with one job</a></div>
+          <p class="ws-out" id="wsOut" role="status"></p>
+        </div>
+        <div class="files">
+          <h3>Your brain files</h3>
+          <ul id="wsFiles"><li><b>Price book</b> <span>What you charge</span></li><li><b>How you quote</b> <span>Your rules</span></li><li><b>How you talk</b> <span>Your words and tone</span></li><li><b>Past jobs</b> <span>Notes from earlier work</span></li></ul>
+          <p>Both read these before they start.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ Phil's text, word for word, once on the page ============ -->
+<section class="phil" id="phil" aria-labelledby="phil-h">
+  <h2 id="phil-h">My brother Phil was the first person I set up. He works in real estate, and he texted me this.</h2>
+  <figure class="msg"><blockquote>FYI- I think I'm almost done building the most insane real estate sales system with the set up you gave me. I think I'm about to fly by everyone in the next <span class="nb">3-6</span> months, I'll show you</blockquote><figcaption>Phil Maisano</figcaption></figure>
+</section>
+
+<!-- ============ KEVIN and the brain files, on one night. .kn-ink is the same word and line on white paper; the night (.kn-night)
+     opens over it out of the I as the word comes up. Nothing is pinned, and without the script the night is simply there. ============ -->
+<section class="kn" id="kn" aria-labelledby="kn-h">
+  <div class="kn-ink kn-in" aria-hidden="true"><svg class="kn-word" viewBox="74 -688 4040 688" aria-hidden="true" focusable="false"><path d="M74 0V-688H321V-384L654 -688H960L656 -407L968 0H667L474 -259L321 -135V0Z"/><path d="M1062 0V-688H1797V-517H1310V-428H1730V-266H1310V-171H1805V0Z"/><path d="M2191 0 1856 -688H2130L2256 -399Q2263 -384 2274 -355.5Q2285 -327 2297 -295.5Q2309 -264 2318 -238H2325Q2333 -261 2344 -291Q2355 -321 2366.5 -350Q2378 -379 2387 -399L2515 -688H2778L2443 0Z"/><path d="M2860 0V-688H3107V0Z"/><path d="M3255 0V-688H3470L3810 -401Q3816 -396 3827 -386Q3838 -376 3850 -365Q3862 -354 3872 -345H3882Q3882 -359 3882 -382.5Q3882 -406 3882 -428V-688H4114V0H3901L3578 -271Q3557 -288 3533.5 -309Q3510 -330 3496 -343H3487Q3487 -329 3487 -303.5Q3487 -278 3487 -252V0Z"/></svg><p class="kn-line"><span>Your own AI workspace.</span> <span>Claude and ChatGPT, on the same project.</span></p></div>
+  <div class="kn-night" id="knNight">
+    <canvas class="kn-sky" id="knSky" aria-hidden="true"></canvas>
+    <div class="kn-in">
+      <h2 id="kn-h" aria-label="KEVIN"><svg class="kn-word" viewBox="74 -688 4040 688" aria-hidden="true" focusable="false"><path d="M74 0V-688H321V-384L654 -688H960L656 -407L968 0H667L474 -259L321 -135V0Z"/><path d="M1062 0V-688H1797V-517H1310V-428H1730V-266H1310V-171H1805V0Z"/><path d="M2191 0 1856 -688H2130L2256 -399Q2263 -384 2274 -355.5Q2285 -327 2297 -295.5Q2309 -264 2318 -238H2325Q2333 -261 2344 -291Q2355 -321 2366.5 -350Q2378 -379 2387 -399L2515 -688H2778L2443 0Z"/><path d="M2860 0V-688H3107V0Z"/><path d="M3255 0V-688H3470L3810 -401Q3816 -396 3827 -386Q3838 -376 3850 -365Q3862 -354 3872 -345H3882Q3882 -359 3882 -382.5Q3882 -406 3882 -428V-688H4114V0H3901L3578 -271Q3557 -288 3533.5 -309Q3510 -330 3496 -343H3487Q3487 -329 3487 -303.5Q3487 -278 3487 -252V0Z"/></svg></h2>
+      <p class="kn-line"><span>Your own AI workspace.</span> <span>Claude and ChatGPT, on the same project.</span></p>
+      <div class="hs" id="hs">
+        <h2 class="fh" id="hs-h">Every job gives the next one a head start.</h2>
+        <ol class="hs-two">
+          <li>
+            <div class="hs-say"><h3>The first quote</h3><p>Claude writes it from your price book. You add one note: cleanup gets its own line.</p></div>
+            <div class="pile">
+              <div class="slip"><p class="sh-top"><bdi data-name="Your business">Your business</bdi> <span>Sample</span></p><p class="sh-title">Quote for 9 Elm Court</p>
+                <ul><li><span>Labor, two people for one day</span> <small>Price book</small></li><li><span>Materials</span> <small>Price book</small></li><li class="mark"><span>Cleanup and haul-away</span> <small>Your note</small></li></ul></div>
+              <p class="bf"><b>Price book</b> <span>What you charge</span></p>
+            </div>
+          </li>
+          <li>
+            <div class="hs-say"><h3>The next quote</h3><p>ChatGPT writes this one. Your note is a brain file now, so the cleanup line is already there.</p></div>
+            <div class="pile" id="pile2">
+              <div class="slip"><p class="sh-top"><bdi data-name="Your business">Your business</bdi> <span>Sample</span></p><p class="sh-title">Quote for 14 Birch Lane</p>
+                <ul><li><span>Labor, two people for one day</span> <small>Price book</small></li><li><span>Materials</span> <small>Price book</small></li><li class="mark"><span>Cleanup and haul-away</span> <small>How you quote</small></li></ul></div>
+              <p class="bf new"><b>How you quote</b> <span>Cleanup gets its own line</span></p>
+              <p class="bf"><b>Price book</b> <span>What you charge</span></p>
+            </div>
+          </li>
+        </ol>
+        <p class="hs-end">I write the first files with you, from a real job. They sit in a folder on your computer, you can change any of them, and you keep them if you stop working with me.</p>
+      </div>
     </div>
   </div>
-  <dl class="facts3">
-    <div><dt>Your name on it</dt><dd>Your company's name and colors go on the workspace. We decide together what you see when you open it.</dd></div>
-    <div><dt>Taught how you work</dt><dd>We go through a real job. I write your prices, your rules and the mistakes you don't want repeated into plain files, and the AI reads them before it starts. When a price changes, you change it in one place.</dd></div>
-    <div><dt>Yours to keep</dt><dd>The files sit in a folder on your computer. You run the AI on a Claude account you pay for directly. If you stop working with me, you keep the folder and your copy of the workspace.</dd></div>
-  </dl>
-  <p class="yr-go"><a class="btn btn-gold" href="#start">Start with one job</a></p>
 </section>
 
 <!-- ============ Who builds it ============ -->
 <section class="fsec who-b" id="founder" aria-labelledby="founder-h">
   <img src="media/Anthony-Kevin-Classic.png" width="480" height="480" loading="lazy" decoding="async" alt="Anthony Maisano">
   <div>
-    <h2 class="fh" id="founder-h">I built this for my own business first.</h2>
-    <p>I'm Anthony. I built KEVIN to run my flooring business. Every time I opened a new AI chat, I had to explain the business all over again. So I wrote down how we work, linked it to our job records and had the AI read that first. Now when I ask for a follow-up, it picks up where the last conversation left off. Marketing was the first job I gave it. I still approve what goes out.</p>
-    <p>I'll set one up around the way you work, test it with you on a real job and show you how to change it. I build every KEVIN myself, so the person you email is the person who does the work.</p>
-    <p>My brother Phil was the first person I set up with KEVIN. He texted me this:</p>
-    <figure class="ptxt"><blockquote>FYI- I think I'm almost done building the most insane real estate sales system with the set up you gave me. I think I'm about to fly by everyone in the next 3-6 months, I'll show you</blockquote><figcaption>Phil Maisano, my brother, real estate</figcaption></figure>
+    <h2 class="fh" id="founder-h">I went all in on getting this right.</h2>
+    <p>I'm Anthony. I run a flooring business, and I started small: I pointed Claude Code at a file about how we work. Then I learned that how you set up the files matters as much as what you write in them.</p>
+    <p>So I studied file structure. What should the AI read first? What should it open only when a job calls for it? How do you keep last year's prices from steering today's quote?</p>
+    <p>The answers keep changing, so I keep up. I read what the heads of the AI companies publish, take the companies' own training courses and learn from the engineers who build with these models. When a new model or a new idea comes out, I test it on my own business first. If it works better, it goes into KEVIN.</p>
+    <p>You get all of that in your setup from day one. I build every KEVIN myself, so the person you email is the person who does the work.</p>
   </div>
 </section>
 
@@ -288,7 +188,7 @@
   <ol>
     <li><h3>You tell me about one job</h3><p>I write back with a questionnaire. Rough answers are fine, and we can fill it in together on the call if you'd rather talk.</p></li>
     <li><h3>We look at it together</h3><p>On Google Meet, you show me a recent example. We check your computer, your accounts and the tools you use.</p></li>
-    <li><h3>You get the plan in writing</h3><p>It lists the jobs, how we'll test each one, what needs your approval and the price. Nothing starts until you agree to it.</p></li>
+    <li><h3>You get the plan in writing</h3><p>It lists the jobs, how we'll test each one and the price. Nothing starts until you agree to it.</p></li>
     <li><h3>I build it and we test it</h3><p>It only makes drafts at first: three days on Starter, seven on Full, and until the agreed tests pass on Partner. Then you run a real job and change your dashboard with me.</p></li>
   </ol>
 </section>
@@ -331,35 +231,36 @@
 <section class="fsec ask" id="faq" aria-labelledby="faq-h">
   <h2 class="fh" id="faq-h">Questions.</h2>
   <div class="qs">
-    <details><summary>Is the AI trained on my business?</summary><p>I teach it your business through files. We write down your prices, your rules, how you like things said and the mistakes you've corrected, and the AI reads those files before it works. The model underneath is the same Claude other people use. I never train a model on your data. You can open any file, see what the AI was told and change it yourself.</p></details>
+    <details><summary>Is the AI trained on my business?</summary><p>I teach it your business through files. We write down your prices, your rules, how you like things said and the mistakes you've corrected, and the AI reads those files before it works. The models underneath are the same Claude and ChatGPT other people use. I never train a model on your data. You can open any file, see what the AI was told and change it yourself.</p></details>
     <details><summary>Does my information leave my computer?</summary><p>Your files stay in a folder on your computer and in the backup you choose. When you ask for something, your request and the parts of your files the AI reads go to your AI provider under your account. We check the privacy settings together before any real files go in, and we list anything that should stay out.</p><p>I work only with the files you authorize. While I build, some may pass through my own AI accounts too. At delivery I delete my working copy of your files. On Partner, I delete it when Partner ends. I keep our emails, the agreement, the job list, test results, and my billing and time records.</p></details>
     <details><summary>Can I run a private AI on my own computer?</summary><p>For private chat, if your computer is strong enough. A model on your own computer can answer questions and help with a draft, and that chat stays on your computer. I've tested one on my own PC. Today it can't open your files or run your jobs, so that work goes through Claude or ChatGPT. Bring your computer's details to our call and we'll decide whether it's worth adding.</p></details>
-    <details><summary>Can it still get things wrong?</summary><p>Yes. Any AI can misread a file or make something up. So we test each job on your real examples first, it's told to leave a blank when a price is missing, and drafts wait for your OK.</p></details>
+    <details><summary>Can it still get things wrong?</summary><p>Yes. Any AI can misread a file or make something up. So we test each job on your real examples first, and it's told to leave a blank when a price is missing.</p></details>
     <details><summary>Will it send anything on its own?</summary><p>Your customers get a message only after you approve it. You can also approve a standing reply for a specific situation, like answering a missed call, and take that back whenever you want.</p><p>In Claude, a lock asks you before it sends or deletes anything, or runs a program it doesn't know. When you say yes to a program, that covers everything the program does, so I show you what to check first.</p></details>
-    <details><summary>Which AI does it use?</summary><p>Claude runs inside your workspace. ChatGPT can work from the same files through its Codex app. The approval lock runs only in Claude; in Codex, asking first is a written rule the AI follows. If you switch, we test your jobs again before you rely on them.</p></details>
-    <details><summary>What else will I pay for?</summary><p>Your own AI account, billed to you by that company. If you add a phone service or hosting, you pay those companies directly too. We go over those costs before you agree to a plan.</p></details>
+    <details><summary>Which AI does it use?</summary><p>I set you up with Claude and ChatGPT. They open the same files on the same project, so one can write a quote while the other checks it. Each one runs on your own account with that company.</p><p>You can bring in another model too. Your brain files are plain files, so any model whose app can open a folder on your computer can work from them. Tell me which one you want, and I'll test it with your files before you count on it.</p><p>The lock that asks before anything is sent or deleted runs in Claude. In ChatGPT, asking first is a written rule the AI follows. If you move a job from one to the other, we test it again before you rely on it.</p></details>
+    <details><summary>What else will I pay for?</summary><p>Your own AI accounts, billed to you by those companies. If you add a phone service or hosting, you pay those companies directly too. We go over those costs before you agree to a plan.</p></details>
+    <details id="custom"><summary>Can you build something bigger, like a customer tracker?</summary><p>Yes. A customer tracker, a booking board or phone answering is a build of its own, with its own price. You get the full price in writing before you pay for anything.</p></details>
     <details><summary>What computer do I need?</summary><p>I build on Windows. If you use a Mac, tell me in your first message and I'll check before you pay for anything. Scheduled jobs run only while the computer is on and you're signed in, so we pick one that stays on. A locked screen is fine. Phone access isn't part of a plan today.</p></details>
     <details><summary>Do I need to know how to code?</summary><p>No. Describe what you want in plain English. I'll show you how to test a change and check the result before you use it.</p></details>
     <details><summary>What if something breaks?</summary><p>You work directly with me. I fix anything I built that stops passing our agreed tests under the same conditions. That's included for 30 days after Starter delivery, 60 days after Full, and while you're on Care or Partner. If a provider changes its software or you want a different result, we agree on the next step and any cost first.</p></details>
-    <details><summary>What happens if I stop working with you?</summary><p>You keep your files, your skills and your copy of the workspace, with no license fee to me. You can keep adding to it. You'll still need your own AI account to run it.</p></details>
+    <details><summary>What happens if I stop working with you?</summary><p>You keep your files, your skills and your copy of the workspace, with no license fee to me. You can keep adding to it. You'll still need your own AI accounts to run it.</p></details>
   </div>
 </section>
 
 <!-- ============ The ask ============ -->
 <section class="fsec close" id="final" aria-labelledby="final-h">
-  <div class="close-say">
-    <h2 class="fh big" id="final-h">Close the chat window.</h2>
+  <div class="close-say" id="start">
+    <h2 class="fh big" id="final-h">What should <bdi data-name="your business">your business</bdi> hand&nbsp;off first?</h2>
     <p class="fl">Tell me about one job you're tired of doing by hand. I'll write back and tell you if KEVIN fits and which plan I'd start with. If it doesn't fit, I'll tell you that too.</p>
     <p class="close-mail">Or write to me at <a href="mailto:amaisao48@gmail.com?subject=KEVIN%3A%20one%20job">amaisao48@gmail.com</a></p>
     <p class="close-sm">Looking into this for someone else? Send me your questions. I'll answer in writing so you can forward it.</p>
   </div>
-  <div id="start">
+  <div class="close-form">
     <form class="lead" id="lead" novalidate hidden data-page="8e71">
       <div class="fld"><label for="lJob">Which job takes too much of your week?</label>
         <p class="hint" id="lJobH">For example, quotes, follow-ups or a Monday report. Please leave out customer names and account numbers.</p>
         <textarea id="lJob" name="job" rows="4" maxlength="500" required aria-describedby="lJobH lJobE"></textarea><p class="err" id="lJobE"></p></div>
-      <fieldset class="opts"><legend>Hours it takes in a normal week</legend>
-        <label><input type="radio" name="hours" value="Under 2"><span>Under 2</span></label><label><input type="radio" name="hours" value="2 to 5"><span>2 to 5</span></label><label><input type="radio" name="hours" value="6 to 10"><span>6 to 10</span></label><label><input type="radio" name="hours" value="More than 10"><span>More than 10</span></label><label><input type="radio" name="hours" value="Not sure"><span>Not sure</span></label></fieldset>
+      <fieldset class="opts"><legend>Where is most of that information now?</legend>
+        <label><input type="radio" name="where" value="In my head"><span>In my head</span></label><label><input type="radio" name="where" value="On paper"><span>On paper</span></label><label><input type="radio" name="where" value="In files and spreadsheets"><span>In files and spreadsheets</span></label><label><input type="radio" name="where" value="In an app we pay for"><span>In an app we pay for</span></label></fieldset>
       <fieldset class="opts"><legend>When would you like to start?</legend>
         <label><input type="radio" name="when" value="As soon as we can"><span>As soon as we can</span></label><label><input type="radio" name="when" value="In a month or two"><span>In a month or two</span></label><label><input type="radio" name="when" value="Just looking"><span>Just looking</span></label></fieldset>
       <div class="two"><div class="fld"><label for="lName">Your name</label><input id="lName" name="name" type="text" maxlength="80" autocomplete="name" autocorrect="off" spellcheck="false" required aria-describedby="lNameE"><p class="err" id="lNameE"></p></div>
@@ -389,11 +290,7 @@
   <svg class="foot-word" viewBox="74 -688 4040 688" preserveAspectRatio="none" aria-hidden="true" focusable="false"><title>KEVIN</title><path fill="currentColor" d="M74 0V-688H321V-384L654 -688H960L656 -407L968 0H667L474 -259L321 -135V0ZM1062 0V-688H1797V-517H1310V-428H1730V-266H1310V-171H1805V0ZM2191 0 1856 -688H2130L2256 -399Q2263 -384 2274 -355.5Q2285 -327 2297 -295.5Q2309 -264 2318 -238H2325Q2333 -261 2344 -291Q2355 -321 2366.5 -350Q2378 -379 2387 -399L2515 -688H2778L2443 0ZM2860 0V-688H3107V0ZM3255 0V-688H3470L3810 -401Q3816 -396 3827 -386Q3838 -376 3850 -365Q3862 -354 3872 -345H3882Q3882 -359 3882 -382.5Q3882 -406 3882 -428V-688H4114V0H3901L3578 -271Q3557 -288 3533.5 -309Q3510 -330 3496 -343H3487Q3487 -329 3487 -303.5Q3487 -278 3487 -252V0Z"/></svg>
 </footer>
 
-<script src="vendor/gsap.min.js" defer></script>
-<script src="vendor/ScrollTrigger.min.js" defer></script>
-<script src="vendor/ScrambleTextPlugin.min.js" defer></script>
-<script src="js/sky.js?v=0fad429d64" defer></script>
-<script src="flow.js?v=230da054ad" defer></script>
-<script src="funnel.js?v=f6fbf6fd6d" defer></script>
+<script src="flow.js?v=52c2166554" defer></script>
+<script src="funnel.js?v=0c79e4627a" defer></script>
 </body>
 </html>
